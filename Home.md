@@ -1,4 +1,4 @@
-# Welcome to the nodejs-Pentair wiki!
+# Welcome to the nodejs-poolController wiki!
 
 ###Currently looking for help to decode the following unknown strings.  
 * Anything unknown in the broadcast or configuration sections
