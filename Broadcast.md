@@ -25,6 +25,7 @@ For this, we know:
 39 = ?
 40 = Settings?
 
+96 = Set Color
 133 = Set Date/Time
 134 = Set Circuit
 136 = Set Heat/Temperature
@@ -39,6 +40,7 @@ For this, we know:
 157 = Set Valves
 162 = Set Solar/Heat Pump
 163 = Set Delay
+167 = Set Circuit to color
 
 194 = Get Status
 197 = Get Date/Time
