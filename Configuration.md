@@ -2,13 +2,36 @@
 
 It always seemed that there should be a way for the Main controller to tell the remote controls/wireless/etc what the pool configuration is.  Sure enough, if any material changes (change temperature, circuit names, circuit configuration, schedules, egg timers, etc the Screenlogic Wireless unit will re-request all the status (aka it will be rebroadcast to every device).  
 
-### 1. Initial Request (Date/Time)
+### 1. Date/Time
 
 Byte|1|2|3|4| 5| 6 | 7 | 8| 9| 10| 11| 12| 13| 14| 15| 
 ---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 Request [Get Date/Time](Broadcast/#get-requests)|16|34|197|1|0|1|167|
 Response [Date/Time](Broadcast/#time-clock-broadcast)|15|16|5|8|19|45|4|31|5|16|0|1|1|84
 
+##  Set Date/Time
+
+Byte|1|2|3|4| 5| 6 | 7 | 8| 9| 10| 11| 12| 13| 14| 
+---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+Ex|15| 16|  133| 8| 15| 34| 1| 10| 7| 16|  0| 1| 1| 47
+
+
+Byte | Known? | Definition | Details
+---: | ------ | ------------- | -------------
+1 | Y | Destination | Destination [Address](./Addresses) of message 
+2 | Y | Source Address | Sender [Address](./Addresses) of message
+3 | Y | [Action](#actions) | 133 = Set Time/Clock
+4 | Y | Length | Number of bytes in the message after this byte
+5 | Y | Hour | 0=12am -> 23=11pm
+6 | Y | Min |
+7 | Y | Day of week| (Sun=1, Mon=2, Tue=4, Wed=8, Thu=16, Fri=32, Sat=64)
+8 | Y | Day | Day # in month
+9 | Y | Month  | 
+10 | Y | Year | 20xx
+11 | N | Clock Adjust | ?
+12 | Y | DST | (1=Auto, 0=Manual)
+13 | Y | Checksum High Bit | This bit * 256 + low bit = checksum
+14 | Y | Checksum Low Bit
 
 
 ### 2. Get Pump Configuration
