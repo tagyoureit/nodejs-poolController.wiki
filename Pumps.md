@@ -10,7 +10,7 @@ The <01> and <04> seem to be for for the IntelliComII.
 Action | Mode\Command | Description
 ---|---|---
 <01>|  <02>     | Speed mode set to <xx><xx>
-<01>|  <03><33> | Run the following Speed Program <00><00>=Off, <00><08>=1, <00><10>=2, <00><18>=3, <00><20>=4
+<01>|  <03><33> | Run the following Ext. Program <00><00>=Off, <00><08>=1, <00><10>=2, <00><18>=3, <00><20>=4
 <01>|  <03><39> | Set Speed Setting Program 1 to speed <xx><xx> in rpm
 <01>|  <03><40> | Set Speed Setting Program 2 to speed <xx><xx> in rpm
 <01>|  <03><41> | Set Speed Setting Program 3 to speed <xx><xx> in rpm
