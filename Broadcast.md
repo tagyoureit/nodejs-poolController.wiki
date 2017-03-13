@@ -22,7 +22,7 @@ For this, we know:
 29 = Valve Status
 34 = Solar/Heat Pump Status
 35 = Delay Status
-39 = ?
+39 = Light groups/positions
 40 = Settings?
 
 96 = Set Color
@@ -40,7 +40,7 @@ For this, we know:
 157 = Set Valves
 162 = Set Solar/Heat Pump
 163 = Set Delay
-167 = Set Circuit to color
+167 = Set light group/positions
 
 194 = Get Status
 197 = Get Date/Time
@@ -57,7 +57,7 @@ For this, we know:
 221 = Get Valves
 226 = Get Solar/Heat Pump
 227 = Get Delays
-231 = ?
+231 = Get light group/positions
 232 = Get Settings?
 
 252 = SW Version Info
