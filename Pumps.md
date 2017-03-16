@@ -18,17 +18,17 @@ Action | Mode\Command | Description
 <01>|  <03><43> | set pump timer to <xx><xx> minutes (or might be hour:min??)
 <04>|  <00>     | set pump control panel to local (local panel on)
 <04>|  <255>    | set pump to remote control (local panel off)
-<05>|  <00>     | set pump to filter
+<05>|  <00>     | set pump to filter 
 <05>|  <01>     | set pump to manual
-<05>|  <02>     | set pump to speed 1
-<05>|  <03>     | set pump to speed 2
-<05>|  <04>     | set pump to speed 3
+<05>|  <02>     | set pump to speed 1 
+<05>|  <03>     | set pump to speed 2 
+<05>|  <04>     | set pump to speed 3 
 <05>|  <05>     | set pump to speed 4
 <05>|  <06>     | set pump to feature 1
 <06>|  <04>     | Turn pump off
 <06>|  <10>     | Turn pump on
 <07>|           | Request/Return Status
-
+<09>|  <02><96> | run pump at <00><xx> xx gpm (from Intellitouch)
 
 
 ##  Pump Status Message
