@@ -182,7 +182,7 @@ Byte | Known? | Definition | Details
 3 | Y | [Action](Broadcast/#actions) | 11 = Send Name
 4 | Y | Length | Number of bytes in the message after this byte
 5 | Y | Number | Index or ID of custom name (1-20) 
-6 | Y | Function | [Circuit Function](Circuit-Names#Functions) (eg Feature, color wheel, spa, etc)
+6 | Y | Function | [Circuit Function](Circuit-Names#Functions) (eg Feature, color wheel, spa, etc).  128 appears to indicate a macro.
 7 | Y | Name | ID for a [list of names](Circuit-Names)
 8 | N | Unknown/future?
 9 | N | Unknown/future?
