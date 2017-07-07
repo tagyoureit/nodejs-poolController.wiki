@@ -19,7 +19,7 @@ For this, we know:
 23 = Pump Status
 24 = Pump Config
 25 = IntelliChlor Status
-27 = Pump Type/Circuit/Speed
+27 = Pump Config (Extended)
 29 = Valve Status
 34 = Solar/Heat Pump Status
 35 = Delay Status
@@ -38,7 +38,7 @@ For this, we know:
 151 = Set Pump Status (?)
 152 = Set Pump Config
 153 = Set IntelliChlor
-155 = Set Pump Type/Circuit/Speed
+155 = Set Pump Config (Extended)
 157 = Set Valves
 162 = Set Solar/Heat Pump
 163 = Set Delay
@@ -56,7 +56,7 @@ For this, we know:
 215 = Get Pump Status
 216 = Get Pump Config
 217 = Get IntelliChlor
-219 = Get Pump Type/Circuit/Speed
+219 = Get Pump Config (Extended)
 221 = Get Valves
 226 = Get Solar/Heat Pump
 227 = Get Delays
