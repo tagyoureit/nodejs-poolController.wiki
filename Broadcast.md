@@ -105,10 +105,10 @@ Byte | Known? | Definition | Details
 7 | Y | Equipment 1-8 | The first 8 physical circuits [See circuit bitmask](misc/#circuit-bitmask)
 8 | Y | Features 1-8 | Physical circuits 9-16 [See circuit bitmask](misc/#circuit-bitmask)
 9 | Y | Features 9-16  | Physical circuits 17-23, Aux X (X is available if solar is not used) [See circuit bitmask](misc/#circuit-bitmask)
-10 | N | ?
-11 | N | ?
-12 | N | ?
-13 | N | ?
+10 | Y | Features 17-24
+11 | Y | Features 25-32
+12 | Y | Features 33-40
+13 | Y | Features 41-50(?)
 14 | Y | Mode/Units/Etc | Each bit has its own meaning when set or not.  At present not all bits have been decoded.  (Off[0]/On[1])<br>1 - Run Mode: Auto/Service<br>4 - Temp Units: Fahrenheit/Celsius<br>8 - Freeze Protection: Off/On<br>128 - Timeout: Off/On
 15 | N | ?
 16 | N | ?
@@ -116,13 +116,13 @@ Byte | Known? | Definition | Details
 18 | N | ?
 19 | Y | Water Temp
 20 | N | Temperature 2 | ?
-21 | Y | [Pool/Spa Heat Mode](Misc/#spa-pool-heat-mode)
+21 | N | Valves
 22 | N |
 23 | Y | Air Temp
 24 | Y | Solar Temp
 25 | N |
 26 | N |
-27 | N |
+27 | Y | [Pool/Spa Heat Mode](Misc/#spa-pool-heat-mode)
 28 | N |
 29 | N |
 30 | N |
