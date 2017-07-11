@@ -27,6 +27,7 @@ For this, we know:
 40 = Settings?
 
 96 = Set Color
+131 = Set Delay Cancel
 133 = Set Date/Time
 134 = Set Circuit
 136 = Set Heat/Temperature
