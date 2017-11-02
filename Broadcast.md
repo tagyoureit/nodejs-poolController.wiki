@@ -5,69 +5,84 @@ For this, we know:
 
 ### Actions
 ```
-1 = Ack Message
-2 = Controller Status 
-5 = Date/Time
-6 = Circuit (?)
-7 = Pump Status
-8 = Heat/Temperature Status
-10 = Custom Names
-11 = Circuit Names/Function
-16 = Heat Pump Status?
-17 = Schedule details
-19 = IntelliChem pH
-23 = Pump Status
-24 = Pump Config
-25 = IntelliChlor Status
-27 = Pump Config (Extended)
-29 = Valve Status
-34 = Solar/Heat Pump Status
-35 = Delay Status
-39 = Light groups/positions
-40 = Settings?
+        1: 'Ack Message',
+        2: 'Controller Status',
+        5: 'Date/Time',
+        7: 'Pump Status',
+        8: 'Heat/Temperature Status',
+        10: 'Custom Names',
+        11: 'Circuit Names/Function',
+        16: 'Heat Pump Status?',
+        17: 'Schedule details',
+        18: 'IntelliChem',
+        19: 'Intelli(?)',
+        22: 'Get Intelliflo Spa Side Control',
+        23: 'Pump Status',
+        24: 'Pump Config',
+        25: 'IntelliChlor Status',
+        27: 'Pump Config (Extended)',
+        29: 'Valve Status',
+        30: 'High Speed Circuits for Valves',
+        32: 'is4/is10 Settings',
+        33: 'Intelliflo Spa Side Remote settings',
+        34: 'Solar/Heat Pump Status',
+        35: 'Delay Status',
+        39: 'Light Groups/Positions',
+        40: 'Settings, Heat Mode?',  //
 
-96 = Set Color
-131 = Set Delay Cancel
-133 = Set Date/Time
-134 = Set Circuit
-136 = Set Heat/Temperature
-138 = Set Custom Name
-139 = Set Circuit Name/Function
-144 = Set Heat Pump
-145 = Set Schedule
-147 = Set IntelliChem
-151 = Set Pump Status (?)
-152 = Set Pump Config
-153 = Set IntelliChlor
-155 = Set Pump Config (Extended)
-157 = Set Valves
-162 = Set Solar/Heat Pump
-163 = Set Delay
-167 = Set light group/positions
 
-194 = Get Status
-197 = Get Date/Time
-198 = Get Circuit
-200 = Get Heat/Temperature
-202 = Get Custom Name
-203 = Get Circuit Name/Function
-208 = Get Heat Pump
-209 = Get Schedule
-211 = Get IntelliChem
-215 = Get Pump Status
-216 = Get Pump Config
-217 = Get IntelliChlor
-219 = Get Pump Config (Extended)
-221 = Get Valves
-226 = Get Solar/Heat Pump
-227 = Get Delays
-231 = Get light group/positions
-232 = Get Settings?
+        // Set commands
+        96: 'Set Color', //Intellibrite, maybe more?
+        131: 'Set Delay Cancel',
+        133: 'Set Date/Time',
+        134: 'Set Circuit',
+        136: 'Set Heat/Temperature',
+        138: 'Set Custom Name',
+        139: 'Set Circuit Name/Function',
+        144: 'Set Heat Pump',
+        145: 'Set Schedule',
+        146: 'Set IntelliChem',
+        147: 'Set Intelli(?)',
+        150: 'Set Intelliflow Spa Side Control',
+        152: 'Set Pump Config',
+        153: 'Set IntelliChlor',
+        155: 'Set Pump Config (Extended)',
+        157: 'Set Valves',
+        158: 'Set High Speed Circuits for Valves',  //Circuits that require high speed
+        160: 'Set is4/is10 Spa Side Remote',
+        161: 'Set QuickTouch Spa Side Remote',
+        162: 'Set Solar/Heat Pump',
+        163: 'Set Delay',
+        167: 'Set Light Groups/Positions',
+        168: 'Set Heat Mode',  //probably more
 
-252 = SW Version Info
-253 = Get SW Version
+        // Get commands
+        194: 'Get Status/',
+        197: 'Get Date/Time',
+        200: 'Get Heat/Temperature',
+        202: 'Get Custom Name',
+        203: 'Get Circuit Name/Function',
+        208: 'Get Heat Pump',
+        209: 'Get Schedule',
+        210: 'Get IntelliChem',
+        211: 'Get Intelli(?)',
+        214: 'Get Inteliflo Spa Side Control',
+        215: 'Get Pump Status',
+        216: 'Get Pump Config',
+        217: 'Get IntelliChlor',
+        219: 'Get Pump Config (Extended)',
+        221: 'Get Valves',
+        222: 'Get High Speed Circuits for Valves',
+        224: 'Get is4/is10 Settings',
+        225: 'Get Intelliflo Spa Side Remote settings',
+        226: 'Get Solar/Heat Pump',
+        227: 'Get Delays',
+        231: 'Get Light group/positions',
+        232: 'Get Settings, Heat Mode?',
+        252: 'SW Version Info',
+        253: 'Get SW Version'
 ```
-There appears to be a relationship between the various Status, Get, and Set messages.  It may be that the low order bits designate the type of message and the high order bits control whether or not you are requesting the current status or setting the current values.  For example the Date/Time message is type 5(00000101).  To request the Date/Time you would set the top two bits resulting in a type of 197(11000101).  To set the Date/Time you would set only the topmost bit resulting in a type of 133(10000101).  The same seems to apply to many of the other message types.
+There is a relationship between the various Status, Get, and Set messages.  The low order bits designate the type of message and the high order bits control whether or not you are requesting the current status or setting the current values.  For example the Date/Time message is type 5(00000101).  To request the Date/Time you would set the top two bits resulting in a type of 197(11000101).  To set the Date/Time you would set only the topmost bit resulting in a type of 133(10000101).  The same seems to apply to many of the other message types.
 
 ## Get Requests
 All get requests are of the same form.  The action is set as defined above.  The payload is a single byte.  For simple requests that byte is 0, when requesting something that has more than one return value that byte is the index.
