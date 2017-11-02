@@ -25,14 +25,17 @@ results in the following
 Of course, press `Start Listening` or `Stop Listening` to start/stop the stream.
 
 As a quick reminder, here is the format of an example packet:  165,33,15,16,2,29,...3,197
-165 = Start of packet
-33 = Bit that identifies the system (can change)
-15 = Destination
-16 = Source
-2 = Action
-29 = Length
-... = All of the data/information packets
-3, 197 = Checksum (always the last two bytes)
+
+|Position in packet| Example Byte | Definition |
+|--|--|--|
+|0|165 | Start of packet|
+|1|33 | Bit that identifies the system (can change)|
+|2|15 | Destination|
+|3|16 | Source|
+|4|2 | Action|
+|5|29 | Length|
+|6 through 3rd from last|... | All of the data/information packets|
+|2nd to last,last|3, 197 | Checksum (always the last two bytes)|
 
 ## Limitations
 * This is only for controller packets.  It doesn't work with chlorinator packets.
