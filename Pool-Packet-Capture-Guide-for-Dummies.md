@@ -37,6 +37,13 @@ As a quick reminder, here is the format of an example packet:  165,33,15,16,2,29
 |6 through 3rd from last|... | All of the data/information packets|
 |2nd to last,last|3, 197 | Checksum (always the last two bytes)|
 
+# I have some packets, no what...???
+Many (but not all) are documented on the [[Broadcast]] page.  If there is something that isn't working right, or not available yet in this app, then you can use this tool to help figure it out.  How, you ask?
+1. Capture the packets before you take any action.
+1. Press a button, turn something on, change something, etc.
+1. See what packets change
+1. Post your findings as a [new issue](https://github.com/tagyoureit/nodejs-poolController/issues/new) or chat about it with us on [Gitter.im](https://gitter.im/nodejs-poolController/Lobby).
+
 ## Limitations
 * This is only for controller packets.  It doesn't work with chlorinator packets.
 
