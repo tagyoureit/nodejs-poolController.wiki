@@ -16,8 +16,10 @@ Action | Mode\Command | Description
 <01>|  <03><41> | Set Speed Setting Program 3 to speed <xx><xx> in rpm
 <01>|  <03><42> | Set Speed Setting Program 4 to speed <xx><xx> in rpm
 <01>|  <03><43> | set pump timer to <xx><xx> minutes (or might be hour:min??)
+<01>|  <04><196>| set pump to rpm speed
+<01>|  <04><228>| set pump to gpm speed
 <04>|  <00>     | set pump control panel to local (local panel on)
-<04>|  <255>    | set pump to remote control (local panel off)
+<01>|  <255>    | set pump to remote control (local panel off)
 <05>|  <00>     | set pump to filter 
 <05>|  <01>     | set pump to manual
 <05>|  <02>     | set pump to speed 1 
@@ -35,7 +37,7 @@ Action | Mode\Command | Description
 
 Request
 
-Byte|   1  | 2|  3|   4|   5|  6 |
+Byte| 1  | 2|  3|   4|   5|  6 |
 ---|---|---|---|---|---|---|
 Example  |96| 16| 7| 0| 1| 28|
 
@@ -74,9 +76,10 @@ Byte | Known? | Definition | Details
 
 Request
 
-Byte|     1 | 2|  3| 4| 5| 6 | 7| 8| 9 | 10 |   
----|---|---|---|---|---|---|---|---|---|---|---|  
-Example  |96| 16| 1| 4| 3| 39| 2| 238| 2| 52 |   
+Byte| 1  | 2|  3|   4|   5|  6 | 7 | 8 | 9 | 10 | 
+---|---|---|---|---|---|---|---|---|---|---|
+Example  |96| 16|1| 4| 3| 39| 2| 238| 2| 52| 
+
 
 Byte | Known? | Definition | Details
 ---: | ------ | ------------- | -------------
@@ -94,8 +97,8 @@ Byte | Known? | Definition | Details
 
 Response
 
-Byte|     1 | 2|  3| 4| 5| 6 | 7| 8|  
----|---|---|---|---|---|---|---|---|---| 
+Byte | 1 | 2|  3| 4| 5| 6 | 7| 8|  
+---|---|---|---|---|---|---|---|---|
 Example  |34| 96| 1| 2| 3| 232| 2| 21  
 
 Byte | Known? | Definition | Details
@@ -137,9 +140,10 @@ Byte | Known? | Definition | Details
 
 
 ## Run Program X has a different type of response
-
+```
 16:55:52.137 VERBOSE Sent Packet 255,0,255,165,0,96,34,1,4,3,33,0,8,1,88 Try: 1
 16:55:52.150 DEBUG Msg# 7  Msg received: 34,96,1,2,0,8,1,50
                            Msg written: 255,0,255,165,0,96,34,1,4,3,33,0,8,1,88
                            Match?: true
 16:55:52.164 VERBOSE Msg# 7   Pump1: Speed Set to 8 rpm: [34,96,1,2,0,8,1,50]
+```
