@@ -76,3 +76,62 @@ To listen to the events, simply call them like:
 ```
 
 `data` is a JSON object and can be parsed through.  It varies depending upon the event that is listening.
+
+# Included integrations
+
+## outputToSocketExample
+A sample that shows how to connect with the base code.
+    
+Add the following to your `config.json` at the same level as the poolController.
+
+    ```
+    "integrations": {
+        "outputSocketToConsoleExample": 1
+    },
+    "outputSocketToConsoleExample": {
+        "level": "warn"
+    }
+    ```
+
+## socketISY
+An integration to connect the poolController app to your ISY hub.
+
+Add the following to your `config.json` at the same level as the poolController.
+
+  ```
+    "integrations": {
+        "socketISY": 1
+    },
+    "socketISY": {
+        "username": "blank",
+        "password": "blank",
+        "ipaddr": "127.0.0.1",
+        "port": 12345,
+        "Variables": {
+            "chlorinator": {
+                "saltPPM": 16
+            },
+            "circuit": {
+                "2": {
+                    "status": 3
+                },
+                "3": {
+                    "status": 2
+                }
+            },
+            "pump": {
+                "1": {
+                    "watts": 25,
+                    "rpm": 24,
+                    "currentprogram": 13,
+                    "program1rpm": 10,
+                    "program2rpm": 11,
+                    "program3rpm": 12,
+                    "program4rpm": 13,
+                    "power": 14,
+                    "timer": 15
+                }
+            }
+        }
+    }
+    ```
