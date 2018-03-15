@@ -98,11 +98,8 @@ An integration to connect the poolController app to your ISY hub.
 
 Add the following to your `config.json` at the same level as the poolController.
 
-  ```
-    "integrations": {
-        "socketISY": 1
-    },
-    "socketISY": {
+```
+ "socketISY": {
         "username": "blank",
         "password": "blank",
         "ipaddr": "127.0.0.1",
@@ -110,14 +107,6 @@ Add the following to your `config.json` at the same level as the poolController.
         "Variables": {
             "chlorinator": {
                 "saltPPM": 16
-            },
-            "circuit": {
-                "2": {
-                    "status": 3
-                },
-                "3": {
-                    "status": 2
-                }
             },
             "pump": {
                 "1": {
@@ -131,7 +120,24 @@ Add the following to your `config.json` at the same level as the poolController.
                     "power": 14,
                     "timer": 15
                 }
+            },
+            "circuit": {
+                "1": {
+                    "status": 8
+                },
+                "2": {
+                    "status": 3
+                },
+                "3": {
+                    "status": 2
+                }
+            },
+            "temperatures": {
+                "poolTemp": 17,
+                "spaTemp": 18,
+                "airTemp": 19,
+                "spaSetPoint": 20
             }
         }
     }
-    ```
+```
