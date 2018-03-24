@@ -19,7 +19,7 @@ Action | Mode\Command | Description
 <01>|  <04><196>| set pump to rpm speed
 <01>|  <04><228>| set pump to gpm speed
 <04>|  <00>     | set pump control panel to local (local panel on)
-<01>|  <255>    | set pump to remote control (local panel off)
+<04>|  <255>    | set pump to remote control (local panel off)
 <05>|  <00>     | set pump to filter 
 <05>|  <01>     | set pump to manual
 <05>|  <02>     | set pump to speed 1 
