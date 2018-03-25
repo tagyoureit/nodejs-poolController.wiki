@@ -2,11 +2,6 @@
 
 This page lists the messages that are sent by the pump.  This application is built around systems that have a modern Pentair pool controller (EasyTouch, et al).  ~~If you want to control the pumps directly, without the use of a pool controller, see this [CocoonTech thread](http://cocoontech.com/forums/topic/13548-intelliflow-pump-rs485-protocol) (registration required).~~ This application will now read all of the pump commands.  
 
-
-The <01> and <04> seem to be for for the IntelliComII.  
-<05> works with my IntelliTouch and VS Pump.  
-
-
 Action | Mode\Command | Description
 ---|---|---
 <01>|  <02><96>     | Speed mode set to <xx><xx>
