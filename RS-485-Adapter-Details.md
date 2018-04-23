@@ -16,7 +16,11 @@ You have your RS-485 adapter now, great!  Can you see when you browse devices (o
 
 Before you plug in the adapter, it will not be in `/dev`.
 
+[[images/dev_dir_no_adapter.png]]
+
 Then plug it in and you will see the adapter listed.  If it will show up as `ttyUSB0` for the JBTek.  Other adapters may have different names. 
+
+[[images/dev_dir_with_adapter.png]]
 
 If it doesn't show up when you insert it, you probably need to figure out what chip your USB adapter uses.
 Two of the bigger ones are:
@@ -30,7 +34,7 @@ Connect the wires.  Once you see the driver listed in the /dev directory, you sh
 
 There are only two possible ways to wire the DATA+ and DATA- wires.  To see if you are getting the proper communications from the bus, before you even try to run this program, run from your unix command line
 
-`od -x < /dev/ttyUSB0`  Of course, you'll need to change the address of your RS-485 adapter if it isn't the same as mine (here and in the code).  For example, `od -x < /dev/tty.usbserial-AIZ9PCX` is the name of a different RS485 adapter that I own.
+`od -x < /dev/ttyUSB0`  Of course, you'll need to change the address of your RS-485 adapter if it isn't the same as mine (here and in the code).  For example, `od -x < /dev/tty.usbserial-AIZ9PCX` is the name of the RS485 adapter that showed up in my screenshot above.
 
 You'll know you have the wires right when the output of this command looks like (you should see multiple repetitions of ffa5ff):
 ```
