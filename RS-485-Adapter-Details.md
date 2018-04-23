@@ -25,7 +25,7 @@ Then plug it in and you will see the adapter listed.  If it will show up as `tty
 If it doesn't show up when you insert it, you probably need to figure out what chip your USB adapter uses.
 Two of the bigger ones are:
 CH340x: https://sparks.gogo.co.nz/ch340.html (This is my recommended JBTek chipset.)
-FTDI: http://www.ftdichip.com/FTDrivers.htm
+FTDI: http://www.ftdichip.com/Drivers/VCP.htm (First install the CDM v2.12.28 WHQL Certified driver to have Windows recognize the USB serial device, then install http://www.ftdichip.com/Drivers/CDM/CDM21228_Setup.zip to recognize the serial port itself.)
 Of course, install the drivers, reboot, yadda yadda...
 
 ## Step 4
