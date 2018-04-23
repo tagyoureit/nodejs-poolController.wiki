@@ -25,14 +25,32 @@ Then plug it in and you will see the adapter listed.  If it will show up as `tty
 If it doesn't show up when you insert it, you probably need to figure out what chip your USB adapter uses.
 Two of the bigger ones are:
 CH340x: https://sparks.gogo.co.nz/ch340.html (This is my recommended JBTek chipset.)
-FTDI: http://www.ftdichip.com/Drivers/VCP.htm (First install the CDM v2.12.28 WHQL Certified driver to have Windows recognize the USB serial device, then install http://www.ftdichip.com/Drivers/CDM/CDM21228_Setup.zip to recognize the serial port itself.)
+FTDI: http://www.ftdichip.com/Drivers/VCP.htm (First install the [CDM v2.12.28 WHQL Certified driver](http://www.ftdichip.com/Drivers/CDM/CDM%20v2.12.28%20WHQL%20Certified.zip) to have Windows recognize the USB serial device, then install http://www.ftdichip.com/Drivers/CDM/CDM21228_Setup.zip to recognize the serial port itself.)
 Of course, install the drivers, reboot, yadda yadda...
+
+## Windows/FTDI
+
+Here are the screenshots of installing the FTDI driver on my Win7 image.
+
+* Plug in the FTDI USB Serial Port, and it isn't recognized by Windows.
+
+[[images/win_ftdi_1.png]]
+
+* Install CDM v2.12.28 WHQL Certified driver and Windows and the USB device is now recognized, but not the Serial Port itself.
+
+[[images/win_ftdi_usb.png]]
+
+* Install the [drivers](http://www.ftdichip.com/Drivers/CDM/CDM21228_Setup.zip) and then the serial port will be recognized.  (Note: I did these two steps separately but this last setup package may install both USB and Serial Port drivers.)
+
+[[images/win_ftdi_recognized.png]]
 
 ## Step 4
 
 Connect the wires.  Once you see the driver listed in the /dev directory, you should connect the RS485 wires physically to your pool. Connect the DATA+ and DATA- either to your remote keypad, the Intellitouch itself, or to the protocol adapter of the Screenlogic Wireless.
 
 There are only two possible ways to wire the DATA+ and DATA- wires.  To see if you are getting the proper communications from the bus, before you even try to run this program, run from your unix command line
+
+### Mac
 
 `od -x < /dev/ttyUSB0`  Of course, you'll need to change the address of your RS-485 adapter if it isn't the same as mine (here and in the code).  For example, `od -x < /dev/tty.usbserial-AIZ9PCX` is the name of the RS485 adapter that showed up in my screenshot above.
 
@@ -53,6 +71,16 @@ This is the WRONG wiring (no ffa5ff present).
 0001520 e5ff adf9 0000 0000 0000 0000 0100 d66a
 0001540 dfe1 c5fb f3d3 7fff ffff ffff ffff fff9
 ```
+
+### Windows
+
+I recommending downloading [RealTerm](http://realterm.sourceforge.net/) as it worked easily for me the first time.  When you open it, make sure to have HEX selected as the output.
+
+[[images/realterm1.png]]
+
+And the port settings should be 9600 baud, no parity, 8 data bits, 1 stop bit, no flow control. If you have the wires connected correctly, you will see (red circle) the FF00FFA5 repeated a number of times.  If you don't see these, just reverse the wires on one end.
+
+[[images/realterm2.png]]
 
 ## Step 5
 
