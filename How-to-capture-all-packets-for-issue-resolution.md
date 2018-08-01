@@ -1,4 +1,13 @@
-# Packet capture
+# Packet capture - 5.2 and later
+
+Starting with 5.2, there is a new capture/replay tool available for troubleshooting.  This captures your logs, config file, incoming/outgoing packets, and URL actions.  The only thing you need to manually capture are any errors that are logged in the console (in the event of an app crash).
+
+## How to capture all packets
+
+1. Start the app with `npm run start:capture {config.json}`
+1. After you experience the error/behavior/bug stop the app.  There will be three new files in the `replay` directory.  Include those three files when communicating any issues.
+
+# Packet capture - 5.1.x and earlier
 
 In order to have a full picture of what is happening, and what is broken, it is necessary to see the full packet information that is output from the system.
 
