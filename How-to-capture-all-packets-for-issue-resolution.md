@@ -7,6 +7,14 @@ Starting with 5.2, there is a new capture/replay tool available for troubleshoot
 1. Start the app with `npm run start:capture {config.json}`
 1. After you experience the error/behavior/bug stop the app.  There will be three new files in the `replay` directory.  Include those three files when communicating any issues.
 
+## What to include
+
+1. What version of the code are you using
+1. What is causing the error
+1. All three files from the `/replay` directory.
+1. Any errors that are in the console
+1. Your pool equipment
+
 # Packet capture - 5.1.x and earlier
 
 In order to have a full picture of what is happening, and what is broken, it is necessary to see the full packet information that is output from the system.
