@@ -51,7 +51,12 @@ Connect the wires.  Once you see the driver listed in the /dev directory, you sh
 
 There are only two possible ways to wire the DATA+ and DATA- wires.  To see if you are getting the proper communications from the bus, before you even try to run this program, run from your unix command line
 
-### Mac
+### RasPi
+If you aren't getting serial data after following the below Mac/Linux instructions, check your RasPi Config settionsgs. 
+1.  sudo raspi-config
+1.  under interfacing options, serial, answer no to both questions to disable the serial interface.
+
+### Mac/Linux
 
 `od -x < /dev/ttyUSB0`  Of course, you'll need to change the address of your RS-485 adapter if it isn't the same as mine (here and in the code).  For example, `od -x < /dev/tty.usbserial-AIZ9PCX` is the name of the RS485 adapter that showed up in my screenshot above.
 
