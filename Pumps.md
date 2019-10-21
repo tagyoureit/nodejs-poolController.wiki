@@ -39,7 +39,7 @@ Example  |96| 16| 7| 0| 1| 28|
 
 Response
 
-Byte|   1  | 2|  3|   4|   5|  6 | 7 | 8|    9| 10|   11| 12| 13| 14| 15| 16| 17|  18 | 19| 20|   21  
+Byte|   1  | 2|  3|   4|   0|  1 | 2 | 3|    4| 5|   6| 7| 8| 9| 10| 11| 12|  13 | 14| 0|   1  
 ---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|  
 Example  |16| 96| 7| 15| 10| 0| 0| 0| 170| 4| 226| 0 |0 |0| 0| 0| 1| 22| 14| 2| 234|  
 
@@ -49,23 +49,23 @@ Byte | Known? | Definition | Details
 2 | Y | Source Address | Sender [Addresses](./Addresses) of message
 3 | Y | Action | 7 = Status
 4 | Y | Length | Number of bytes in the message after this byte
-5 | Y | Mode/Command | 4=Off; 10=On
-6 | N | Drivestate | Not sure
-7 | Y | Watts High Bit | This bit * 256 + low bit = total watts
-8 | Y | Watts Low Bit | 
-9 | Y | RPM High Bit  | This bit * 256 + low bit = total RPM
-10 | Y | RPM Low Bit
-11 | N | PPC?  | Some control bit?
-12 | N | ?
-13 | N | Error(?) | Error message bit?
-14 | N | Timer (?) | Some kind of timer, maybe?
-15 | N | ?
-16 | Y | Timer high bit | Either hh:mm (16:17) or mm:mm ? 
-17 | Y | Timer low bit | How long before pump shuts off
-18 | Y | Hours | Hour of actual time
-19 | Y | Min | Mins of actual time
-20 | Y | Checksum High Bit | This bit * 256 + low bit = checksum
-21 | Y | Checksum Low Bit
+0 | Y | Command | 4=Off; 10=On
+1 | Y | Mode | No desc.
+2 | Y | Drive state | No desc.
+3 | Y | Watts High Bit | This bit * 256 + low bit = total watts
+4 | Y | Watts Low Bit | 
+5 | Y | RPM High Bit  | This bit * 256 + low bit = total RPM
+6 | Y | RPM Low Bit
+7 | Y | Flow | VF pump flow
+8 | Y | PPC  | VF Filter % used
+9 | N | Maybe timer?
+10 | N | Maybe timer?
+11 | Y | Status L | Status message bit low
+12 | Y | Status H | Status message bit high
+13 | Y | Hours | Hour of actual time
+14 | Y | Min | Mins of actual time
+0 | Y | Checksum High Bit | This bit * 256 + low bit = checksum
+1 | Y | Checksum Low Bit
 
 ##  Set Speed Mode
 
