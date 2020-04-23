@@ -33,3 +33,6 @@ module.exports = {
 ```
 
 `pm2 logs` is useful for looking at the console logs of your app(s) for troubleshooting.
+
+### Another alternative method
+Props to @antamy.  Another approach to an `etc/init.d` script.  The script is `runAtBoot.sh`.  See https://github.com/chovy/node-startup for instructions to use this script.
