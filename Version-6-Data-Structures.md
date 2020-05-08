@@ -27,9 +27,12 @@ Data Sample
    "time": "2020-05-08T12:30:01.000-700"
 }
 ```
+
 | *Touch | *Center | Name | Type | Comments |
-|--------|---------|------|------|----------|
+| :---:  | :---:   | -----| ---- | -------- |
+| N | Y | batteryVoltage | number | The current voltage reported for the OCP backup battery. |
 | Y | Y | adjustDST | boolean | Indicates whether the panel has adjusted for DST |
 | Y | Y | freeze | boolean | True if freeze protection is currently active |
 | Y | Y | mode | object | The extended operation mode for the panel.  This can include auto, timeout, or service.
 | Y | Y | status | object | The extended status code for the pool Controller.  Values include initializing, ready, loading.  When the panel is initializing or loading the percent of completion is detailed in the percent property.
+| Y | Y | time | string | ISO string representation of the current date and time from the OCP.|
