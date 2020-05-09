@@ -13,7 +13,7 @@ With the application attached through RS485 to your Pool's OCP, information is b
 ## State Data Structures
 State data structures are emitted from the web socket interface and any subscribed interface clients.  Data emitted to interface bindings as well as web sockets follow these formats for the state data.
 
-Data types that are declared as enumObject are extended enumerations that provide data for the specified property.  These at a minimum will contain an enumerated value, a normalized name, and a description.  The will have the form.
+Data types that are declared as enumObject are extended enumerations that provide data for the specified property.  These at a minimum will contain an enumerated value, a normalized name, and a description.  They will have the form.
 ``` {"val":<number>, "name": <string>, "desc": <string>} ```
 
 For available interfaces see the specific wiki for the interface.
