@@ -294,6 +294,39 @@ Property Definitions
 | Y | Y | type | enumObject | The type of chlorinator represented by this object. This can be aquarite, pentair, or unknown. |
 | Y | Y | body | {}:body | The body that is currently being serviced by the chlorinator. See [body object](#2-body) |
 
+### 10. Schedule
+Provides the state of a defined equipment schedule.
+
+Socket Event: **schedule**
+
+Data Sample
+```json
+{
+   "id": 1,
+   "circuit": {<circuit|feature|circuitGroup|lightGroup>},
+   "isOn": true,
+   "startTime": 1260,
+   "endTime": 1350,
+   "heatSetpoint": 78,
+   "heatSource": {"val": 32, "name": "nochange", "desc": "No Change"},
+   "scheduleDays": {"val": 123, "days": [{"name": "sun", "desc": "Sunday", "dow": 0}...],
+   "scheduleType": {"val": "repeat", "desc": "Repeats"},
+   "startDate": false,
+}
+```
+Property Definitions
+| *Touch | *Center | Name | Type | Comments |
+| :---:  | :---:   | -----| ---- | -------- |
+| Y | Y | id | number | The id of the schedule |
+| Y | Y | circuit | circuit \| feature \| circuitGroup \| lightGroup | The [circuit](#4-circuit), [feature](#5-feature), [circuitGroup](#6-circuit-group) or lightGroup scheduled. |
+| Y | Y | isOn | boolean | Indicates whether the schedule is currently active. |
+| Y | Y | startTime | number | The number of minutes from midnight that the schedule will start.  |
+| Y | Y | endTime | number | The number of minutes from midnight that the schedule will end  |
+| N | Y | heatSetpoint | number | The temperature setting for the heater when the schedule is started. NOTE: This is only valid for body circuits like pool or spa. |
+| N | Y | heatSource | enumObject | The heater to use to heat the body assigned to the circuit to the setpoint.  values can include off, heater, solar, solarPref, heatpump, heatpumpPref. NOTE: This is only valid for body circuits like pool or spa.  |
+| Y | Y | scheduleDays | []:days | The days associated with the schedule.  |
+| Y | Y | scheduleType | enumObject | The type of schedule. Values include runOnce, repeats  |
+
 
 
 
