@@ -6,7 +6,7 @@ The configuration structures define the connected equipment, features, and setti
 
 State data is obtained over time as you control the pool.  Pool Controller, inspects these changes, and maintains the current state within the application.  The way these two sets of information work together is illustrated in the following scenario.
 
-With the application attached through RS485 to your Pool's OCP, information is broadcast from the OCP that indicates what type of panel exists (e.g. IntelliTouch, EasyTouch, IntelliCenter...) on the bus.  From there, Pool Controller asks the panel what equipment is installed and stores this configuration information for late use.  If you turn on the spa, for instance the OCP will broadcast a message that the spa has been turned on, the heater is now on, and the pump is running at a specified flow/rpm.  Pool Controller will manage all these states and dispatch any changes to any web clients and interfaces connected to the Pool Controller.
+With the application attached through RS485 to your Pool's OCP, information is broadcast from the OCP that indicates what type of panel exists (e.g. IntelliTouch, EasyTouch, IntelliCenter...) on the bus.  From there, Pool Controller asks the panel what equipment is installed and stores this configuration information for later use.  If you turn on the spa, for instance the OCP will broadcast a message that the spa has been turned on, the heater is now on, and the pump is running at a specified flow/rpm.  Pool Controller will manage all these states and dispatch any changes to any web clients and interfaces connected to the Pool Controller.
 
 ## Configuration Data Structures
 
