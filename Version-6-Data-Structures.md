@@ -291,6 +291,7 @@ Property Definitions
 | Y | Y | targetOutput | number | The target output for the chlorinator.  This is retained if the superChlorination cycle is underway.  |
 | Y | Y | status | enumObject | The current status of the chlorinator.  This can be one of the following values: ok, lowflow, lowsalt, verylowsalt, highcurrent, clean, lowvoltage, lowtemp, or commlost |
 | Y | Y | type | enumObject | The type of chlorinator represented by this object. This can be aquarite, pentair, or unknown. |
+| Y | Y | type | {}:body | The body that is currently being serviced by the chlorinator. See [body object](#2-body) |
 
 
 
