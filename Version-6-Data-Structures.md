@@ -203,7 +203,7 @@ Data Sample
    "equipmentType": "lightGroup",
    "action": {"val": 3, "name": "Sequencing Swim Operation"},
    "lightingTheme": {"val": 10, "name": "sunset", "desc": "Sunset"},
-   "type": {val: 1, "name": "light", "desc": "Light"}
+   "type": {"val": 1, "name": "light", "desc": "Light"},
    "circuits": []
 }
 ```
