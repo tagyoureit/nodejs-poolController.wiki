@@ -263,12 +263,12 @@ Data Sample
    "spaSetpoint": 11,
    "saltLevel": 2900,
    "saltRequired": 141.67,
-   "lastComm": 1588989379454
+   "lastComm": 1588989379454,
    "superChlor": false,
    "superChlorHours": 7,
    "superChlorRemaining": 0,
    "currentOutput": 50,
-   "targetOutput": 50
+   "targetOutput": 50,
    "status": {"val": 0, "name": "ok", "desc": "Ok"},
    "type": {"val": 0, "name": "pentair", "desc": "Pentair"},
    "body": {<body>}
