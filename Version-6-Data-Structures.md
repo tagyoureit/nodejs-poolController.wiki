@@ -188,7 +188,40 @@ Property Definitions
 | Y | Y | type | enumObject | One of the supported circuit group types.
 | Y | Y | circuits | equiment[] | An array containing the grouped equipment items on the circuit group.  Each element will represent a [Circuit object](#4-Circuit) or a [Feature object](#5-Feature).  An equipmentType property on each element of the array will indicate which type it is. |
 
-### 7. Virtual Circuit
+### 7. Light Group
+Light groups are a function of IntelliCenter only.  This maintains the state of a group of color changing and dimmable lighting features.  In essence these are Intellibrite controls for specific groups of light circuits.  For *Touch interfaces Intellibrite is supported.
+
+Socket Event: **lightGroup**
+
+Data Sample
+```json
+{
+   "id": 195,
+   "name": "Pool Lights",
+   "isOn": true,
+   "eggTimer":720,
+   "equipmentType": "lightGroup",
+   "action": {"val": 3, "name": "Sequencing Swim Operation"},
+   "lightingTheme": {"val": 10, "name": "sunset", "desc": "Sunset"},
+   "type": {val: 1, "name": "light", "desc": "Light"}
+   "circuits": []
+}
+```
+Property Definitions
+| *Touch | *Center | Name | Type | Comments |
+| :---:  | :---:   | -----| ---- | -------- |
+| N | Y | id | number | The id of the group on the panel. |
+| N | Y | name | string | The name of the group. |
+| N | Y | isOn | boolean | Indicates whether the group is in the on or off state. |
+| N | Y | eggTimer | number | The current egg timer setting for the circuit group in minutes.
+| N | Y | equipmentType | string | Identifies the object as a lightGroup.
+| N | Y | action | enumObject | The current operation that is being performed on the light group.  Values include ready, sync, set, and swim. |
+| N | Y | lightingTheme | enumObject | Defines the lighting theme that is used when starting the group |
+| N | Y | type | enumObject | One of the supported circuit group types.
+| N | Y | circuits | lightCircuit[] | An array containing the grouped light items on the light group.  Each element will represent a light circuit that is controlled by the group, the swim delay and the assigned color for color swim/set functions. |
+
+
+### 8. Virtual Circuit
 Provides the state of a virtual circuit emitted from the OCP.  Virtual circuits are those items that can be used as triggers for schedules, valves, and other items.
 
 Socket Event: **virtualCircuit**
@@ -211,7 +244,7 @@ Property Definitions
 | Y | Y | isOn | boolean | Indicates whether the virtual circuit is in the on or off state. |
 | Y | Y | type | enumObject | One of the supported virtual circuit types associated with the model of OCP.  The name portion of this enumeration is standardized between panel types.  This is to make it easier to identify when for instance the solar heater is in use. |
 
-### 8. Pump
+### 9. Pump
 Provides the state of a pump emitted from the OCP.  The types of supported pumps are determined by the installed OCP. 
 
 Socket Event: **pump**
@@ -250,7 +283,7 @@ Property Definitions
 | Y | Y | type | enumObject | The type of pump represented by this object.  This can be one of the following values: vs, vf, vsf, vs+svrs, ss, or ds depending on the model of OCP.  Additional attributes such as the max number of circuits, min/max flow/speed, whether the pump supports RS485 addresses may also be available on the type depending on the pump type. |
 | Y | Y | flowUnits | enumObject | The flow units that are assigned to the pump. This can be either lpm or gpm depending on the reporting. |
 
-### 9. Chlorinator
+### 10. Chlorinator
 Provides the state of a chlorinator such as IntelliChlor or IChlor attached to the OCP.
 
 Socket Event: **chlorinator**
@@ -294,7 +327,7 @@ Property Definitions
 | Y | Y | type | enumObject | The type of chlorinator represented by this object. This can be aquarite, pentair, or unknown. |
 | Y | Y | body | {}:body | The body that is currently being serviced by the chlorinator. See [body object](#2-body) |
 
-### 10. Schedule
+### 11. Schedule
 Provides the state of a defined equipment schedule.
 
 Socket Event: **schedule**
@@ -318,7 +351,7 @@ Property Definitions
 | *Touch | *Center | Name | Type | Comments |
 | :---:  | :---:   | -----| ---- | -------- |
 | Y | Y | id | number | The id of the schedule |
-| Y | Y | equipment | The [circuit](#4-circuit), [feature](#5-feature), [circuitGroup](#6-circuit-group) or lightGroup scheduled. |
+| Y | Y | equipment | The [circuit](#4-circuit), [feature](#5-feature), [circuitGroup](#6-circuit-group) or [lightGroup](#7-light-group) scheduled. |
 | Y | Y | isOn | boolean | Indicates whether the schedule is currently active. |
 | Y | Y | startTime | number | The number of minutes from midnight that the schedule will start.  |
 | Y | Y | endTime | number | The number of minutes from midnight that the schedule will end  |
