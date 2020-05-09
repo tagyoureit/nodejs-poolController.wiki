@@ -19,6 +19,8 @@ Data types that are declared as enumObject are extended enumerations that provid
 For available interfaces see the specific wiki for the interface.
 
 ### 1. Controller
+Information related to the status of the controller.  This event is emitted at least every minute since the time values are to the minute.
+
 Socket Event: **controller**
 
 Data Sample
@@ -38,6 +40,68 @@ Property Definitions
 | N | Y | batteryVoltage | number | The current voltage reported for the OCP backup battery. |
 | Y | Y | adjustDST | boolean | Indicates whether the panel has adjusted for DST |
 | Y | Y | freeze | boolean | True if freeze protection is currently active |
-| Y | Y | mode | object | The extended operation mode for the panel.  This can include auto, timeout, or service.
-| Y | Y | status | object | The extended status code for the pool Controller.  Values include initializing, ready, loading.  When the panel is initializing or loading the percent of completion is detailed in the percent property.
+| Y | Y | mode | enumObject | The extended operation mode for the panel.  This can include auto, timeout, or service.
+| Y | Y | status | enumObject | The extended status code for the pool Controller.  Values include initializing, ready, loading.  When the panel is initializing or loading the percent of completion is detailed in the percent property.
 | Y | Y | time | string | ISO string representation of the current date and time from the OCP.|
+
+### 2. Body
+The body object contains state data related to a specified body.  Depending on your configuration there can be up to 4 bodies maintained Pool Controller.
+
+Socket Event: **body**
+
+Data Sample
+```json
+{
+   "id": 1,
+   "name": "Pool",
+   "circuit": 6,
+   "isOn": true,
+   "setPoint": 88,
+   "temp": 81,
+   "heatMode": {"val": 5, "name": "solar", "desc": "Solar Only"},
+   "heatStatus": {"val": 2, "name": "solar", "desc": "Solar"}
+}
+```
+Property Definitions
+| *Touch | *Center | Name | Type | Comments |
+| :---:  | :---:   | -----| ---- | -------- |
+| N | Y | id | number | The body identifier in Pool Controller. |
+| Y | Y | name | string | The name of the body identified. |
+| Y | Y | circuit | number | The associated circuit id that is associated with the body.  For most installations this will be 1 for the spa and 6 for the pool.  However, in dual body and multi-body systems this will be the represented circuit id from the i10x or i5x expansion panel |
+| Y | Y | isOn | boolean | Indicates whether the body is currently on.
+| Y | Y | setPoint | number | Target temperature setpoint for the body.
+| Y | Y | temp | number | The water temperature for the body.  If the body is not currently on then this will be the last recorded temperature prior to the body being turned off.
+| Y | Y | heatMode | enumObject | One of the valid heat modes for body that determine how the pool will be heated to attain the setpoint.  This can be off, heater, solar, heatPump, solarPref, or heatPumpPref |
+| Y | Y | heatStatus | enumObject | Indicates the current heater operation for the body.  This will be one of the valid heat status' for the configuration.  Valid status' include off, heater, solar, heatPump.
+
+### 3. Temps
+Provides the state of all the temperature data associated with the controller.
+
+Socket Event: **temps**
+
+Data Sample
+```json
+{
+   "air": 89,
+   "solar": 107,
+   "waterSensor1": 85,
+   "waterSensor2": 0,
+   "bodies": [],
+   "units": {"val": 0, "name": "F", "desc": "Fahrenheit"}
+}
+```
+Property Definitions
+| *Touch | *Center | Name | Type | Comments |
+| :---:  | :---:   | -----| ---- | -------- |
+| N | Y | air | number | The current temperature from the air temperature sensor. |
+| Y | Y | solar | string | The current temperature from the solar temperature sensor. |
+| Y | Y | waterSensor1 | number | The current temperature from the first water sensor. |
+| Y | Y | waterSensor2 | number | The current temperature from the second water sensor.  NOTE: This will not be emitted for shared body configurations.
+| N | Y | waterSensor3 | number | The current temperature from the third water sensor.  NOTE: This will not be emitted for configurations where expansion 1 is not installed.
+| N | Y | waterSensor4 | number | The current temperature from the fourth water sensor.  NOTE: This will not be emitted for configurations where expansion 2 or 3 is not installed.
+| Y | Y | bodies | body[] | An array of all the bodies configured on the OCP.  See [body object](#2-body)
+| Y | Y | units | enumObject | One of the valid temperature units from the panel.  This will be either F or C. |
+
+
+
+
