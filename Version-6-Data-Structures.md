@@ -93,14 +93,42 @@ Data Sample
 Property Definitions
 | *Touch | *Center | Name | Type | Comments |
 | :---:  | :---:   | -----| ---- | -------- |
-| N | Y | air | number | The current temperature from the air temperature sensor. |
-| Y | Y | solar | string | The current temperature from the solar temperature sensor. |
+| Y | Y | air | number | The current temperature from the air temperature sensor. |
+| Y | Y | solar | number | The current temperature from the solar temperature sensor. |
 | Y | Y | waterSensor1 | number | The current temperature from the first water sensor. |
 | Y | Y | waterSensor2 | number | The current temperature from the second water sensor.  NOTE: This will not be emitted for shared body configurations.
 | N | Y | waterSensor3 | number | The current temperature from the third water sensor.  NOTE: This will not be emitted for configurations where expansion 1 is not installed.
 | N | Y | waterSensor4 | number | The current temperature from the fourth water sensor.  NOTE: This will not be emitted for configurations where expansion 2 or 3 is not installed.
 | Y | Y | bodies | body[] | An array of all the bodies configured on the OCP.  See [body object](#2-body)
 | Y | Y | units | enumObject | One of the valid temperature units from the panel.  This will be either F or C. |
+
+### 4. Circuit
+Provides the state of an aux-circuit assigned to the OCP.
+
+Socket Event: **circuit**
+
+Data Sample
+```json
+{
+   "id": 5,
+   "name": "Pool Light",
+   "isOn": true,
+   "showInFeatures": true,
+   "type": {"val": 7, "name": "intellibrite", "desc": "Intellibrite"}
+   "lightingTheme": {"val": 7, "name": "romance", "desc": "Romance"}
+}
+```
+Property Definitions
+| *Touch | *Center | Name | Type | Comments |
+| :---:  | :---:   | -----| ---- | -------- |
+| Y | Y | id | number | The id of the circuit on the panel. |
+| Y | Y | name | string | The name of the circuit. |
+| Y | N | nameId | number | The ordinal for the name for *Touch panels.  NOTE: This will not be emitted for IntelliCenter |
+| Y | Y | isOn | boolean | Indicates whether the circuit is in the on or off state. |
+| Y | Y | showInFeatures | boolean | Indicates whether the showInFeatures flag has been set for the circuit.  NOTE: This is available on IntelliTouch and IntelliCenter to hide circuits that would appear on the main panel display.  For EasyTouch this will be set to false when the name is set to not used.
+| Y | Y | type | enumObject | One of the supported circuit functions or types associated with the model of OCP.
+| N | Y | lightingTheme | enumObject | The currently selected lighting theme for color changing light circuits.  NOTE: This will not be emitted for *Touch controllers or circuits that are not declared as a theme enabled light.
+| Y | Y | level | number | When the circuit is a dimmer circuit this is the percentage level of the dimmer. 0-100 |
 
 
 
