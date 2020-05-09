@@ -162,7 +162,7 @@ Property Definitions
 ### 6. Circuit Group
 Provides the state of a circuit group assigned to the OCP.
 
-Socket Event: **feature**
+Socket Event: **circuitGroup**
 
 Data Sample
 ```json
@@ -184,6 +184,7 @@ Property Definitions
 | Y | N | nameId | number | The ordinal for the name for *Touch panels.  NOTE: This will not be emitted for IntelliCenter |
 | Y | Y | isOn | boolean | Indicates whether the feature is in the on or off state. |
 | Y | Y | showInFeatures | boolean | Indicates whether the showInFeatures flag has been set for this group.  NOTE: This is available on IntelliTouch and IntelliCenter to hide circuits that would appear on the main panel display.  For EasyTouch this will be set to false when the name is set to "not used."
+| Y | Y | eggTimer | number | The current egg timer setting for the circuit group in minutes.
 | Y | Y | type | enumObject | One of the supported circuit group types.
 | Y | Y | circuits | equiment[] | An array containing the grouped equipment items on the circuit group.  Each element will represent a [Circuit object](#4-Circuit) or a [Feature object](#5-Feature).  An equipmentType property on each element of the array will indicate which type it is. |
 
