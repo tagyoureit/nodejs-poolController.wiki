@@ -318,7 +318,7 @@ Property Definitions
 | *Touch | *Center | Name | Type | Comments |
 | :---:  | :---:   | -----| ---- | -------- |
 | Y | Y | id | number | The id of the schedule |
-| Y | Y | circuit | circuit \| feature \| circuitGroup \| lightGroup | The [circuit](#4-circuit), [feature](#5-feature), [circuitGroup](#6-circuit-group) or lightGroup scheduled. |
+| Y | Y | equipment | The [circuit](#4-circuit), [feature](#5-feature), [circuitGroup](#6-circuit-group) or lightGroup scheduled. |
 | Y | Y | isOn | boolean | Indicates whether the schedule is currently active. |
 | Y | Y | startTime | number | The number of minutes from midnight that the schedule will start.  |
 | Y | Y | endTime | number | The number of minutes from midnight that the schedule will end  |
