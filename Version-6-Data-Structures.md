@@ -65,7 +65,7 @@ Data Sample
 Property Definitions
 | *Touch | *Center | Name | Type | Comments |
 | :---:  | :---:   | -----| ---- | -------- |
-| N | Y | id | number | The body identifier in Pool Controller. |
+| Y | Y | id | number | The body identifier in Pool Controller. |
 | Y | Y | name | string | The name of the body identified. |
 | Y | Y | circuit | number | The associated circuit id that is associated with the body.  For most installations this will be 1 for the spa and 6 for the pool.  However, in dual body and multi-body systems this will be the represented circuit id from the i10x or i5x expansion panel |
 | Y | Y | isOn | boolean | Indicates whether the body is currently on.
