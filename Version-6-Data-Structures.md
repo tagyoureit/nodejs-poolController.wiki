@@ -114,7 +114,8 @@ Data Sample
    "name": "Pool Light",
    "isOn": true,
    "showInFeatures": true,
-   "type": {"val": 7, "name": "intellibrite", "desc": "Intellibrite"}
+   "eggTimer": 720,
+   "type": {"val": 7, "name": "intellibrite", "desc": "Intellibrite"},
    "lightingTheme": {"val": 7, "name": "romance", "desc": "Romance"}
 }
 ```
@@ -126,10 +127,64 @@ Property Definitions
 | Y | N | nameId | number | The ordinal for the name for *Touch panels.  NOTE: This will not be emitted for IntelliCenter |
 | Y | Y | isOn | boolean | Indicates whether the circuit is in the on or off state. |
 | Y | Y | showInFeatures | boolean | Indicates whether the showInFeatures flag has been set for the circuit.  NOTE: This is available on IntelliTouch and IntelliCenter to hide circuits that would appear on the main panel display.  For EasyTouch this will be set to false when the name is set to not used.
+| Y | Y | eggTimer | number | The current egg timer setting for the circuit in minutes.
 | Y | Y | type | enumObject | One of the supported circuit functions or types associated with the model of OCP.
 | N | Y | lightingTheme | enumObject | The currently selected lighting theme for color changing light circuits.  NOTE: This will not be emitted for *Touch controllers or circuits that are not declared as a theme enabled light.
 | Y | Y | level | number | When the circuit is a dimmer circuit this is the percentage level of the dimmer. 0-100 |
 
+### 5. Feature
+Provides the state of a feature assigned to the OCP.
 
+Socket Event: **feature**
+
+Data Sample
+```json
+{
+   "id": 130,
+   "name": "Sheer Descent",
+   "isOn": true,
+   "showInFeatures": true,
+   "eggTimer": 720,
+   "type": {"val": 0, "name": "generic", "desc": "Generic"}
+}
+```
+Property Definitions
+| *Touch | *Center | Name | Type | Comments |
+| :---:  | :---:   | -----| ---- | -------- |
+| Y | Y | id | number | The id of the feature on the panel. |
+| Y | Y | name | string | The name of the feature. |
+| Y | N | nameId | number | The ordinal for the name for *Touch panels.  NOTE: This will not be emitted for IntelliCenter |
+| Y | Y | isOn | boolean | Indicates whether the feature is in the on or off state. |
+| Y | Y | showInFeatures | boolean | Indicates whether the showInFeatures flag has been set for the feature.  NOTE: This is available on IntelliTouch and IntelliCenter to hide circuits that would appear on the main panel display.  For EasyTouch this will be set to false when the name is set to "not used."
+| Y | Y | eggTimer | number | The current egg timer setting for the feature in minutes.
+| Y | Y | type | enumObject | One of the supported feature functions or types associated with the model of OCP.
+
+### 6. Circuit Group
+Provides the state of a circuit group assigned to the OCP.
+
+Socket Event: **feature**
+
+Data Sample
+```json
+{
+   "id": 194,
+   "name": "Water Features",
+   "isOn": true,
+   "showInFeatures": true,
+   "eggTimer":720,
+   "equipmentType": "circuitGroup",
+   "circuits": []
+}
+```
+Property Definitions
+| *Touch | *Center | Name | Type | Comments |
+| :---:  | :---:   | -----| ---- | -------- |
+| Y | Y | id | number | The id of the group on the panel. |
+| Y | Y | name | string | The name of the group. |
+| Y | N | nameId | number | The ordinal for the name for *Touch panels.  NOTE: This will not be emitted for IntelliCenter |
+| Y | Y | isOn | boolean | Indicates whether the feature is in the on or off state. |
+| Y | Y | showInFeatures | boolean | Indicates whether the showInFeatures flag has been set for this group.  NOTE: This is available on IntelliTouch and IntelliCenter to hide circuits that would appear on the main panel display.  For EasyTouch this will be set to false when the name is set to "not used."
+| Y | Y | type | enumObject | One of the supported circuit group types.
+| Y | Y | circuits | equiment[] | An array containing the grouped equipment items on the circuit group.  Each element will represent a [Circuit object](#4-Circuit) or a [Feature object](#5-Feature).  An equipmentType property on each element of the array will indicate which type it is. |
 
 
