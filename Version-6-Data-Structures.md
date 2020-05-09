@@ -187,4 +187,111 @@ Property Definitions
 | Y | Y | type | enumObject | One of the supported circuit group types.
 | Y | Y | circuits | equiment[] | An array containing the grouped equipment items on the circuit group.  Each element will represent a [Circuit object](#4-Circuit) or a [Feature object](#5-Feature).  An equipmentType property on each element of the array will indicate which type it is. |
 
+### 7. Virtual Circuit
+Provides the state of a virtual circuit emitted from the OCP.  Virtual circuits are those items that can be used as triggers for schedules, valves, and other items.
+
+Socket Event: **virtualCircuit**
+
+Data Sample
+```json
+{
+   "id": 252,
+   "name": "Solar",
+   "isOn": true,
+   "eggTimer": 720,
+   "type": {"val": 252, "name": "solar", "desc": "Solar"}
+}
+```
+Property Definitions
+| *Touch | *Center | Name | Type | Comments |
+| :---:  | :---:   | -----| ---- | -------- |
+| Y | Y | id | number | The id of the virtual circuit on the panel. |
+| Y | Y | name | string | The name of the virtual circuit. |
+| Y | Y | isOn | boolean | Indicates whether the virtual circuit is in the on or off state. |
+| Y | Y | type | enumObject | One of the supported virtual circuit types associated with the model of OCP.  The name portion of this enumeration is standardized between panel types.  This is to make it easier to identify when for instance the solar heater is in use. |
+
+### 8. Pump
+Provides the state of a pump emitted from the OCP.  The types of supported pumps are determined by the installed OCP. 
+
+Socket Event: **pump**
+
+Data Sample
+```json
+{
+   "id": 1,
+   "name": "Filter",
+   "address": 96,
+   "command": 10,
+   "driveState": 2,
+   "mode": 2,
+   "ppc": 0,
+   "rpm": 2350,
+   "watts": 539,
+   "time": 1195,
+   "status": {"val": 1, "name": "ok", "desc": "Ok"},
+   "type": {"val": 3, "name": "vs", "desc": "IntelliFlo VS"}
+}
+```
+Property Definitions
+| *Touch | *Center | Name | Type | Comments |
+| :---:  | :---:   | -----| ---- | -------- |
+| Y | Y | id | number | The id of the pump on the panel. |
+| Y | Y | name | string | The name assigned to the pump. |
+| Y | Y | address | number | The address assigned to the pump for communications. |
+| Y | Y | command | number | Bitmask identifying the command bits that are reflected on the pump.  Bit 2 indicates that it is powered on in standby and bit 4 indicates that it is currently running.  |
+| Y | Y | driveState | number |   |
+| Y | Y | mode | number | The operations mode selected on the pump.  |
+| Y | Y | ppc | number | Pump pressure curve  |
+| Y | Y | rpm | number | The current rpms on the pump if the pump reports it.  |
+| Y | Y | flow | number | The current flow from the pump in the defined units.  |
+| Y | Y | time | number | Run time in minutes.  Early model VS pumps report this as total run-time up to 568 hours and 8 minutes then resets.  |
+| Y | Y | status | enumObject | The current status value of the pump.  This can be one of the following values: ok, filterWarning, overCurrent, priming, systemBlocked, generalAlarm, powerOutage, overCurrent2, overVoltage, or commLost |
+| Y | Y | type | enumObject | The type of pump represented by this object.  This can be one of the following values: vs, vf, vsf, vs+svrs, ss, or ds depending on the model of OCP.  Additional attributes such as the max number of circuits, min/max flow/speed, whether the pump supports RS485 addresses may also be available on the type depending on the pump type. |
+| Y | Y | flowUnits | enumObject | The flow units that are assigned to the pump. This can be either lpm or gpm depending on the reporting. |
+
+### 9. Chlorinator
+Provides the state of a chlorinator such as IntelliChlor or IChlor attached to the OCP.
+
+Socket Event: **chlorinator**
+
+Data Sample
+```json
+{
+   "id": 1,
+   "name": "Intellichlor--40",
+   "poolSetpoint": 50,
+   "spaSetpoint": 11,
+   "saltLevel": 2900,
+   "saltRequired": 141.67,
+   "lastComm": 1588989379454
+   "superChlor": false,
+   "superChlorHours": 7,
+   "superChlorRemaining": 0,
+   "currentOutput": 50,
+   "targetOutput": 50
+   "status": {"val": 0, "name": "ok", "desc": "Ok"},
+   "type": {"val": 0, "name": "pentair", "desc": "Pentair"},
+   "body": {<body>}
+}
+```
+Property Definitions
+| *Touch | *Center | Name | Type | Comments |
+| :---:  | :---:   | -----| ---- | -------- |
+| Y | Y | id | number | The id of the chlorinator on the panel.  With special equipment and IntelliCenter, up to 4 chlorinators can be supported. |
+| Y | Y | name | string | The name assigned to the chlorinator. |
+| Y | Y | poolSetpoint | number | The percentage of output applied to the pool. |
+| Y | Y | spaSetpoint | number | The percentage of output applied to the spa.  |
+| Y | Y | saltLevel | number | The current salt level in ppm  |
+| Y | Y | saltRequired | number | The amount of salt required in lbs to get the salt level to 3400.  |
+| Y | Y | lastComm | number | The last time that the chlorinator communicated in *nix epoch time.  |
+| Y | Y | superChlor | number | Indicates whether the chlorinator is super chlorinating.  |
+| Y | Y | superChlorHours | number | The number of hours set for super chlorination.  |
+| Y | Y | superChlorRemaining | number | The number of seconds remaining for super chlorination.  This value will be 0 if the super chlorination cycle is not currently active.  |
+| Y | Y | currentOutput | number | The current output setting that is in use.  |
+| Y | Y | targetOutput | number | The target output for the chlorinator.  This is retained if the superChlorination cycle is underway.  |
+| Y | Y | status | enumObject | The current status of the chlorinator.  This can be one of the following values: ok, lowflow, lowsalt, verylowsalt, highcurrent, clean, lowvoltage, lowtemp, or commlost |
+| Y | Y | type | enumObject | The type of chlorinator represented by this object. This can be aquarite, pentair, or unknown. |
+
+
+
 
