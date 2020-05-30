@@ -35,14 +35,14 @@ Click the `Off` button to set on output %.  (Note: 0% will be treated as off.)
 
 <img src="https://tagyoureit.github.io/nodejs-poolController/images/Chlorinator/ChlorSet.jpeg" width="400px">
 
-When the chlorinator is set and the **pool circuit is on** (this is currently a safety feature) the app will control the chlorinator.
+When the chlorinator pool set point is set the app will control the chlorinator.
 
 <img src="https://tagyoureit.github.io/nodejs-poolController/images/Chlorinator/ChlorRunning.jpeg" width="400px">
 
 
 # FAQ
 * Why does the pool circuit need to be on?
-  It's a safety feature.  Maybe it shouldn't be there... let me know what you think.
+  ~~It's a safety feature.  Maybe it shouldn't be there... let me know what you think.~~ Removed this requirement.
 
 * Can I set my chlorinator to Super Chlorinate?
   Just set it to 100%.  It's the same thing.
