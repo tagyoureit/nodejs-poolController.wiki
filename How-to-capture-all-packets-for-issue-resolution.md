@@ -26,9 +26,6 @@ This method allows you to start, stop and download the file from a web browser.
 
 2. Select either `Capture with Reset` or `Capture without Reset` and click the button.  `Capture with Reset` will make a backup of your `poolConfig.json/poolState.json` in the `/data` directory.
 
-![#f03c15](https://via.placeholder.com/15/f03c15/000000?text=+) `Note: Capture with Reset has a small issue. 
- Please use the 'Command line - with a clean configuration' option to start your app.  You can still continue to step 3 after you load the app.`
-
 <img src="https://tagyoureit.github.io/nodejs-poolController/images/packetCapture/startCapture.jpeg" width="400px">
 
 3. Click stop when you have captured the information required to diagnose the issue.
@@ -43,8 +40,6 @@ This method calls the same API's as the -webClient method but can be useful if y
 Start the capture with either:
 * _server_:4200/app/config/startPacketCapture - this will call a "reset" of your poolController app.  This method will make a backup of your `poolConfig.json/poolState.json` in the `/data` directory.
 
-![#f03c15](https://via.placeholder.com/15/f03c15/000000?text=+) `Note: Capture with Reset has a small issue. 
- Please use the 'Command line - with a clean configuration' option to start your app.  You can still continue to step 3 after you load the app.`
 * _server_:4200/app/config/startPacketCaptureWithoutReset - starts a capture with your existing configuration.
 
 Stop the capture with:
