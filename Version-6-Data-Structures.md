@@ -363,3 +363,47 @@ Property Definitions
 
 
 
+### 12. ChemControllers
+Provides the state of a defined chem controller.
+
+Socket Event: **chemController**
+
+```json
+{
+  "id": 1,
+  "name": "Chem Controller 1",
+  "type": {"val": 3, "name": "homegrown", "desc": "Homegrown"},
+  "acidTankLevel": 3,
+  "orpTankLevel": 6,
+  "pHLevel": 7.4,
+  "orpLevel": 702.4,
+  "saltLevel": 3650,
+  "saturationIndex": 0.3,
+  "status": {"val": 1, "name": "nocomms", "desc": "No Communication"},
+  "status1": {"val": 37, "name": "dosingAuto", "desc": "Dosing - Auto"},
+  "status2": {"val": 20, "name": "ok", "desc": "Ok"},
+  "temp": 78,
+  "tempUnits": {"val": 0, "name": "F", "desc": "Fahrenheit"},
+
+}
+```
+
+Property enums can be obtained through `/config/options/chemControllers`.
+
+Property Definitions
+| *Touch | *Center | Name | Type | Comments |
+| :---:  | :---:   | -----| ---- | -------- |
+| Y | Y | id | number | The id of the schedule |
+| Y | Y | type | enumObject | The type of chem controller |
+| Y | Y | acidTankLevel | number | 0-6 level of the acid tank |
+| Y | Y | orpTankLevel | number | 0-6 level of the orp tank |
+| Y | Y | phLevel | number | ph reading  |
+| Y | Y | orpLevel | number | orp reading |
+| Y | Y | saltLevel | number | Salt reading in the pool.  This can come from the IntelliChlor, IntelliChem or manual entry  |
+| Y | Y | saturationIndex | number | LSI calculated value  |
+| Y | Y | status | enumObject | Communications to the chem controller  |
+| Y | Y | status1 | enumObject | Dosing status (ph tank?) |
+| Y | Y | status2 | enumObject | Dosing status (orp tank?)  |
+| Y | Y | temp | number | Water temp  |
+| Y | Y | tempUnits | enumObject | Object representing F or C units  |
+
