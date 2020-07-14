@@ -1,4 +1,6 @@
-This article goes into more detail on the RS-485 adapter that you need to run this code.  
+Jump to [What are failed packets?](#failed-packets)
+
+# This article goes into more detail on the RS-485 adapter that you need to run this code.  
 
 ## Step 1
 
@@ -100,3 +102,31 @@ to match the port you see above.
 ## Step 6
 
 Run the nodejs-poolController app and it should talk to your Pentair pool system.
+
+<a name="failed-packets" />
+
+# Failed packets
+
+Failed packets are a normal part of RS-485 communications.  RS-485 communications (with all pool equipment) uses a single pair of data wires (D+/D-) and it is half-duplex.  This simply means that there is no "RTS" (Ready to send) signal and any piece of equipment can start talking at any time.  It's like getting on a conference call and everyone is talking at the same time.  Sometimes the equipment needs to say "sorry, your message came across garbled please say that again."  This is a collision and we track it as a failed message.
+
+`Failed:{"bytesReceived":1622219,"success":65256,"failed":46,"bytesSent":744}`
+
+In normal communications, collisions should be well below 5% and often below 1%.  In the example just above this is comms for an EasyTouch that has been running overnight.  
+
+## When are failed packets an issue?
+
+Failed packets are only an issue if they interfere with the normal functioning of the equipment.  Otherwise, don't worry about them.
+
+## But my failure rate is above 5%!
+
+First, look at the previous question.  Is it an issue?  
+
+### Why is my failure rate so high?
+
+There are usually only a few reasons why the failure rate is very high.  In order of likeliness:
+
+1. You have some loose wires and there is a poor physical connection between devices
+1. Your RS-485 adapter is on the fritz.  Spend $7 and get a new one.
+1. You have multiple applications accessing the serial port and they are competing with each other
+1. You are using Socat to send RS-485 communications from a physical adapter to a remote machine and the network connection is unstable
+1. Your equipment is going bad.  This is pretty unlikely and you will probably have other things wrong with the equipment as well.
