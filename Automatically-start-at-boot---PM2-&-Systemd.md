@@ -1,3 +1,7 @@
+[PM2](#module_nodejs-poolController--pm2), [Systemd](module_nodejs-poolController--systemd), [init.d](#module_nodejs-poolController--initd)
+
+<a name="module_nodejs-poolController--pm2"></a>
+# PM2
 Thanks to @rerouted
 How to get PM2 installed and running poolController on RPi or Linux
 
@@ -64,5 +68,58 @@ module.exports = {
 
 `pm2 logs` is useful for looking at the console logs of your app(s) for troubleshooting.
 
-### Another alternative method
-Props to @antamy.  Another approach to an `etc/init.d` script.  The script is `runAtBoot.sh`.  See https://github.com/chovy/node-startup for instructions to use this script.
+<a name="module_nodejs-poolController--systemd"></a>
+# Systemd
+
+[Submitted by @dkossman](https://github.com/tagyoureit/nodejs-poolController/issues/191)
+This systemd setup worked for me on Raspbian - can you add to the README? Seems like it might be helpful for others. This is based on a gitter post by @guru-florida, slightly adjusted for my configuration.
+
+`pi> sudu vi /etc/systemd/system/poolController.service # or your favorite editor`
+
+this file should contain the following. You may need to edit to adjust the user, working directory, or start command for your installation and OS:
+
+```
+[Unit]
+Description=NodeJS Pool Controller
+Documentation=https://github.com/tagyoureit/nodejs-poolController/
+After=network.target
+
+[Service]
+Environment=NODE_ENV=production
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/nodejs-poolController
+ExecStart=/usr/local/bin/node dist/app.js
+Restart=on-failure
+RestartSec=15s
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Then run these commands:
+
+```
+pi> sudo systemctl daemon-reload
+pi> sudo systemctl enable poolController
+pi> sudo systemctl start poolController
+```
+
+To check the status of the service:
+`pi> systemctl status poolController`
+
+To tail the log:
+`pi> sudo -n journalctl -o cat -n 2500 -f -u poolController # tail the poolController log, -u option is based on service name`
+
+To stop, restart or disable the service, use the appropriate systemctl command:
+
+```
+pi> sudo systemctl stop poolController
+pi> sudo systemctl restart poolController
+pi> sudo systemctl disable poolController
+```
+
+<a name="module_nodejs-poolController--initd"></a>
+# Another alternative method
+Props to @antamy.  Another approach to an `etc/init.d` script.  The script is [runAtBoot.sh](https://github.com/tagyoureit/nodejs-poolController/blob/5.x-archive/scripts/runAtBoot.sh).  See https://github.com/chovy/node-startup for instructions to use this script.
+
