@@ -408,7 +408,7 @@ Property Definitions
 | Y | Y | tempUnits | enumObject | Object representing F or C units  |
 
 
-### 13. Valves
+### 13. Valve
 Provides the state of a defined valve.
 
 Socket Event: **valve**
