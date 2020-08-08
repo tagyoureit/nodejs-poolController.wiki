@@ -351,7 +351,7 @@ Property Definitions
 | *Touch | *Center | Name | Type | Comments |
 | :---:  | :---:   | -----| ---- | -------- |
 | Y | Y | id | number | The id of the schedule |
-| Y | Y | equipment | The [circuit](#4-circuit), [feature](#5-feature), [circuitGroup](#6-circuit-group) or [lightGroup](#7-light-group) scheduled. |
+| Y | Y | circuit | equipment | The [circuit](#4-circuit), [feature](#5-feature), [circuitGroup](#6-circuit-group) or [lightGroup](#7-light-group) scheduled. |
 | Y | Y | isOn | boolean | Indicates whether the schedule is currently active. |
 | Y | Y | startTime | number | The number of minutes from midnight that the schedule will start.  |
 | Y | Y | endTime | number | The number of minutes from midnight that the schedule will end  |
@@ -393,7 +393,7 @@ Property enums can be obtained through `/config/options/chemControllers`.
 Property Definitions
 | *Touch | *Center | Name | Type | Comments |
 | :---:  | :---:   | -----| ---- | -------- |
-| Y | Y | id | number | The id of the schedule |
+| Y | Y | id | number | The id of the chem controller |
 | Y | Y | type | enumObject | The type of chem controller |
 | Y | Y | acidTankLevel | number | 0-6 level of the acid tank |
 | Y | Y | orpTankLevel | number | 0-6 level of the orp tank |
@@ -407,3 +407,37 @@ Property Definitions
 | Y | Y | temp | number | Water temp  |
 | Y | Y | tempUnits | enumObject | Object representing F or C units  |
 
+
+### 13. Valves
+Provides the state of a defined valve.
+
+Socket Event: **valve**
+
+```json
+{
+  "id": 1,
+  "name": "Valve A",
+  "circuit": {<circuit|feature|circuitGroup|lightGroup|virtualCircuit>},
+  "type": {"val": 0, "name": "standard", "desc": "Standard"},
+  "isDiverted": true,
+  "isIntake": false,
+  "isReturn": false,
+  "isVirtual": false,
+  "pinId": 0
+}
+```
+
+Property enums can be obtained through `/config/options/valves`.
+
+Property Definitions
+| *Touch | *Center | Name | Type | Comments |
+| :---:  | :---:   | -----| ---- | -------- |
+| Y | Y | id | number | The id assigned to the valve.  Virtual valves will start at id = 50. |
+| Y | Y | name | string | The name assigned to the valve |
+| Y | Y | type | enumObject | The type of valve |
+| Y | Y | circuit | equipment | The [circuit](#4-circuit), [feature](#5-feature), [circuitGroup](#6-circuit-group), [lightGroup](#7-light-group) or [virtualCircuit](#8-virtual-circuit) assigned to the valve. |
+| Y | Y | isDiverted | boolean | A flag indicating whether the valve is currently diverted.  This is based upon the state of the assigned circuit. |
+| Y | Y | isIntake | boolean | Identifies whether the valve is tied to the body intake. |
+| Y | Y | isReturn | boolean | Identifies whether the valve is tied to the body return.  |
+| Y | Y | isVirtual | boolean | Defines whether the valve is controlled by the OCP.  When true the valve should be controlled by external processes. |
+| Y | Y | pinId | number | A numeric value the identifies an i/o pin for an external controller.  This can be used to automate virtual valves.  |
