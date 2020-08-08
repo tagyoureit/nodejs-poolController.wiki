@@ -59,7 +59,7 @@ Add/configure the following under `interfaces` in `config.json`.
 ```
 You will need to set the url used to trigger the relay.  Each time the state of a valve needs to change, the interface will be triggered.  In turn the http request will be sent to the defined valve controller based upon your settings.  
 
-The default defined path for the valve is ```<ip:port>/<pinId>/<on|off>```.  This is done by defining the binding for the path as ```/@bind=data.pinId;/@bind=data.isDiverted ? 'on' : 'off';``` which at runtime is tokenized and translated into the appropriate url (e.g. <ip:port>/20/on).
+The default defined path for the valve is ```<ip:port>/<pinId>/<on|off>```.  This is done by defining the binding for the path as ```/@bind=data.pinId;/@bind=data.isDiverted ? 'on' : 'off';``` which at runtime is tokenized and translated into the appropriate url (e.g. ```http://<ip:port>/20/on```).
 
 If you wish to modify the bindings, make a copy of the valveRelays.json in the web/bindings directory.  Then either change the filename identified in the config.json section or add a new section with a new name (e.g "myValveRelay").  Up to 100 virtual valves can be defined in the dashPanel configuration pages.
 
