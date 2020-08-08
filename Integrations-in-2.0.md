@@ -40,6 +40,29 @@ Add/configure the following under `interfaces` in `config.json`.
       }
 ```
 
+### Valve Relays
+poolController supports the ability to emit http requests to an external valve relay controller.  This can be a Raspberry Pi, Arduino, or standalone relay board that supports http operation.  For the most part these bindings are a starting point for anyone out there who would like to add valve support beyond the capabilities of their OCP.  What poolController does is monitor the circuits assigned to the specified valve. When the state changes it then triggers valve state changes that indicate the desired state of the valve. The state is either diverted or not at this point.  When that state changes this interface is triggered during this change, an http request is called to the identified controller.
+
+**IMPORTANT:** Be very careful with your valve configurations.  You should always ensure there is no way to dead head a pump.  This could cause damage to the equipment if you do.  This is true for any automated or not valve configuration on your pool.  Be warned I have had several CV24s over the years fail to move when commanded.  The motors can go bad, the cams can crack after years of use (in this case the valve will spin around and around), and the micro-switches can fail.  In this instance you are also adding some equipment that could be down at the time it is triggered.  Design carefully!
+
+Add/configure the following under `interfaces` in `config.json`.
+```
+       "valveRelay": {
+        "name": "Valve Relays",
+        "enabled": true,
+        "fileName": "valveRelays.json",
+        "options": {
+          "host": "",
+          "port": 3480
+        }
+      }
+```
+You will need to set the url used to trigger the relay.  Each time the state of a valve needs to change, the interface will be triggered.  In turn the http request will be sent to the defined valve controller based upon your settings.  
+
+The default defined path for the valve is ```<ip:port>/<pinId>/<on|off>```.  This is done by defining the binding for the path as ```/@bind=data.pinId;/@bind=data.isDiverted ? 'on' : 'off';``` which at runtime is tokenized and translated into the appropriate url.
+
+If you wish to modify the bindings, make a copy of the valveRelays.json in the web/bindings directory.  Then either change the filename identified in the config.json section or add a new section with a new name (e.g "myValveRelay").  Up to 100 virtual valves can be defined in the dashPanel configuration pages.
+
 ## Customize the bindings
 You may want to customize the bindings and what information is sent to the bound service.  The bindings files referenced in the configurations can be found in `web/bindings` directory.  
 
