@@ -369,7 +369,6 @@ Provides the state of a defined chem controller.
 Socket Event: **chemController**
 
 ```json
-{
     {
       "id": 1,
       "type": {
@@ -471,7 +470,6 @@ Socket Event: **chemController**
       },
       "saltLevel": 3450
     }
-}
 ```
 
 Property enums can be obtained through `/config/options/chemControllers`.
@@ -481,17 +479,47 @@ Property Definitions
 | :---:  | :---:   | -----| ---- | -------- |
 | Y | Y | id | number | The id of the chem controller |
 | Y | Y | type | enumObject | The type of chem controller |
+| Y | Y | lastComm | number | Time of the last communication |
+| Y | Y | address | number | Address of the chem controller |
 | Y | Y | acidTankLevel | number | 0-6 level of the acid tank |
 | Y | Y | orpTankLevel | number | 0-6 level of the orp tank |
 | Y | Y | phLevel | number | ph reading  |
 | Y | Y | orpLevel | number | orp reading |
+| Y | Y | phDosingStatus | enum | status: dosing/mixing/monitoring  |
+| Y | Y | orpDosingStatus | enum | status: dosing/mixing/monitoring |
+| Y | Y | phDosingTime | number | time of last ph dosing  |
+| Y | Y | orpDosingTime | number | time of last orp dosing |
+| Y | Y | phDosingVolume | number | volume of last ph dosing  |
+| Y | Y | orpDosingVolume | number | volume of last orp dosing |
 | Y | Y | saltLevel | number | Salt reading in the pool.  This can come from the IntelliChlor, IntelliChem or manual entry  |
 | Y | Y | saturationIndex | number | LSI calculated value  |
 | Y | Y | status | enumObject | Communications to the chem controller  |
-| Y | Y | status1 | enumObject | Dosing status (ph tank?) |
-| Y | Y | status2 | enumObject | Dosing status (orp tank?)  |
 | Y | Y | temp | number | Water temp  |
 | Y | Y | tempUnits | enumObject | Object representing F or C units  |
+| Y | Y | firmware | string | firmware of Chem Controller  |
+| Y | Y | alerts | object | Alert statuses (see below)  |
+| Y | Y | warnings | object | Warning statuses (see below)  |
+
+Alert Property Definitions
+|   Name | Type | Comments |
+| -----| ---- | -------- |
+|  flow | object | water flow alert |
+|  ph | object | ph alert |
+|  orp | object | orp alert |
+|  phTank | object | ph Tank alert |
+|  orpTank | object | orp Tank alert |
+|  probeFault | object | probe flow alert |
+
+Warning Property Definitions
+|   Name | Type | Comments |
+| -----| ---- | -------- |
+|  waterChemistry | object | water chemistry warning |
+|  phLockout | object | ph lockout warning |
+|  phDailyLimitReached | object | ph daily limit warning |
+|  orpDailyLimitReached | object | orp daily limit warning |
+|  invalidSetup | object | invalid setup warning |
+|  chlorinatorCommError | object | chlorinator communications warning |
+
 
 
 ### 13. Valve
