@@ -370,21 +370,107 @@ Socket Event: **chemController**
 
 ```json
 {
-  "id": 1,
-  "name": "Chem Controller 1",
-  "type": {"val": 3, "name": "homegrown", "desc": "Homegrown"},
-  "acidTankLevel": 3,
-  "orpTankLevel": 6,
-  "pHLevel": 7.4,
-  "orpLevel": 702.4,
-  "saltLevel": 3650,
-  "saturationIndex": 0.3,
-  "status": {"val": 1, "name": "nocomms", "desc": "No Communication"},
-  "status1": {"val": 37, "name": "dosingAuto", "desc": "Dosing - Auto"},
-  "status2": {"val": 20, "name": "ok", "desc": "Ok"},
-  "temp": 78,
-  "tempUnits": {"val": 0, "name": "F", "desc": "Fahrenheit"},
-
+    {
+      "id": 1,
+      "type": {
+        "val": 2,
+        "name": "intellichem",
+        "desc": "IntelliChem"
+      },
+      "lastComm": 1597701544115,
+      "address": 144,
+      "pHLevel": 7.44,
+      "orpLevel": 787,
+      "pHDosingTime": 13,
+      "orpDosingTime": 0,
+      "pHDosingVolume": 28,
+      "orpDosingVolume": 0,
+      "acidTankLevel": 2,
+      "orpTankLevel": 0,
+      "saturationIndex": -0.18,
+      "tempUnits": {
+        "val": 0,
+        "name": "F",
+        "desc": "Fahrenheit"
+      },
+      "temp": 79,
+      "alarms": {
+        "flow": {
+          "val": 0,
+          "name": "ok",
+          "desc": "Ok - No alarm"
+        },
+        "ph": {
+          "val": 0,
+          "name": "ok",
+          "desc": "Ok - No alarm"
+        },
+        "orp": {
+          "val": 8,
+          "name": "orphigh",
+          "desc": "Alarm - orp High"
+        },
+        "phTank": {
+          "val": 0,
+          "name": "ok",
+          "desc": "Ok - No alarm"
+        },
+        "orpTank": {
+          "val": 0,
+          "name": "ok",
+          "desc": "Ok - No alarm"
+        },
+        "probeFault": {
+          "val": 0,
+          "name": "ok",
+          "desc": "Ok - No alarm"
+        }
+      },
+      "phDosingStatus": {
+        "val": 2,
+        "name": "mixing",
+        "desc": "Dosing - Mixing"
+      },
+      "orpDosingStatus": {
+        "val": 2,
+        "name": "mixing",
+        "desc": "Dosing - Mixing"
+      },
+      "firmware": "1.060",
+      "warnings": {
+        "waterChemistry": {
+          "val": 0,
+          "name": "ok",
+          "desc": "Ok - No Warning"
+        },
+        "phLockout": {
+          "val": 0,
+          "name": "ok",
+          "desc": "Ok - No limits reached"
+        },
+        "phDailyLimitReached": {
+          "val": 0,
+          "name": "ok",
+          "desc": "Ok - No limits reached"
+        },
+        "orpDailyLimitReached": {
+          "val": 0,
+          "name": "ok",
+          "desc": "Ok - No limits reached"
+        },
+        "invalidSetup": {
+          "val": 0,
+          "name": "ok",
+          "desc": "Ok - No limits reached"
+        },
+        "chlorinatorCommError": {
+          "val": 0,
+          "name": "ok",
+          "desc": "Ok - No limits reached"
+        }
+      },
+      "saltLevel": 3450
+    }
 }
 ```
 
