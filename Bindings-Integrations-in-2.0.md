@@ -6,6 +6,7 @@ Currently included are bindings for:
 * SmartThings/Hubitat
 * Vera
 * InfluxDB
+* Valve Relays
 
 ### SmartThings/Hubitat
 Add/configure the following under `interfaces` in `config.json`.
@@ -17,11 +18,12 @@ Add/configure the following under `interfaces` in `config.json`.
         "fileName": "smartThings-Hubitat.json",
         "globals": {},
         "options": {
-          "host": "192.168.0.2", // your ip
-          "port": 39501 // default port
+          "host": "192.168.0.2", 
+          "port": 39501 
         }
       },
 ```
+Note: SmartThings and Hubitat use the same drivers and are listed separately in the default config.json.  SmartThings runs on port 39500 and Hubitat runs on 39501.
 
 ### Vera
 Add/configure the following under `interfaces` in `config.json`.
@@ -63,16 +65,6 @@ The default defined path for the valve is ```<ip:port>/<pinId>/<on|off>```.  Thi
 
 If you wish to modify the bindings, make a copy of the valveRelays.json in the web/bindings directory.  Then either change the filename identified in the config.json section or add a new section with a new name (e.g "myValveRelay").  Up to 100 virtual valves can be defined in the dashPanel configuration pages.
 
-## Customize the bindings
-You may want to customize the bindings and what information is sent to the bound service.  The bindings files referenced in the configurations can be found in `web/bindings` directory.  
-
-#### "@bind=read_this;"
-Events and data can be bound with `@bind=somejs;`.  The bindings will replace the "somejs" with valid javascript.  
-
-See [data structures](https://github.com/tagyoureit/nodejs-poolController/wiki/Version-6-Data-Structures) for a list of events and the associated data.
-* eventName = name of the socket output event 
-* data = the data that is sent with the output event
-
 
 ### HTTP Bindings
 
@@ -80,7 +72,7 @@ In the json files are a context section at top:
 ```js
 //(example from SmartThings template)
   "context": {
-    "name":  "SmartThings",  // name of the binding
+    "name":  "Your_HTTP_application",  // name of the binding
     "vars": {},  // not used
     "options": {
       "method": "NOTIFY",  // PUT/GET/Notify/ etc.  Valid http methods.
@@ -111,7 +103,7 @@ The `events` section is an array of objects that will be parsed:
       "enabled": true // optional boolean to disable this event
     }
 ```
-
+## Influx
 ### Influx bindings
 These work in a similar way to the HTTP bindings with some changes.
 
@@ -136,7 +128,7 @@ These work in a similar way to the HTTP bindings with some changes.
 
 ### InfluxDB
 Add/configure the following under `interfaces` in `config.json`.
-```
+```js
        "influxDB": {
         "name": "InfluxDB",
         "type": "influx",
@@ -195,6 +187,159 @@ The events section is an array of events but these define the points, measuremen
       ]
     }
 ```
+
+### MQTT
+
+THIS IS CURRENTLY IN BETA.  To test it out checkout the `mqtt` branch.
+
+
+1. Add/configure the following under `interfaces` in `config.json`.
+```js
+"mqtt": {
+  "name": "MQTT",
+  "type": "mqtt",
+  "enabled": true,
+  "fileName": "mqtt.json",
+  "globals": {},
+  "options": {
+    "protocol": "mqtt://",
+    "host": "10.0.0.170",
+    "port": 1883,
+    "username": "",
+    "password": "",
+    "rootTopic": "pool",
+    "retain": true,
+    "qos": 0
+  }
+}
+```
+2. Make sure to run `npm i` if you switch branches so the MQTT dependencies are installed.
+
+Some key notes (8/26/2020):
+* Current scope is limited to circuits for testing
+* No broadcast of MQTT for initial states/devices; only devices that change will be sent on a topic.  This will be implemented as we move forward.
+
+#### Topics
+`mqtt.json` takes standard websocket emits and converts them to MQTT messages.  
+
+```js
+      "events": [
+        {
+            "name": "circuit",
+            "description": "Populate the circuits topics",
+            "topics": [
+                {
+                    "topic": "state/circuits/@bind=data.id;/@bind=data.name;/isOn/boolean",
+                    "message": "@bind=data.isOn;",
+                    "desciption": "Bind the isOn as a message to the topic."
+                },
+                {
+                    "topic": "state/circuits/@bind=data.id;/customTopicFormatter/@bind=data.name;/isOn",
+                    "message": "@bind=data.isOn;",
+                    "desciption": "Bind the isOn as a message to the topic with a custom replacer, qos and retain setting.",
+                    "formatter": [
+                        {   
+                            "transform":".toLowerCase()"
+                        },
+                        {
+                            "regexkey": "\\s",
+                            "replace": "__",
+                            "description": "Remove whitespace and replace with __"
+                        },
+                        {
+                            "regexkey": "\\/",
+                            "replace": "__",
+                            "description": "Remove / and replace with __"
+                        }
+                    ],
+                    "qos": 2
+                },
+                {
+                    "topic": "state/circuits/@bind=data.id;/@bind=data.name;/isOn/string",
+                    "message": "@bind=data.isOn?'on':'off';",
+                    "desciption": "Bind 'on'/'off' as a message to the topic."
+                },
+                {
+                    "topic": "state/circuits/@bind=data.id;/@bind=data.name;/object",
+                    "message": "@bind=data;",
+                    "desciption": "Bind a JSON object as a message to the topic."
+                }
+            ]
+        }
+    ]
+```
+The way to read the above is:
+1. `"events"` will be searched for all event (emit) names
+2. `"name":"circuit"` will be matched to the circuit (for a single circuit) emit.
+3. Each topic in the topics array will be processed.  In the example above we are taking the circuit emit and turning it into 4 distinct MQTT messages.  This could be useful if you want a separate channel for each attribute of the circuit.  
+4. The `topic` will be evaluated _with the formatter_ for each name.  See below for the `formatter`.
+5. The examples above shows how you can convert the data to a string, boolean, or an object. 
+
+#### Custom formatter
+The custom formatter allows you to define how the variables in the topic will be processed.  The order is:
+1. @bind=...; will be evaluated.  EG `@bind=data.name` will evaluate to `Water Scuppers`.
+2. The formatter is then applied to the result.  
+ * transform `{"transform":".toLowerCase()}"` will be evaluated as `('Water Scuppers').toLowerCase()` ==> `water scuppers`.
+ * regex replace
+  ```js
+    {
+        "regexkey": "\\s",
+        "replace": "",
+        "description": "Remove whitespace"
+    },
+  ```
+  will be evaluated as `new RegExp(regexkey, replace)`.  `water scuppers` ==> `waterscuppers`
+3. Formatters will be applied in the order they are listed and when combined with the `@bind=...;` statements are very powerful.
+
+#### Data bindings and settings
+1. What's the relationship between `config.json` and `mqtt.json`?
+The MQTT interface (like the other interfaces) will use the options in config.json and merge them with the mqtt.json context section.  Think of this as a waterfall effect.
+EG, if we start with 
+```js
+{"mqtt":{
+  "options": {
+    "rootTopic": "pool"
+    }
+  }
+}
+```
+then the root of the topics will be `pool`.  However, if mqtt.json overwrites this with:
+```js
+    "context": {
+        "options": {
+            "rootTopic": "@bind=(state.equipment.model).replace(' ','-').replace('/','').toLowerCase();"
+        }
+    },
+```
+then this context value will be used.  In this case, we are using a variable binding.  If your pool system is "EasyTouch2 8" this custom binding will set the root topic as "easytouch2-8".
+
+Further, some options (like `formatter`) can be defined globally in the mqtt/options/context and overridden in each mqtt/events/topics.
+
+2. What's the formatter?
+With MQTT it's very important to be consistent in naming topics and avoiding special characters like &blank;(space) and `/`.  Camelcase, uppercase, and lowercase can be set via preferences.  In the `mqtt.json` is a formatter option that will be applied to all variables in the topic name.
+
+#### Set values with MQTT
+The MQTT binding will also listen for 
+* rootTopic/#/circuits/setState
+* rootTopic/#/circuits/toggleState
+* rootTopic/#/features/setState
+* rootTopic/#/features/toggleState
+
+Payload/message should follow the same format as the api.  Turn turn off circuit 9 you can send:
+ - topic: "easytouch2-8/state/circuits/setState"
+ - payload: {"id": 9, "isOn": true}
+
+
+## Customize the bindings
+You may want to customize the bindings and what information is sent to the bound service.  The bindings files referenced in the configurations can be found in `web/bindings` directory.  
+
+#### "@bind=read_this;"
+Events and data can be bound with `@bind=somejs;`.  The bindings will replace the "somejs" with valid javascript.  
+
+See [data structures](https://github.com/tagyoureit/nodejs-poolController/wiki/Version-6-Data-Structures) for a list of events and the associated data.
+* eventName = name of the socket output event 
+* data = the data that is sent with the output event
+
 
 # Integrations v2.0 - v5.3
 
