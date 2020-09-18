@@ -190,7 +190,7 @@ The events section is an array of events but these define the points, measuremen
 
 ### MQTT
 
-THIS IS CURRENTLY IN BETA.  To test it out checkout the `mqtt` branch.
+MQTT is released with version 6.1 of njsPC.
 
 
 1. Add/configure the following under `interfaces` in `config.json`.
@@ -215,9 +215,6 @@ THIS IS CURRENTLY IN BETA.  To test it out checkout the `mqtt` branch.
 ```
 2. Make sure to run `npm i` if you switch branches so the MQTT dependencies are installed.
 
-Some key notes (8/26/2020):
-* Current scope is limited to circuits for testing
-* No broadcast of MQTT for initial states/devices; only devices that change will be sent on a topic.  This will be implemented as we move forward.
 
 #### Topics
 `mqtt.json` takes standard websocket emits and converts them to MQTT messages.  
@@ -229,43 +226,24 @@ Some key notes (8/26/2020):
             "description": "Populate the circuits topics",
             "topics": [
                 {
-                    "topic": "state/circuits/@bind=data.id;/@bind=data.name;/isOn/boolean",
-                    "message": "@bind=data.isOn;",
-                    "desciption": "Bind the isOn as a message to the topic."
-                },
-                {
-                    "topic": "state/circuits/@bind=data.id;/customTopicFormatter/@bind=data.name;/isOn",
-                    "message": "@bind=data.isOn;",
-                    "desciption": "Bind the isOn as a message to the topic with a custom replacer, qos and retain setting.",
-                    "formatter": [
-                        {   
-                            "transform":".toLowerCase()"
-                        },
-                        {
-                            "regexkey": "\\s",
-                            "replace": "__",
-                            "description": "Remove whitespace and replace with __"
-                        },
-                        {
-                            "regexkey": "\\/",
-                            "replace": "__",
-                            "description": "Remove / and replace with __"
-                        }
-                    ],
-                    "qos": 2
-                },
-                {
-                    "topic": "state/circuits/@bind=data.id;/@bind=data.name;/isOn/string",
-                    "message": "@bind=data.isOn?'on':'off';",
-                    "desciption": "Bind 'on'/'off' as a message to the topic."
-                },
-                {
-                    "topic": "state/circuits/@bind=data.id;/@bind=data.name;/object",
-                    "message": "@bind=data;",
-                    "desciption": "Bind a JSON object as a message to the topic."
+                    "topic": "state/circuits/@bind=data.id;/@bind=data.name;",
+                    "message": "{\"id\":@bind=data.id;,\"isOn\":@bind=data.isOn?'\"on\"':'\"off\"';}",
+                    "desciption": "Bind 'on'/'off' as a message to the state topic."
                 }
             ]
-        }
+        },
+        {
+            "name": "feature",
+            "description": "Populate the features topics",
+            "topics": [
+                {
+                    "topic": "state/features/@bind=data.id;/@bind=data.name;",
+                    "message": "{\"id\":@bind=data.id;,\"isOn\":@bind=data.isOn?'\"on\"':'\"off\"';}",
+                    "desciption": "Bind 'on'/'off' as a message to the state topic."
+                }
+            ]
+        },
+        ...
     ]
 ```
 The way to read the above is:
@@ -320,12 +298,20 @@ With MQTT it's very important to be consistent in naming topics and avoiding spe
 
 #### Set values with MQTT
 The MQTT binding will also listen for 
-* rootTopic/#/circuits/setState
-* rootTopic/#/circuits/toggleState
-* rootTopic/#/features/setState
-* rootTopic/#/features/toggleState
+      * rootTopic/state/+/setState,
+      * rootTopic/state/+/setstate,
+      * rootTopic/state/+/toggleState,
+      * rootTopic/state/+/togglestate,
+      * rootTopic/state/body/setPoint,
+      * rootTopic/state/body/setpoint,
+      * rootTopic/state/body/heatMode,
+      * rootTopic/state/body/heatmode,
+      * rootTopic/state/+/setTheme,
+      * rootTopic/state/+/settheme,
+      * rootTopic/state/chlorinator
+(both camelCase and lowercase are simply for compatibility)
 
-Payload/message should follow the same format as the api.  Turn turn off circuit 9 you can send:
+Payload/message should follow the same format as the [api](https://tagyoureit.github.io/nodejs-poolcontroller-api/).  Turn turn off circuit 9 you can send:
  - topic: "easytouch2-8/state/circuits/setState"
  - payload: {"id": 9, "isOn": true}
 
