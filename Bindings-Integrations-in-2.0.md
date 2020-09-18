@@ -213,7 +213,7 @@ MQTT is released with version 6.1 of njsPC.
   }
 }
 ```
-2. Make sure to run `npm i` if you switch branches so the MQTT dependencies are installed.
+2. Make sure to run `npm i` if you intend to use the MQTT so dependencies are installed.
 
 
 #### Topics
