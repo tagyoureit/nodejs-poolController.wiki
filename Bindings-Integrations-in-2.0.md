@@ -297,7 +297,8 @@ Further, some options (like `formatter`) can be defined globally in the mqtt/opt
 With MQTT it's very important to be consistent in naming topics and avoiding special characters like &blank;(space) and `/`.  Camelcase, uppercase, and lowercase can be set via preferences.  In the `mqtt.json` is a formatter option that will be applied to all variables in the topic name.
 
 #### Set values with MQTT
-The MQTT binding will also listen for 
+The MQTT binding will also listen for:
+
       * rootTopic/state/+/setState,
       * rootTopic/state/+/setstate,
       * rootTopic/state/+/toggleState,
@@ -312,8 +313,8 @@ The MQTT binding will also listen for
 (both camelCase and lowercase are simply for compatibility)
 
 Payload/message should follow the same format as the [api](https://tagyoureit.github.io/nodejs-poolcontroller-api/).  Turn turn off circuit 9 you can send:
- - topic: "easytouch2-8/state/circuits/setState"
- - payload: {"id": 9, "isOn": true}
+ - topic: `easytouch2-8/state/circuits/setState`
+ - payload: `{"id": 9, "isOn": true}`
 
 
 ## Customize the bindings
