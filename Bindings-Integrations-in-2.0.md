@@ -7,6 +7,8 @@ Currently included are bindings for:
 * Vera
 * InfluxDB
 * Valve Relays
+* MQTT
+* Relay Equipment Manager
 
 ### SmartThings/Hubitat
 Add/configure the following under `interfaces` in `config.json`.
