@@ -31,7 +31,8 @@ This method allows you to start, stop and download the file from a web browser.
 3. Click stop when you have captured the information required to diagnose the issue.
 <img src="https://tagyoureit.github.io/nodejs-poolController/images/packetCapture/stopCapture.jpeg" width="400px">
 
-The browser will automatically download a file called `Replay.zip` that you can attach to the issue.
+The browser will automatically download a file called `Replay.zip` that you can attach to the issue. **NOTE: Some users have experienced issues with the browser downloading the file.  Please make sure that you can unzip it before uploading to a case/forums.  If the zip file is broken, you can manually retrieve it from `./logs` directory under the directory where the app is installed.**
+
 <img src="https://tagyoureit.github.io/nodejs-poolController/images/packetCapture/downloadCapture.jpeg" width="400px">
 
 ## API method
