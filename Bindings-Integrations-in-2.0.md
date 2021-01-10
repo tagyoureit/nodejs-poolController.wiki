@@ -148,7 +148,7 @@ Add/configure the following under `interfaces` in `config.json`.
       }
 ```
 
-The events section is an array of events but these define the points, measurements, tags and fields.  
+You can override the above options, and also fine tune your measurements that are stored in Influx by editing the bindings file.  The file is `./web/bindings/influxDB.json`.  The events section is an array of events and these define the points, measurements, tags and fields.  
 ```js
 // events section
 {
