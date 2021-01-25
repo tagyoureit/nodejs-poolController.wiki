@@ -311,7 +311,13 @@ The MQTT binding will also listen for:
       * rootTopic/state/body/heatmode,
       * rootTopic/state/+/setTheme,
       * rootTopic/state/+/settheme,
-      * rootTopic/state/chlorinator
+      * rootTopic/state/temps,
+      * rootTopic/config/tempSensors,
+      * rootTopic/config/chlorinator,
+      * rootTopic/state/chlorinator,
+      * rootTopic/config/chemController,
+      * rootTopic/state/chemController
+
 (both camelCase and lowercase are simply for compatibility)
 
 Payload/message should follow the same format as the [api](https://tagyoureit.github.io/nodejs-poolcontroller-api/).  Turn turn off circuit 9 you can send:
