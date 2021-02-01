@@ -15,6 +15,7 @@ In that directory will be the following:
 
 There are three ways to complete the process:
 1. -webClient
+1. dashPanel
 1. Command line
 1. API
 
@@ -34,6 +35,36 @@ This method allows you to start, stop and download the file from a web browser.
 The browser will automatically download a file called `Replay.zip` that you can attach to the issue. **NOTE: Some users have experienced issues with the browser downloading the file.  Please make sure that you can unzip it before uploading to a case/forums.  If the zip file is broken, you can manually retrieve it from `./logs` directory under the directory where the app is installed.**
 
 <img src="https://tagyoureit.github.io/nodejs-poolController/images/packetCapture/downloadCapture.jpeg" width="400px">
+
+## -dashPanel
+If you are using dashPanel as your web client, you can create the capture files and have them downloaded to your browser.  
+
+1. To begin, click the hamburger menu on the upper left corner of the dashPanel display to open the settings menu.
+
+![image](https://user-images.githubusercontent.com/47839015/106489792-fcc45100-6469-11eb-9033-041958b63f8a.png)
+
+2. Select the logging tab in the settings window and click the Capture Replay button.  A dialog will be displayed that allows you to reload the configuration while capturing the communications.
+
+![image](https://user-images.githubusercontent.com/47839015/106490224-74927b80-646a-11eb-928d-6fd5e41c1f50.png)
+
+Under most circumstances a complete reload provides the most information for troubleshooting.  This action is taken when the Capture Configuration Relaod checkbox is checked.  Uncheck this box to capture a particular situation regarding your controller.  For instance, the communications that occur when you turn a circuit on or off.  When you are satisfied with your selections press the Begin Capture button.
+
+![image](https://user-images.githubusercontent.com/47839015/106492628-ff747580-646c-11eb-9352-ec760b9a4f12.png)
+
+3. After pressing the Begin Capture button the Select Capture Options dialog will close and the capture will begin.  At this time the Capture Replay Button will change to Cancel Capture.  If the Capture Configuration Reload option is checked the software will start requesting configuration items from the equipment installed on your pool.
+
+![image](https://user-images.githubusercontent.com/47839015/106493143-9d684000-646d-11eb-9036-c0b14fd185c4.png)
+
+4. Perform the necessary actions to capture the issue in its entirety.  If the issue has to do with the configuration wait until the dashPanel header changes from Loading to Ready.  When you are done capturing the information, navigate to the Logging tab on the Settings dialog and press the Cancel Capture button.
+
+![image](https://user-images.githubusercontent.com/47839015/106493998-b6bdbc00-646e-11eb-8963-171d6b0a3f3f.png)
+
+**IMPORTANT**: Do not leave the the software in the capture mode.  This will continue to capture information at great detail until consumes all the available storage on the device that is running njspc.
+
+5.  After you press the Cancel Capture button the results of the capture will be downloaded to your browser in the form of a .zip file.  Upload that file with a detailed description of your issue.  Depending on your browser platform, this will appear on the footer of the browser.
+
+**IMPORTANT**: In case you didn't read the statement above.  Do not leave the the software in the capture mode.  This will continue to capture information at great detail until consumes all the available storage on the device that is running njspc.
+
 
 ## API method
 This method calls the same API's as the -webClient method but can be useful if you don't have the -webClient running.
