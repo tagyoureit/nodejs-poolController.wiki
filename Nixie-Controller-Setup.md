@@ -49,3 +49,13 @@ To add a circuit click the add circuit button.  A new circuit will appear in the
 
 ![image](https://user-images.githubusercontent.com/47839015/115806515-beb93800-a39b-11eb-9000-8f05aef8fd0c.png)
 
+## Heaters
+You may define up to 32 heaters associated with the bodies on your Nixie controller.  That would be a bit ridiculous but 32 jumped in our heads for some reason.  In most circumstances you may have up to two for each body.  To define your heaters select the gears icon at the top right of dashPanel.  Click the Add Heater button and a new heater panel will appear.  
+
+It is important to define the type of heater we are working with.  If the heater is a gas heater then the connection to the heater relay should be to the fireman's switch on the heater.  If this is a solar heater then the solar relay should be connected to the solar valve in REM.
+
+Select the target body or bodies that the heater is available for.  If you have a shared body and the heater can heat either the pool or spa then select pool/spa from the body dropdown.  If you only want the heater options to be available for the spa for instance select spa.  Once you are done setting the attributes of the heater press the Save Heater button to commit your changes.
+
+![image](https://user-images.githubusercontent.com/47839015/115807785-1e184780-a39e-11eb-99ce-11ccf1718fce.png)
+
+
