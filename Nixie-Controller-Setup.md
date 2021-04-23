@@ -12,7 +12,7 @@ When operating in stand-alone mode Nixie will allow you to define one of four pr
 
 
 ### Nixie Single Body
-Single body controllers are those that have only one filter.  When Nixie Single Body is selected you will only be able to control either a pool or a spa.  No intake or return valves will be created and a single filter will be available.
+Single body controllers are those that have only one body and one filter.  When Nixie Single Body is selected you will only be able to control either a pool or a spa.  No intake or return valves will be created and a single filter will be available.
 
 ### Nixie Shared Body
 Shared body controllers are pool/spa, pool/pool, or spa/spa combinations that share a common filter and filter pump.  In this configuration Nixie will provide you with a single filter an Intake valve, and a Return valve.  The Intake and Return valves should be connected to redirect the water flow so it is drawn from the second body (spa) and returned to the second body (spa) when that body is activated.  This also provides a spillway function for to draw from the pool and return to the spa.
@@ -37,7 +37,7 @@ Follow the instructions for setting up REM and label the GPIO, Sensors, and Rela
 Also take this opportunity to configure your temperature sensors.  As a rule of thumb you need 1 water temperature sensor for each filter.  An air temperature sensor should also be provided.  If you are expecting to set up a solar heater you will also need a solar sensor so the solar heater can calculate the times when solar is beneficial to heat the pool.
 
 ## Filter
-The filter relay(s) define when the filter is operating for the number of bodies you selected for your pool.  For single body and shared body configurations you will have one filter.  For dual body configurations there will be two filters.  For the nodbody's there will be none.  If you are using REM to manage the filter relay select the REM connection.  After selecting the connection, select the filter relay from the Device dropdown.  Once you have provided all the filter attributes click the Save Filter button to commit your changes.  Do this for each filter.
+The filter relay(s) define when the filter is operating for the number of bodies you selected for your pool.  For single body and shared body configurations you will have one filter.  For dual body configurations there will be two filters.  For the no body's there will be none.  If you are using REM to manage the filter relay select the REM connection.  After selecting the connection, select the filter relay from the Device dropdown.  Once you have provided all the filter attributes click the Save Filter button to commit your changes.  Do this for each filter.
 
 ![image](https://user-images.githubusercontent.com/47839015/115805644-3ab28080-a39a-11eb-9440-60d30e998dbb.png)
 
