@@ -41,6 +41,15 @@ The filter relay(s) define when the filter is operating for the number of bodies
 
 ![image](https://user-images.githubusercontent.com/47839015/115805644-3ab28080-a39a-11eb-9440-60d30e998dbb.png)
 
+## Valves
+Automated valves including IntelliValve and CV24s should have constant power applied to at least one pair of their 3 wire connector.  When connecting valves to a relay use a DPST relay where the non-diverted (default position) is connected to the normally open side.  That way if njspc or REM is turned off the valve will cycle to the default position.  The normally closed side should be for the diverted position of the valve.
+
+If you are using a Nixe Shared model then an intake and return valve will have already been created for you. Intake is the valve on the suction side of your pump and return is the valve on the pressure side of your pump.  Nixie will automatically control the position of these valves based upon the body that is currently turned on.  If you add a spillway circuit or feature, these valves will cycle so that water is sucked from the pool and returned to the spa, creating a spillway effect.
+
+You may add a ridiculous number of auxiliary valves to Nixie.  The diverted position of these valves are triggered by the state of the circuit or feature you assign to it.  For instance, if you have a circuit named Sheer Descent, then whenever the Sheer Descent circuit is energized the valve will be triggered to the diverted position.  If you are using REM select the connection and device that the valve is connected to.
+
+![image](https://user-images.githubusercontent.com/47839015/115969089-1668b800-a4f0-11eb-99c0-552f33d84430.png)
+
 
 ## AUX Circuits
 AUX Circuits are any device that is controlled by a relay.  To configure a circuit click the gears icon in the upper right hand corner of dashPanel then select the circuits tab.  On the AUX Circuits tab the pre-defined circuits to operate the stand-alone controller will already be there.  You do not attach these to REM as they are controlled via the filter relay(s).
