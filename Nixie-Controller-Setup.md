@@ -42,7 +42,7 @@ The filter relay(s) define when the filter is operating for the number of bodies
 ![image](https://user-images.githubusercontent.com/47839015/115805644-3ab28080-a39a-11eb-9440-60d30e998dbb.png)
 
 ## Valves
-Automated valves including IntelliValve and CV24s should have constant power applied to at least one pair of their 3 wire connector.  When connecting valves to a relay use a DPST relay where the non-diverted (default position) is connected to the normally open side.  That way if njspc or REM is turned off the valve will cycle to the default position.  The normally closed side should be for the diverted position of the valve.
+Automated valves including IntelliValve and CV24s should have constant power applied to at least one pair of their 3 wire connector.  When connecting valves to a relay use a SPDT relay where the non-diverted (default position) is connected to the normally open side.  That way if njspc or REM is turned off the valve will cycle to the default position.  The normally closed side should be for the diverted position of the valve.
 
 If you are using a Nixe Shared model then an intake and return valve will have already been created for you. Intake is the valve on the suction side of your pump and return is the valve on the pressure side of your pump.  Nixie will automatically control the position of these valves based upon the body that is currently turned on.  If you add a spillway circuit or feature, these valves will cycle so that water is sucked from the pool and returned to the spa, creating a spillway effect.
 
