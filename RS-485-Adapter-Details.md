@@ -8,7 +8,7 @@ Read the README carefully!  It mentions the need for a physical RS485 adapter as
 
 ## Step 2
 
-Do you own an RS485 adapter?  This is different from a standard serial port adapter.  I recommend this [JBTek](https://www.amazon.com/JBtek-Converter-Adapter-ch340T-Supported/dp/B00NKAJGZM/ref=sr_1_1?ie=UTF8&qid=1524495023&sr=8-1&keywords=jbtek+rs485) for $6.99 on Amazon.
+Do you own an RS485 adapter?  This is different from a standard serial port adapter.  ~~I recommend this [JBTek](https://www.amazon.com/JBtek-Converter-Adapter-ch340T-Supported/dp/B00NKAJGZM/ref=sr_1_1?ie=UTF8&qid=1524495023&sr=8-1&keywords=jbtek+rs485) for $6.99 on Amazon.~~ We are no longer recommending the JBTek due to a significant number of failures.
 
 ## Step 3
 
