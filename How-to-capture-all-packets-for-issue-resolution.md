@@ -1,4 +1,4 @@
-# Packet capture - 6.0 
+# Packet capture - 6.0+ 
 
 Packet capture for issue resolution is made even easier in 6.0!  Packet capture can be started from your current configuration or you can request that the app does a "reset" as if you were starting from a fresh place.
 
@@ -28,6 +28,12 @@ If you are using dashPanel as your web client, you can create the capture files 
 2. Select the logging tab in the settings window and click the Capture Replay button.  A dialog will be displayed that allows you to reload the configuration while capturing the communications.
 
 ![image](https://user-images.githubusercontent.com/47839015/106490224-74927b80-646a-11eb-928d-6fd5e41c1f50.png)
+
+```diff
+! Please read this section so you don't accidentally erase any custom configurations you may have done.
+
+@@ If you do erase these files, there will be a backup in the logs directory. @@
+```
 
 Under most circumstances a complete reload provides the most information for troubleshooting.  This action is taken when the Capture Configuration Relaod checkbox is checked.  Uncheck this box to capture a particular situation regarding your controller.  For instance, the communications that occur when you turn a circuit on or off.  When you are satisfied with your selections press the Begin Capture button.
 
