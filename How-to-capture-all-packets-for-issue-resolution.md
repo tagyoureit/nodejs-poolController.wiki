@@ -14,27 +14,9 @@ In that directory will be the following:
    1. consoleLog(_date).log which is a record of all the messages displayed in the console (with full logging)
 
 There are three ways to complete the process:
-1. -webClient
 1. dashPanel
 1. Command line
 1. API
-
-## -webClient
-This method allows you to start, stop and download the file from a web browser.  
-
-1. Click Edit on System Information
-<img src="https://tagyoureit.github.io/nodejs-poolController/images/packetCapture/sysInfoEdit.jpeg" width="400px">
-
-2. Select either `Capture with Reset` or `Capture without Reset` and click the button.  `Capture with Reset` will make a backup of your `poolConfig.json/poolState.json` in the `/data` directory.
-
-<img src="https://tagyoureit.github.io/nodejs-poolController/images/packetCapture/startCapture.jpeg" width="400px">
-
-3. Click stop when you have captured the information required to diagnose the issue.
-<img src="https://tagyoureit.github.io/nodejs-poolController/images/packetCapture/stopCapture.jpeg" width="400px">
-
-The browser will automatically download a file called `Replay.zip` that you can attach to the issue. **NOTE: Some users have experienced issues with the browser downloading the file.  Please make sure that you can unzip it before uploading to a case/forums.  If the zip file is broken, you can manually retrieve it from `./logs` directory under the directory where the app is installed.**
-
-<img src="https://tagyoureit.github.io/nodejs-poolController/images/packetCapture/downloadCapture.jpeg" width="400px">
 
 ## -dashPanel
 If you are using dashPanel as your web client, you can create the capture files and have them downloaded to your browser.  
