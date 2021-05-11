@@ -10,6 +10,10 @@ Read the README carefully!  It mentions the need for a physical RS485 adapter as
 
 Do you own an RS485 adapter?  This is different from a standard serial port adapter.  ~~I recommend this [JBTek](https://www.amazon.com/JBtek-Converter-Adapter-ch340T-Supported/dp/B00NKAJGZM/ref=sr_1_1?ie=UTF8&qid=1524495023&sr=8-1&keywords=jbtek+rs485) for $6.99 on Amazon.~~ We are no longer recommending the JBTek due to a significant number of failures.
 
+Here are some community recommended adapters:
+* [GearMo Mini USB to RS485 / RS422 Adapter](https://www.amazon.com/gp/product/B005CPI0JQ/ref=ppx_yo_dt_b_asin_title_o06_s00?ie=UTF8&psc=1)
+* [Moyina USB to RS485 Adapter](https://www.amazon.com/dp/B07SD65BVF/?coliid=I2ZXMUX22W8KIE&colid=151RLMN7IIZ9X&psc=1&ref_=lv_ov_lig_dp_it)
+
 ## Step 3
 
 You have your RS-485 adapter now, great!  Can you see when you browse devices (on Windows) or does it show up in the `/dev` directory on Mac/Linux? 
