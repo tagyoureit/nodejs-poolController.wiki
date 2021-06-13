@@ -1,13 +1,15 @@
-This page will show you how to get up and running with v6 and virtual (stand-alone) pumps.
+# These instructions are no longer valid.  Please see [Nixie Controller Setup](https://github.com/tagyoureit/nodejs-poolController/wiki/Nixie-Controller-Setup)
 
-# What is this?
+~~This page will show you how to get up and running with v6 and virtual (stand-alone) pumps.~~
+
+# ~~What is this?~~
 
 If you have pumps that are not connected to an IntelliTouch, EasyTouch or IntelliCenter you can control them directly via this app.  
 
-# Stand alone pumps
+# ~~Stand alone pumps~~
 I have a stand alone pump (or pumps).  How do I control it?  You need an [RS-485 communications cable](https://www.amazon.com/Pentair-350122-Communication-Plumbing-50-Feet/dp/B0087N4TUY).  
 
-# IntelliCom
+# ~~IntelliCom~~
 IntelliCom was supported in v5.3 but it isn't supported in v6.  IntelliCom takes up to 4 physical relays and then connects to a pump via an RS-485.  The IntelliCom interface is limited to 4 speeds and saves/runs programs on the pump.  
 
 ### Am I screwed?
@@ -16,20 +18,20 @@ No!  If you have a small screwdriver I will make your life much easier.  All you
 ### I don't want to remove my Intellicom! or I'm too scared to use a screwdriver!
 Ok, then.  Stay on v5.3. 
 
-# Instructions
+# ~~Instructions~~
 1. Install this app.
 1. Install the [webClient](https://github.com/tagyoureit/nodejs-poolcontroller-webClient).
 1. Start the app.
 1. ~~Make tons of changes in config.json.~~ This was only in v5.3.  Everything is now through the UI.
 1. Follow below directions for configuration in the client.
 
-## Details
+## ~~Details~~
 When you start the nodejs-poolController app it will wait for 7.5s to see if it is connected to a Pentair controller.  When it does not find one, it will begin searching for a chlorinator and pumps.  It does this by trying to set the control panel to remote and asking for a status.  If it finds a pump, it will be tagged as a virtual pump of type "none".  
 
-# Client configuration
+# ~~Client configuration~~
 The app/client are setup to mimic how a real controller works.  You can have multiple features and assign them to different pumps.
 
-## Setup Features
+## ~~Setup Features~~
 Features are assigned different pump speeds, below.  If you are dying to get started, skip this step and use the sole "Pool" circuit for your pump.
 
 <img src="https://tagyoureit.github.io/nodejs-poolController/images/Circuits/FeaturesEmpty.jpeg" width="400px">
@@ -44,7 +46,7 @@ You will see an empty list that you can edit.  Click on any name to edit it and 
 
 Click `Close` or hit the `X` in the upper right corner.
 
-# Setup Pumps
+# ~~Setup Pumps~~
 
 Each pump that is discovered on the RS-485 bus will be shown here.
 
@@ -64,7 +66,7 @@ A slider will allow you to select the speed for this Circuit/Feature.  (2nd pump
 
 <img src="https://tagyoureit.github.io/nodejs-poolController/images/Pumps/PumpConfigSelectCircuitPump2.jpeg" width="400px">
 
-# Run the pump(s)
+# ~~Run the pump(s)~~
 Turn on the circuit or feature that you want to run.
 
 <img src="https://tagyoureit.github.io/nodejs-poolController/images/Pumps/PumpRunPool.jpeg" width="400px">
