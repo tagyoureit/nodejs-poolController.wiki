@@ -61,6 +61,11 @@ During the planning phase you determined where the enclosure was going to be mou
 
 If you live in a hot climate I would suggest some active cooling in the enclosure although there have been reports of folks operating this equipment in hot climates without it.  Most of this equipment is capable of operating up to 70C and is industrial in nature.
 
+Here are a couple of enclosure options to get you started
+[Altelix 14x12x6](https://altelix.com/altelix-14x12x6-industrial-din-rail-enclosure-fiberglass-nema-4x-ip66/)
+[Altelix 14x12x8 Vented](https://altelix.com/altelix-14x12x8-vented-industrial-din-rail-fiberglass-enclosure/)
+[Altelix 17x14x6 Vented](https://altelix.com/altelix-17x14x6-vented-din-rail-polycarbonate-abs-weatherproof-nema-enclosure/)
+
 ## Raspberry Pi 4
 The processor requirements for your pool controller require Linux, Windows, or MacOS to operate njsPC or dashPanel.  However, unless you want to re-write the RelayEquipmentManager to operate on an Arduino, just get a Raspberry Pi and be done with it.  RelayEquipmentManager does however, support BeagleBone Black and OrangePi as options for its use.  For the description of this installation we will focus on running all three parts of the system on a single Raspberry Pi 4.
 
