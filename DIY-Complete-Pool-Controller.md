@@ -95,7 +95,7 @@ If you choose to go another route there are several options from Docker Pi as we
 ## DIN Rail Terminals
 DIN rail terminals will assist you in organizing the wiring in your enclosure. There are a lot of options here and I would suggest you do a search on [DIN Rail Terminal Blocks](https://lmddgtfy.net/?q=DIN%20Rail%20Terminal%20Blocks) to see your options.  They come in a variety of colors and number of terminals and you can buy them in kits from a variety of manufacturers.
 
-As an aside there is another tool that will help keep things tidy when setting up your enclosure.  Get a https://lmddgtfy.net/?q=Ferrule%20Crimping%20Tool%20Kit for your wire ends to keep it all neat.  NOTE: Do not put ferules on any high voltage wiring.
+As an aside there is another tool that will help keep things tidy when setting up your enclosure.  Get a [Ferrule Crimping Took Kit](https://lmddgtfy.net/?q=Ferrule%20Crimping%20Tool%20Kit) for your wire ends to keep it all neat.  NOTE: Do not put ferrules on any high voltage wiring the ferrules are aluminum and not code for wiring into a circuit breaker.
 
 # Wiring it all up
 
