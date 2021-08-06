@@ -1,0 +1,101 @@
+# Disclaimer
+Working with high voltage electricity is dangerous and can cause personal injury or DEATH as well as other property loss or damage if not used or handled properly.  This guide assumes you have some level of confidence performing do-it-yourself electrical work.  If you have any doubts whatsoever, PLEASE do the smart thing and hire a qualified electrician to perform the work for you.
+
+# Getting Started
+So you want to assemble a pool controller from scratch parts.  While this may seem daunting, it really isn't that hard provided you have some level of confidence connecting and assembling equipment that is readily available.  This guide is broken into a few parts.  The first part is here to help you plan your work so you can work your plan.  The second part is describing the equipment and some suggestions on what, where, and to obtain it.  The final part will focus on how to wire it all up.
+
+I will refer to the controller as Nixie.  This is the component in njsPC that operates as the brains of your pool controller.  After you have installed all the hardware and software there will be 3 main components associated with it.  First, nodejs-PoolController is the main controller.  Next, RelayEquipmentManager works hand in glove with njsPC to control relays, sensors, and hardware devices.  Finally, dashPanel provides a human interface web environment that allows you to be in control.
+
+# Planning
+Some planning is required before you start.  You should take a moment and verify the equipment you currently have and plan on the location where you will mount your new pool controller enclosure.  Like that big red dude from the north always says make a list and check it twice.
+
+Survey your equipment pad so that you know where things will be located
+* Find the location where your equipment breakers are located
+   Is there space for 1 more single pole GFCI breaker in that panel?
+   Is there sufficient capacity to support another 20amp single pole breaker?
+* Determine the mounting location and some method of securing it.
+   Your enclosure can be wall mounted or pole mounted as long as it is properly secured.
+   Mount your enclosure at least 12 inches off the ground
+   Never mount your enclosure to a wooden fence
+
+Identify the equipment you need to control.  Items include
+* **Pumps:**
+   These days many pool pumps are variable speed.  If you have Pentair RS485 controlled pumps Nixie can control these for you and allow you to manage the speed and/or flow.  Record the model and make of your pool pumps as well as what they are used for.  For instance, you may have a filter pump, feature pump, and/or jet pump.  There will be at least one pump on your pool.
+* **Chlorinators:**
+  Determine whether your have a chlorinator that can be automated by njsPC.  If it can this can also be controlled by your new pool controller.  Currently, the qualifying models are Pentair IntelliChlor and Aquarite models.
+* **Chemistry Controllers:**
+  I won't get too deeply into these but if you have an IntelliChem or simply use a peristaltic pump to dose chlorine or acid, your new pool controller will handle these devices nicely.
+* **Valves:**
+  At a minimum in a shared body system (pool + spa) you will need two valves.  One for the intake and one for the return.  These valves will be automated as you switch between pool and spa modes.  If you need valve control for water features, Nixie will accommodate these as well.
+* **Heaters:**
+  Nixie is capable of controlling your heater so that it will call for heat when it needs it, and turn off when the setpoint is met.  It works with most relay controlled heaters as well as heat pumps.  If you have a model that includes cooling it will also control that.  Solar heaters are also setpoint controllable.
+* **Lights:**
+  When completed you can to control IntelliBrite lighting including scenes and colors as well as standard lighting features.
+* **Sensors:**
+  A wide variety of sensors are supported for your pool controller.  At a minimum you should have at least two temperature sensors, one for the water temperature as well as one for the air temperature.  If you have a solar heater you should also install a temperature sensor near the solar panels.
+
+# Acquiring the Hardware
+A huge variety of hardware can be used for your pool controller.  If you find hardware that performs the same functions then use that in lieu of the suggested hardware.  However, I will give you a list in this guide such that you can draw parallels to substitutions should you desire.
+
+I will make every effort to describe each hardware item, its purpose, and any precautions related to its use.  Since things like wire and wiring are dependent on your planning efforts these will be assumed but you will need enough of this to get the job done.
+
+Here is an abbreviated bill of materials for all the items we are discussing:
+1. Controller Enclosure
+2. Raspberry Pi4
+3. 24vdc Power Supply
+4. 24vac Power Supply
+5. Sequent Microsystems MEGA-BAS Building Automation Card
+6. Sequent Microsystems relay hat
+7. DIN Rail terminals
+8. Miscellaneous wiring and connectors
+
+Additional Items for the Neat and Tidy
+1. Rasberry Pi DIN Rail Mount
+
+## Controller Enclosures
+First you should get an enclosure.  I like the Altelix FRP (Fiberglass Reinforced Polyethylene) boxes with DIN rails.  There are several advantages to these.  First, they are pretty UV resistant and will last years sitting on your equipment pad.  Second, you can get them in a variety of sizes but you should consider an enclosure that is large enough.  I would suggest the 14x12x8.  Finally, they are very sturdy and since they are not metal they will not significantly degrade wifi signals.  If you decide you want a wifi access point in the box or are using wifi to connect to the enclosed Raspberry pi you should shy away from metal enclosures.
+
+You can also get vented or polycarbonate models but you do not need those that have supplied power in them.
+
+During the planning phase you determined where the enclosure was going to be mounted.  Now you need to make sure there is enough space for all the equipment you want to manage.  If you want a well organized panel that you can have people oogle (this is now a word if it wasn't before) over, then lay it out on a piece of paper that matches the size of your selected controller.  Then draw out where the equipment will mount within that space.
+
+If you live in a hot climate I would suggest some active cooling in the enclosure although there have been reports of folks operating this equipment in hot climates without it.  Most of this equipment is capable of operating up to 70C and is industrial in nature.
+
+## Raspberry Pi 4
+The processor requirements for your pool controller require Linux, Windows, or MacOS to operate njsPC or dashPanel.  However, unless you want to re-write the RelayEquipmentManager to operate on an Arduino, just get a Raspberry Pi and be done with it.  RelayEquipmentManager does however, support BeagleBone Black and OrangePi as options for its use.  For the description of this installation we will focus on running all three parts of the system on a single Raspberry Pi 4.
+
+If you are new to Raspberry Pi I would suggest just getting a starter kit that includes the noobs distro on the card.  Raspberry Pi comes in 4 or 8gb versions but I always seem to buy the 8gb version.  It isn't required but Raspberry Pi always seems to end up getting more use so the extra ram is always a plus.  For the SD card get at least 34gb since as I mentioned earlier you may want to start playing with Grafana and other options that are available once you get your butt out of the dark ages.
+
+For mounting the Pi in the enclosure you should also consider a DIN rail mounting kit.  I like the ones that mount the Pi perpendicular to the DIN rail.  This makes for a neat installation where connectors are readily accessible.  Here is an example from Adafruit but there are a ton of them out there. [Raspi DIN Mount](https://www.adafruit.com/product/4557).  As an aside I have only used the metal ones so I don't know how well the polycarbonate ones perform.
+
+## 24vdc Power Supply
+You will need a power supply for the microcontroller.  I am recommending a 24vdc power supply because it provides the greatest flexibility for your installation.  This power supply will be used to power the Raspberry Pi, peristaltic pumps, and potentially any network routers or switches should you decide to pop them into your enclosure.
+
+I prefer the Meanwell DIN Rail power supplies.  Specifically I used the [SDR-240-24](https://www.meanwell.com/webapp/product/search.aspx?prod=SDR-240) in my enclosure.  This power supply is more than enough power for all that I wanted.  However, the [SDR-120-24](https://www.meanwell.com/webapp/product/search.aspx?prod=SDR-120) is also a good choice if you plan on keeping it simple.  I chose the SDR series for my application because it provides the most protections but the EDR and NDR series are also good choices.
+
+## 24vac Power Supply
+The primary purpose of the 24vac power supply is for providing power to the automated valve actuators.  If you find one that is DIN rail mounted it will either be too small for the load or outrageously expensive and bulky.  Stick to the foot mounted ones and put a DIN rail adapter on it if you insist on putting it in your enclosure.  A great alternative mounting point for this is where the old dial time clock used to sit if you have one of those.  Yank that stupid thing out of there and screw a 24vac power supply in its place.
+
+The specs for this power supply are based upon the number of valves you want to control.  For pool + spa combinations there must be enough power supplied by the transformer to move two valves at once.  When switching between pool and spa, both valves rotate in unison to divert the intake and return and each of these valves use .75 amps of power.
+
+You will find the ratings for power supplies of this type in VA (volt-amps) so a 40VA rated unit will supply ~1.67 amps of power and will be capable of moving two valves at the same time with a little bit of headroom.  I would suggest something like this though as it will supply 3.125 amps of power for all your needs and includes circuit breaker protection.  [Functional Devices 75VA 24vac](https://www.amazon.com/Functional-Devices-TR75VA005-Transformer-Threaded/dp/B007IAVI74/ref=sr_1_48?dchild=1&gclid=EAIaIQobChMI1cmP7IWd8gIV0wN9Ch1gPwamEAMYASAAEgLz6vD_BwE&hvadid=410001655388&hvdev=c&hvlocphy=9032516&hvnetw=g&hvqmt=e&hvrand=13109899113586692443&hvtargid=kwd-2480373819&hydadcr=24658_11410762&keywords=24vac+transformer&qid=1628275244&sr=8-48)
+
+## Sequent Microsystems Building Automation Card
+I recommend this card because it provides all the sensor needs, power supply, and RS485 connectivity all in one neat package.  You will find with RelayEquipmentManager it is very easy to configure and offers support for up to 8 temperature sensors, dry contact switches, or 0-10v sensor inputs.  The best part is that there is no other circuitry required to measure temperature from this board using standard 10k pool temperature probes.
+
+You will be wiring the 24vdc power supply to this board so no other power is required to power the Raspberry Pi or the relays.
+[Sequent Microsystems Building Automation Hat](https://sequentmicrosystems.com/products/raspberry-pi-building-automation)
+
+## Sequent Microsystems 8 Relay Hat
+You have quite a bit of leeway here regarding relays for your Raspberry Pi.  While you can use GPIO pins attached to a relay, this hat provides 8 high power relays on a compact single board without extra external power.  You will require one relay for every circuit, valve, and heater in your pool controller but you can add as many of these hats as you need to get up to 64 relays.
+[Sequent Microsystems 8 Relay Hat](https://sequentmicrosystems.com/collections/all-io-cards/products/raspberry-pi-relays-stackable-card)
+
+If you choose to go another route there are several options from Docker Pi as well as MCP230xx based boards that are supported for relays.  I would not suggest the cheap low level trigger relays since these will cycle as the Raspberry Pi boots up.  Sure they can be wired with a pull up but it just complicates things.
+
+## DIN Rail Terminals
+DIN rail terminals will assist you in organizing the wiring in your enclosure. There are a lot of options here and I would suggest you do a search on [DIN Rail Terminal Blocks](https://lmddgtfy.net/?q=DIN%20Rail%20Terminal%20Blocks) to see your options.  They come in a variety of colors and number of terminals and you can buy them in kits from a variety of manufacturers.
+
+As an aside there is another tool that will help keep things tidy when setting up your enclosure.  Get a https://lmddgtfy.net/?q=Ferrule%20Crimping%20Tool%20Kit for your wire ends to keep it all neat.  NOTE: Do not put ferules on any high voltage wiring.
+
+# Wiring it all up
+
