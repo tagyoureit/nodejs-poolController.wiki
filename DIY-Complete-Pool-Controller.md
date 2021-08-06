@@ -63,7 +63,9 @@ If you live in a hot climate I would suggest some active cooling in the enclosur
 
 Here are a couple of enclosure options to get you started
 [Altelix 14x12x6](https://altelix.com/altelix-14x12x6-industrial-din-rail-enclosure-fiberglass-nema-4x-ip66/)
+
 [Altelix 14x12x8 Vented](https://altelix.com/altelix-14x12x8-vented-industrial-din-rail-fiberglass-enclosure/)
+
 [Altelix 17x14x6 Vented](https://altelix.com/altelix-17x14x6-vented-din-rail-polycarbonate-abs-weatherproof-nema-enclosure/)
 
 ## Raspberry Pi 4
