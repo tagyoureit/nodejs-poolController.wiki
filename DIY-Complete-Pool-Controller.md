@@ -62,6 +62,7 @@ During the planning phase you determined where the enclosure was going to be mou
 If you live in a hot climate I would suggest some active cooling in the enclosure although there have been reports of folks operating this equipment in hot climates without it.  Most of this equipment is capable of operating up to 70C and is industrial in nature.
 
 Here are a couple of enclosure options to get you started
+
 [Altelix 14x12x6](https://altelix.com/altelix-14x12x6-industrial-din-rail-enclosure-fiberglass-nema-4x-ip66/)
 
 [Altelix 14x12x8 Vented](https://altelix.com/altelix-14x12x8-vented-industrial-din-rail-fiberglass-enclosure/)
