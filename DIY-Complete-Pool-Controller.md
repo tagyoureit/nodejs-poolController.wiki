@@ -106,4 +106,7 @@ DIN rail terminals will assist you in organizing the wiring in your enclosure. T
 As an aside there is another tool that will help keep things tidy when setting up your enclosure.  Get a [Ferrule Crimping Took Kit](https://lmddgtfy.net/?q=Ferrule%20Crimping%20Tool%20Kit) for your wire ends to keep it all neat.  NOTE: Do not put ferrules on any high voltage wiring the ferrules are aluminum and not code for wiring into a circuit breaker.
 
 # Wiring it all up
+So here you are sitting in a pile of cardboard boxes and anti-static plastic bags.  You've made all your equipment decisions and have a plan of attack to get it up and running so lets get going.
 
+## Stacking up the Pi
+So you took my advice and bought the hats I suggested and got a Raspberry Pi kit.  This means that from here on out we are on easy street.
