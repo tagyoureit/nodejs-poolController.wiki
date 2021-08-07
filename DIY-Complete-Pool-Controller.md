@@ -56,28 +56,38 @@ Additional Items for the Neat and Tidy
 2. Ferrule Crimper Kit
 
 ## Budget
-The costs for putting this controller together vary depending on the equipment you need to control.  Below is a budget for a top of the line pool controller.  You can do this for a lot cheaper if you do some research.  If you work at it you can get this down to ~$250 for a single body system.  That is a far cry from the $1,500 minimum for a commercially available system that has less capability that what we are talking about here.
+The costs for putting this controller together vary depending on the equipment you need to control.  Below is a budget for a top of the line pool controller.  You can do this for a lot cheaper if you do some research.  If you work at it you can get this down to less than $200 for a single body system.  That is a far cry from the $1,500 minimum for a commercially available system that has less capability that what we are talking about here.
 
 **Single Body Dream System (Pool or Spa)**
 
 | Item | Purpose | Cost | Notes |
 | ---- | ------- | ---- | ----- |
-| Enclosure | Houses everything at the pad | $200 | This is for a top of the line 14x12x8 Altelix Enclosure |
+| Enclosure | Houses everything at the pad | $140 | This is for a top of the line 14x12x8 Altelix Enclosure |
 | Raspberry Pi4 | Microcontroller brains of the system | $190 | This is for a fully outfitted kit with 128Gb SD Card |
 | 24vdc Power Supply | Powers the Microcontroller and peripherals | $90 | Model SDR-240-24 |
 | Building Automation Hat | Powers the Pi and provides sensor inputs | $80 | There are cheaper alternatives listed in the section below |
 | 8-Relay Hat | Relays for controlling equipment and valves | $35 | Stack as many as you need to control all your equipment |
 | Temperature Sensors | Provides temperature values for both air and water | $17 | You can find these in packs of 2 |
-| Base Costs | | $612 | |
+| Base Costs | | $422 | |
 
 **Shared Body Dream System (Pool/Spa)**
 
 | Item | Purpose | Cost | Notes |
 | ---- | ------- | ---- | ----- |
-| Base System | See the table above | $612 | The additional equipment used for body control is listed below |
+| Base System | See the table above | $422 | The additional equipment used for body control is listed below |
 | 24vac Power Supply | Power for valves | $38 | Model with 100VA and circuit breaker protection |
 | Valve Actuators | Bolted to the valve body, these actuators rotate the valve position | $100x2 | You need at least two of these for one for intake and one for return |
-| Total Costs | | $850 | | 
+| Total Costs | | $660 | | 
+
+**Budget Single Body System**
+| Item | Purpose | Cost | Notes |
+| ---- | ------- | ---- | ----- |
+| Enclosure | Houses everything at the pad | $60 | Polycarbonate with door |
+| Raspberry Pi4 | Microcontroller brains of the system | $75 | Pi4 4Gb 64Gb SD Card |
+| 5vdc Power Supply | Powers the Pi and peripherals | $18 | Meanwell MDR-40-5 |
+| ADS111x5 | Analog to digital converter for sensors | $7 | 16-Bit ADC |
+| Relay Board | Relays for controlling equipment and valves | $10 | GPIO controlled 5v relay board |
+| Total Costs | | $170 |
 
 ## Controller Enclosures
 First you should get an enclosure.  I like the Altelix FRP (Fiberglass Reinforced Polyethylene) boxes with DIN rails.  There are several advantages to these.  First, they are pretty UV resistant and will last years sitting on your equipment pad.  Second, you can get them in a variety of sizes but you should consider an enclosure that is large enough.  I would suggest the 14x12x8.  Finally, they are very sturdy and since they are not metal they will not significantly degrade wifi signals.  If you decide you want a wifi access point in the box or are using wifi to connect to the enclosed Raspberry pi you should shy away from metal enclosures.
