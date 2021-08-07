@@ -109,4 +109,43 @@ As an aside there is another tool that will help keep things tidy when setting u
 So here you are sitting in a pile of cardboard boxes and anti-static plastic bags.  You've made all your equipment decisions and have a plan of attack to get it up and running so lets get going.
 
 ## Stacking up the Pi
-So you took my advice and bought the hats I suggested and got a Raspberry Pi kit.  This means that from here on out we are on easy street.
+So you took my advice and bought the hats I suggested and got a Raspberry Pi kit.  This means that from here on out we are on easy street.  First assemble your Raspberry Pi with the heatsinks that came with your Raspberry Pi kit.  It is easiest to configure the Raspberry Pi on the bench, if you have a spare monitor laying around with an HDMI connection then that will ease this process as well.
+
+I won't write instructions on how to set up a new Raspberry Pi because there are 100,000,000,000+ tutorials out there.  Get your Raspberry Pi set up with the operating system and we will take it from there.  One thing that you may want to do is install a remote desktop application on the Raspberry Pi such as Xrdp or RealVNC.  There are a couple of other options but take a moment to do this so you can access the Raspberry Pi from its native interface using a PC, Mac or tablet.  It's just easier to access without having to use the command line through ssh all the time.
+
+Once you have the initial setup done for your Raspberry Pi, shut it down using the command `sudo shutdown now` then disconnect the power.  
+
+### Stack the Sequent Microsystems Building Automation HAT
+Stack the Sequent Building Automation hat on the Raspberry Pi using the supplied standoffs while ensuring all pins on the 40 pin male connector for the Pi are inserted into the 40 pin connector on the Building Automation hat.  Then from the left top of the hat, set the jumpers for each 10k temperature sensor you will be using.  The 10k temp sensor setting for the jumper is the first set of pins.
+
+![image](https://user-images.githubusercontent.com/47839015/128580883-e3927ef3-5321-494b-ad2b-f77d22a6f19a.png)
+
+If you have any flow sensors or push buttons you will be installing move the jumper to the middle set of pins for those inputs. Take note of which inputs are used for each function.
+
+Next we want to set the jumpers for the RS485 pass through on the board. Install two jumpers on the J3 header vertically so that two jumpers are installed side-by-side on the J3 connector.  This will enable the RS485 communication chips on the board.
+
+![image](https://user-images.githubusercontent.com/47839015/128581087-cf78c8c5-759e-4b0f-abec-82d38df0c709.png)
+
+### Stack the Relay HAT(s)
+Stack the first relay hat on the 40 pin connector for the Building Automat HAT using the standoffs provided with the relay.  If you have more than one relay hat, be sure to set the address (stack level) for each of the subsequent hats.  This must be unique for each relay board you install.
+
+### Install RelayEquipmentManager
+Turn on your Raspberry Pi and allow it to boot up.  In order to access the hardware in your Raspberry Pi stack, you must first enable the I2c bus.  To do this, from the Raspberry Pi menu choose Preferences > Raspberry Pi Configuration.  A Raspberry Pi configuration dialog will open.  Select the Interfaces tab and enable the I2C interface.  Then press OK.
+
+![image](https://user-images.githubusercontent.com/47839015/128581653-133b1c78-b651-4908-9e10-068ee5dc1740.png)
+
+Once the I2c interface is enabled then we can install RelayEquipmentManager.
+1. Open a command prompt on the Raspberry Pi
+2. If you do not have git installed on the pi you can do this by issuing the following two commands
+  `sudo apt update`
+  `sudo apt install git`
+3. Once git has been installed run the following command from the command prompt.
+  `git clone https://github.com/rstrouse/relayEquipmentManager.git`
+4. Once the installation completes run the following commands.
+  `cd relayEquipmentManger`
+  `npm start`
+5. The REM server should start from that command.  Leave this command prompt open for now.  Later we will install PM2 to automatically run REM, njsPC, and dashPanel when the Raspberry Pi starts up.
+
+### Install nodeJS-poolController
+
+
