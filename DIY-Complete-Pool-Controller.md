@@ -133,7 +133,7 @@ You have quite a bit of leeway here regarding relays for your Raspberry Pi.  Whi
 
 If you choose to go another route there are several options from Docker Pi as well as MCP230xx based boards that are supported for relays.  I would not suggest the cheap low level trigger relays since these will cycle as the Raspberry Pi boots up.  Sure they can be wired with a pull up but it just complicates things.
 
-IMPORTANT: Never wire a pool pump directly to one of these relays.  While the suggested relay board supports up to 8 amps of power, the initial power draw will from a pump motor will cook the relay.  If you need to turn on and off a booster pump or single speed pump (RS485 controlled variable speed/flow pumps do not have this requirement), use a 3hp relay connected to the relay on the hat using the 24vdc power supply.  You are looking for a 
+**IMPORTANT:** Never wire a pool pump directly to one of these relays.  While the suggested relay board supports up to 8 amps of power, the initial power draw will from a pump motor will cook the relay.  If you need to turn on and off a booster pump or single speed pump (RS485 controlled variable speed/flow pumps do not have this requirement), use a 3hp relay connected to the relay on the hat using the 24vdc power supply.  You are looking for a 
 [3HP 24v Pool Pump Relay](https://lmddgtfy.net/?q=3hp%2024v%20Pool%20Pump%20Relay).  You should be able to find these for anywhere between $25 to $100.
 
 ## DIN Rail Terminals
