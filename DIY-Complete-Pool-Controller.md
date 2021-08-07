@@ -58,6 +58,8 @@ Additional Items for the Neat and Tidy
 ## Budget
 The costs for putting this controller together vary depending on the equipment you need to control.  Below is a budget for a top of the line pool controller.  You can do this for a lot cheaper if you do some research.  If you work at it you can get this down to less than $200 for a single body system.  That is a far cry from the $1,500 minimum for a commercially available system that has less capability that what we are talking about here.
 
+The bottom line here is that the components for your controller can vary depending on your needs and budget.  Spend a bit of time and do a little research.  If you have any questions submit them on the [gitter](https://gitter.im/nodejs-poolController/Lobby) page and somebody will give you some help.
+
 **Single Body Dream System (Pool or Spa)**
 
 | Item | Purpose | Cost | Notes |
@@ -248,3 +250,4 @@ If you are using DIN rail mounting in your enclosure install 2 or 3 DIN rails ho
 Next install the 24vdc power supply on the top rail.  If you also have a 24vac power supply consider stuffing this thing in your old timer box.  If you aren't an old timer then find a good spot for it.  I mounted one of these for a fire control system in my enclosure to a plate on the left of the box.  The key is to allow the heat to rise from it so it doesn't rise through the Pi.
 
 After you have the power supplies mounted, find a good spot for the Pi stack.  A good location for this is on the bottom rail since mounting the Pi lower in the enclosure will be a cooler spot for it than higher in the enclosure.  Furthermore, you don't want the convection heat from the power supplies rising up through your Pi stack.
+
