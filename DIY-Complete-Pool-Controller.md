@@ -129,23 +129,62 @@ Next we want to set the jumpers for the RS485 pass through on the board. Install
 ### Stack the Relay HAT(s)
 Stack the first relay hat on the 40 pin connector for the Building Automat HAT using the standoffs provided with the relay.  If you have more than one relay hat, be sure to set the address (stack level) for each of the subsequent hats.  This must be unique for each relay board you install.
 
+### Install Software Prerequisites
+There are some prerequisite software items needed by the relayEquipmentManager, nodejs-PoolController, and dashPanel.  These include git, nodejs, and node version manager.  We will install these first.
+
+**Install Node Version Manager and nodejs**
+
+1. Open a command prompt on the Raspberry Pi
+2. Issue the following command
+
+`curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.3/install.sh | bash`
+
+3. Close the command prompt and open a new one.
+4. Issue the following command
+`nvm install 12.18.3`
+
+**Install git (github)**
+
+1. Open a command prompt on the Raspberry Pi
+2. If you do not have git installed on the pi you can do this by issuing the following two commands
+
+  `sudo apt update`
+
+  `sudo apt install git`
+
 ### Install RelayEquipmentManager
 Turn on your Raspberry Pi and allow it to boot up.  In order to access the hardware in your Raspberry Pi stack, you must first enable the I2c bus.  To do this, from the Raspberry Pi menu choose Preferences > Raspberry Pi Configuration.  A Raspberry Pi configuration dialog will open.  Select the Interfaces tab and enable the I2C interface.  Then press OK.
 
 ![image](https://user-images.githubusercontent.com/47839015/128581653-133b1c78-b651-4908-9e10-068ee5dc1740.png)
 
 Once the I2c interface is enabled then we can install RelayEquipmentManager.
-1. Open a command prompt on the Raspberry Pi
-2. If you do not have git installed on the pi you can do this by issuing the following two commands
-  `sudo apt update`
-  `sudo apt install git`
-3. Once git has been installed run the following command from the command prompt.
+
+1. Once you have successfully installed the prerequisites, you can clone git repositories.  If you haven't installed the prerequisites stop jumping ahead and install these.  To clone the REM repository issue the following command.
+
   `git clone https://github.com/rstrouse/relayEquipmentManager.git`
-4. Once the installation completes run the following commands.
+
+2. Once the installation completes run the following commands.
+
   `cd relayEquipmentManger`
+
+  `nmp -i`
+
   `npm start`
-5. The REM server should start from that command.  Leave this command prompt open for now.  Later we will install PM2 to automatically run REM, njsPC, and dashPanel when the Raspberry Pi starts up.
+
+3. The REM server should start from that command.  Leave this command prompt open for now.  Later we will install PM2 to automatically run REM, njsPC, and dashPanel when the Raspberry Pi starts up.
 
 ### Install nodeJS-poolController
+Now you need to install nodejs-PoolController.  This software is the command center for the pool and will talk to REM and dashPanel to operate the pool.
 
+1. Open a command prompt and issue the following command
+
+   `git clone https://github.com/tagyoureit/nodejs-poolController.git`
+
+2. Once the command completes and the repository has been successfully cloned, issue the following commands.
+
+   `cd nodejs-PoolController`
+
+   `npm -i`
+
+   `npm start`
 
