@@ -152,7 +152,7 @@ DIN rail terminals will assist you in organizing the wiring in your enclosure. T
 As an aside there is another tool that will help keep things tidy when setting up your enclosure.  Get a [Ferrule Crimping Took Kit](https://lmddgtfy.net/?q=Ferrule%20Crimping%20Tool%20Kit) for your wire ends to keep it all neat.  NOTE: Do not put ferrules on any high voltage wiring the ferrules are aluminum and not code for wiring into a circuit breaker.
 
 # Wiring it all up
-So here you are sitting in a pile of cardboard boxes and anti-static plastic bags.  You've made all your equipment decisions and have a plan of attack to get it up and running so lets get going.
+At this point you should be sitting in a pile of cardboard boxes and anti-static plastic bags.  You've made all your equipment decisions and have a plan of attack to get it up and running so lets get going.
 
 ## Stacking up the Pi
 So you took my advice and bought the hats I suggested and got a Raspberry Pi kit.  This means that from here on out we are on easy street.  First assemble your Raspberry Pi with the heatsinks that came with your Raspberry Pi kit.  It is easiest to configure the Raspberry Pi on the bench, if you have a spare monitor laying around with an HDMI connection then that will ease this process as well.
@@ -235,3 +235,16 @@ Now you need to install nodejs-PoolController.  This software is the command cen
 
    `npm start`
 
+### Install PM2
+PM2 is a piece of software that automatically loads programs when the Raspberry Pi is booted up.  This way if power is interrupted on your pool controller or you reboot the Pi it will load up all the software we just installed as part of the bootup process.
+
+Since there is already a tutorial on how to set up PM2 in the wiki I am going to point you there for this.  Please review the up to date documentation for PM2 for options beyond what is described here and don't forget to install log rotate. [Wiki for PM2](https://github.com/tagyoureit/nodejs-poolController/wiki/Automatically-start-at-boot---PM2-&-Systemd)
+
+After you have installed PM2 shut the Raspberry Pi down so we can make sure you have everything installed correctly and the Pi boots up with njsPC, REM, and dashPanel.
+
+## Assemble the Pool Controller Enclosure
+If you are using DIN rail mounting in your enclosure install 2 or 3 DIN rails horizontally in the enclosure.  Be sure to install the top rail so that there is at least one inch of clearance from top of your 24vdc or 5vdc power supply.  We install the power supplies at the top of the enclosure so that heat generated from these can be vented from the top and not heat up the Raspberry Pi.  If you install the Pi above the power supply then the heat from it will heat up the Pi.
+
+Next install the 24vdc power supply on the top rail.  If you also have a 24vac power supply consider stuffing this thing in your old timer box.  If you aren't an old timer then find a good spot for it.  I mounted one of these for a fire control system in my enclosure to a plate on the left of the box.  The key is to allow the heat to rise from it so it doesn't rise through the Pi.
+
+After you have the power supplies mounted, find a good spot for the Pi stack.  A good location for this is on the bottom rail since mounting the Pi lower in the enclosure will be a cooler spot for it than higher in the enclosure.  Furthermore, you don't want the convection heat from the power supplies rising up through your Pi stack.
