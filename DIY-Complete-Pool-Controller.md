@@ -74,9 +74,9 @@ The costs for putting this controller together vary depending on the equipment y
 
 | Item | Purpose | Cost | Notes |
 | ---- | ------- | ---- | ----- |
-| Base System | See the table above | $612 | Only the additional equipment used for body control is listed |
+| Base System | See the table above | $612 | The additional equipment used for body control is listed below |
 | 24vac Power Supply | Power for valves | $38 | Model with 100VA and circuit breaker protection |
-| Valve Actuators | Bolted to the valve body they rotate the valve | $100x2 | You need at least two of these for one for intake and one for return |
+| Valve Actuators | Bolted to the valve body, these actuators rotate the valve position | $100x2 | You need at least two of these for one for intake and one for return |
 | Total Costs | | $850 | | 
 
 ## Controller Enclosures
