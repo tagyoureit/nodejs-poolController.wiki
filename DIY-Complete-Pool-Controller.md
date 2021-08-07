@@ -30,7 +30,7 @@ Identify the equipment you need to control.  Items include
 * **Heaters:**
   Nixie is capable of controlling your heater so that it will call for heat when it needs it, and turn off when the setpoint is met.  It works with most relay controlled heaters as well as heat pumps.  If you have a model that includes cooling it will also control that.  Solar heaters are also setpoint controllable.
 * **Lights:**
-  When completed you can to control IntelliBrite lighting including scenes and colors as well as standard lighting features.
+  When completed you can to control IntelliBrite lighting including scenes and colors as well as standard lighting features.  If you have landscape lighting Nixie can control turning those on and off through her schedules as well.
 * **Sensors:**
   A wide variety of sensors are supported for your pool controller.  At a minimum you should have at least two temperature sensors, one for the water temperature as well as one for the air temperature.  If you have a solar heater you should also install a temperature sensor near the solar panels.
 
@@ -47,10 +47,13 @@ Here is an abbreviated bill of materials for all the items we are discussing:
 5. Sequent Microsystems MEGA-BAS Building Automation Card
 6. Sequent Microsystems relay hat
 7. DIN Rail terminals
-8. Miscellaneous wiring and connectors
+8. Temperature Sensors (at least 2)
+9. Valve Actuators (1 for each valve)
+10. Miscellaneous wiring and connectors
 
 Additional Items for the Neat and Tidy
-1. Rasberry Pi DIN Rail Mount
+1. Raspberry Pi DIN Rail Mount
+2. Ferrule Crimper Kit
 
 ## Controller Enclosures
 First you should get an enclosure.  I like the Altelix FRP (Fiberglass Reinforced Polyethylene) boxes with DIN rails.  There are several advantages to these.  First, they are pretty UV resistant and will last years sitting on your equipment pad.  Second, you can get them in a variety of sizes but you should consider an enclosure that is large enough.  I would suggest the 14x12x8.  Finally, they are very sturdy and since they are not metal they will not significantly degrade wifi signals.  If you decide you want a wifi access point in the box or are using wifi to connect to the enclosed Raspberry pi you should shy away from metal enclosures.
@@ -81,8 +84,12 @@ You will need a power supply for the microcontroller.  I am recommending a 24vdc
 
 I prefer the Meanwell DIN Rail power supplies.  Specifically I used the [SDR-240-24](https://www.meanwell.com/webapp/product/search.aspx?prod=SDR-240) in my enclosure.  This power supply is more than enough power for all that I wanted.  However, the [SDR-120-24](https://www.meanwell.com/webapp/product/search.aspx?prod=SDR-120) is also a good choice if you plan on keeping it simple.  I chose the SDR series for my application because it provides the most protections but the EDR and NDR series are also good choices.
 
+A 5vdc power supply can be substituted in lieu of a 24vdc.  Essentially, this power supply without any extras is being used to power the Raspberry Pi through the building automation card described below.  The reason for the 24vdc power supply recommendation is that it provides power in the box for other things.  For instance, my pool controller has a 10 inch touch screen mounted inside the box from which I can control everything.  As well I use it to operate a 24vdc peristaltic pump to dose acid.
+
+Another alternative is to use the 24vac power supply since the Building Automation card can power your Pi with 24vac or 24vdc.  However, if you do this make sure you get one large enough to handle all the loads including the number of valves.
+
 ## 24vac Power Supply
-The primary purpose of the 24vac power supply is for providing power to the automated valve actuators.  If you find one that is DIN rail mounted it will either be too small for the load or outrageously expensive and bulky.  Stick to the foot mounted ones and put a DIN rail adapter on it if you insist on putting it in your enclosure.  A great alternative mounting point for this is where the old dial time clock used to sit if you have one of those.  Yank that stupid thing out of there and screw a 24vac power supply in its place.
+The primary purpose of the 24vac power supply is for providing power to the automated valve actuators.  If you find one that is DIN rail mounted it will either be too small for the load or outrageously expensive and bulky.  Stick to the foot mounted ones and put a DIN rail adapter on it if you insist on putting it in your enclosure.  A great alternative mounting point for this is where the old dial time clock used to sit if you have one of those.  Yank that stupid thing out of there and screw a 24vac power supply in its place.  If you do not have any automated valves then you don't need this power supply.
 
 The specs for this power supply are based upon the number of valves you want to control.  For pool + spa combinations there must be enough power supplied by the transformer to move two valves at once.  When switching between pool and spa, both valves rotate in unison to divert the intake and return and each of these valves use .75 amps of power.
 
@@ -93,6 +100,8 @@ I recommend this card because it provides all the sensor needs, power supply, an
 
 You will be wiring the 24vdc power supply to this board so no other power is required to power the Raspberry Pi or the relays.
 [Sequent Microsystems Building Automation Hat](https://sequentmicrosystems.com/products/raspberry-pi-building-automation)
+
+As an alternative to this hat you can use any of the ADS11x5 cards out there for temperature sensors, a 5vdc power supply for the Pi, and a couple of resistors.  To see how to wire a up a 10k temperature sensor using a voltage divider here is a tutorial. [Temperature Sensors](https://github.com/rstrouse/relayEquipmentManager/wiki/Temperature-Sensors)
 
 ## Sequent Microsystems 8 Relay Hat
 You have quite a bit of leeway here regarding relays for your Raspberry Pi.  While you can use GPIO pins attached to a relay, this hat provides 8 high power relays on a compact single board without extra external power.  You will require one relay for every circuit, valve, and heater in your pool controller but you can add as many of these hats as you need to get up to 64 relays.
