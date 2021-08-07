@@ -58,7 +58,7 @@ Additional Items for the Neat and Tidy
 ## Budget
 The costs for putting this controller together vary depending on the equipment you need to control.  Below is a budget for a top of the line pool controller.  You can do this for a lot cheaper if you do some research.  If you work at it you can get this down to ~$250 for a single body system.  That is a far cry from the $1,500 minimum for a commercially available system that has less capability that what we are talking about here.
 
-**Base Single Body System**
+**Single Body Dream System (Pool or Spa)**
 
 | Item | Purpose | Cost | Notes |
 | ---- | ------- | ---- | ----- |
@@ -70,11 +70,11 @@ The costs for putting this controller together vary depending on the equipment y
 | Temperature Sensors | Provides temperature values for both air and water | $17 | You can find these in packs of 2 |
 | Base Costs | | $612 | |
 
-**Shared Body System**
+**Shared Body Dream System (Pool/Spa)**
 
 | Item | Purpose | Cost | Notes |
 | ---- | ------- | ---- | ----- |
-| Base System | See the table above | $595 | Only the additional equipment used for body control is listed |
+| Base System | See the table above | $612 | Only the additional equipment used for body control is listed |
 | 24vac Power Supply | Power for valves | $38 | Model with 100VA and circuit breaker protection |
 | Valve Actuators | Bolted to the valve body they rotate the valve | $100x2 | You need at least two of these for one for intake and one for return |
 | Total Costs | | $850 | | 
