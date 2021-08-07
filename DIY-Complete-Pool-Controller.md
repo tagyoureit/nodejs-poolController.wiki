@@ -55,6 +55,30 @@ Additional Items for the Neat and Tidy
 1. Raspberry Pi DIN Rail Mount
 2. Ferrule Crimper Kit
 
+## Budget
+The costs for putting this controller together vary depending on the equipment you need to control.  Below is a budget for a top of the line pool controller.  You can do this for a lot cheaper if you do some research.  If you work at it you can get this down to ~$250 for a single body system.  That is a far cry from the $1,500 minimum for a commercially available system that has less capability that what we are talking about here.
+
+**Base Single Body System**
+
+| Item | Purpose | Cost | Notes |
+| ---- | ------- | ---- | ----- |
+| Enclosure | Houses everything at the pad | $200 | This is for a top of the line 14x12x8 Altelix Enclosure |
+| Raspberry Pi4 | Microcontroller brains of the system | $190 | This is for a fully outfitted kit with 128Gb SD Card |
+| 24vdc Power Supply | Powers the Microcontroller and peripherals | $90 | Model SDR-240-24 |
+| Building Automation Hat | Powers the Pi and provides sensor inputs | $80 | There are cheaper alternatives listed in the section below |
+| 8-Relay Hat | Relays for controlling equipment and valves | $35 | Stack as many as you need to control all your equipment |
+| Temperature Sensors | Provides temperature values for both air and water | $17 | You can find these in packs of 2 |
+| Base Costs | | $612 | |
+
+**Shared Body System**
+
+| Item | Purpose | Cost | Notes |
+| ---- | ------- | ---- | ----- |
+| Base System | See the table above | $595 | Only the additional equipment used for body control is listed |
+| 24vac Power Supply | Power for valves | $38 | Model with 100VA and circuit breaker protection |
+| Valve Actuators | Bolted to the valve body they rotate the valve | $100x2 | You need at least two of these for one for intake and one for return |
+| Total Costs | | $850 | | 
+
 ## Controller Enclosures
 First you should get an enclosure.  I like the Altelix FRP (Fiberglass Reinforced Polyethylene) boxes with DIN rails.  There are several advantages to these.  First, they are pretty UV resistant and will last years sitting on your equipment pad.  Second, you can get them in a variety of sizes but you should consider an enclosure that is large enough.  I would suggest the 14x12x8.  Finally, they are very sturdy and since they are not metal they will not significantly degrade wifi signals.  If you decide you want a wifi access point in the box or are using wifi to connect to the enclosed Raspberry pi you should shy away from metal enclosures.
 
@@ -108,6 +132,9 @@ You have quite a bit of leeway here regarding relays for your Raspberry Pi.  Whi
 [Sequent Microsystems 8 Relay Hat](https://sequentmicrosystems.com/collections/all-io-cards/products/raspberry-pi-relays-stackable-card)
 
 If you choose to go another route there are several options from Docker Pi as well as MCP230xx based boards that are supported for relays.  I would not suggest the cheap low level trigger relays since these will cycle as the Raspberry Pi boots up.  Sure they can be wired with a pull up but it just complicates things.
+
+IMPORTANT: Never wire a pool pump directly to one of these relays.  While the suggested relay board supports up to 8 amps of power, the initial power draw will from a pump motor will cook the relay.  If you need to turn on and off a booster pump or single speed pump (RS485 controlled variable speed/flow pumps do not have this requirement), use a 3hp relay connected to the relay on the hat using the 24vdc power supply.  You are looking for a 
+[3HP 24v Pool Pump Relay](https://lmddgtfy.net/?q=3hp%2024v%20Pool%20Pump%20Relay).  You should be able to find these for anywhere between $25 to $100.
 
 ## DIN Rail Terminals
 DIN rail terminals will assist you in organizing the wiring in your enclosure. There are a lot of options here and I would suggest you do a search on [DIN Rail Terminal Blocks](https://lmddgtfy.net/?q=DIN%20Rail%20Terminal%20Blocks) to see your options.  They come in a variety of colors and number of terminals and you can buy them in kits from a variety of manufacturers.
