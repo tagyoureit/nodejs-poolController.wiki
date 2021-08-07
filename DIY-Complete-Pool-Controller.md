@@ -251,3 +251,14 @@ Next install the 24vdc power supply on the top rail.  If you also have a 24vac p
 
 After you have the power supplies mounted, find a good spot for the Pi stack.  A good location for this is on the bottom rail since mounting the Pi lower in the enclosure will be a cooler spot for it than higher in the enclosure.  Furthermore, you don't want the convection heat from the power supplies rising up through your Pi stack.
 
+![image](https://user-images.githubusercontent.com/47839015/128612109-3b49f798-d25c-495f-8ebe-b8ba3f80b673.png)
+
+## Keep Cool and be a Fan
+So pools tend to exist in warmer climates.  For that reason I would suggest that you vent your enclosure.  If you didn't get an enclosure with vents already installed, you should probably add one.  The idea is that the equipment in the enclosure will generate heat.  If you don't vent it out it will build up and create an issue with the electronics inside.  
+
+Most of this equipment is rated to 70C or 158F.  However, the pi is a bit more sensitive in that it will start throttling the processor at around 50C or 120F.  To keep this from happening install a vent shroud on the upper right side of your enclosure.  Altelix will sell you these or you can buy them from a number of vendors out there.  If you want active cooling place a fan on the exhaust connected to either 24v or the 5v USB from the pi. Heck you can even get fancy and let the Building Automation Card trip when the temp reaches a certain point.  Depending on your climate you could put a rotisserie in there and make some delicious chicken.
+
+After you install the out vent you will need an air inlet to get air into the enclosure.  You can either put another vent on the lower left side of the enclosure or the bottom with a screen.  I chose to put the vent on the bottom of my enclosure.  This is my enclosure with a crazy amount of equipment installed in it.  I installed a PWM fan that runs at different speeds depending on the cooling needs (yeah I am a geek).  The inlet is on the bottom of the enclosure with a screen and filter to keep out the dust.  I also installed a 5v fan to pull air out of the Raspberry Pi stack.  Overkill for sure but when it was 114F outside the processor temp for the Pi just reached 40C or 104F.
+
+![image](https://user-images.githubusercontent.com/47839015/128612423-bb82ef7a-f5a1-47a7-b79a-f2faaeb17d0a.png)
+
