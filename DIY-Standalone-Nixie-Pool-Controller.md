@@ -6,6 +6,15 @@ So you want to assemble a pool controller from scratch parts.  While this may se
 
 I will refer to the controller as Nixie.  This is the component in njsPC that operates as the brains of your pool controller.  After you have installed all the hardware and software there will be 3 main components associated with it.  First, nodejs-PoolController is the main controller.  Next, RelayEquipmentManager works hand in glove with njsPC to control relays, sensors, and hardware devices.  Finally, dashPanel provides a human interface web environment that allows you to be in control.
 
+## Capabilities
+The pool controller described here is incredibly capable.  It is capable of controlling up 64 valves, circuits, and lights.  It can control two heaters per pool body, multiple temperature sensors, and RS485 pumps, chlorinators, heaters, and chemistry controllers.  It is also expandable with off-the-shelf parts.  The number of schedules are unlimited, complete with sunrise and sunset start and end times, heat settings, and days of the week.
+
+From a user interface perspective, it provides a rich user interface that operates on touch screens, mobile devices, and can be accessed via virtual private networks.  Equipment management is provided via easy to use configuration options to simplify setup and change settings on the pool.
+
+IntelliBrite lighting themes and color control is also provided from the interface.  You will be able simply select the lighting palette that suits your mood.  If you are currently flicking a switch on and off or using an external light controller, you won't have to do that anymore.  Simply select the theme you want and the lights will respond.
+
+This software will also control your variable speed pumps.  You can set up speeds and flows that are triggered via schedules or circuits that set the pump flow and/or speed based upon your settings.  No more going to the pad to change the schedules or turning on the equipment.  You will also get an unlimited number of circuit and feature groups to combine equipment settings into themes.
+
 # Planning
 Some planning is required before you start.  You should take a moment and verify the equipment you currently have and plan on the location where you will mount your new pool controller enclosure.  Like that big red dude from the north always says make a list and check it twice.
 
@@ -15,12 +24,11 @@ Survey your equipment pad so that you know where things will be located
    Is there sufficient capacity to support another 20amp single pole breaker?
 * Determine the mounting location and some method of securing it.
    Your enclosure can be wall mounted or pole mounted as long as it is properly secured.
-   Mount your enclosure at least 12 inches off the ground
-   Never mount your enclosure to a wooden fence
+   Mount your enclosure at least 12 inches off the ground and never mount your enclosure to a wooden fence.  If you have ever had a fence blow down you will know why.
 
 Identify the equipment you need to control.  Items include
 * **Pumps:**
-   These days many pool pumps are variable speed.  If you have Pentair RS485 controlled pumps Nixie can control these for you and allow you to manage the speed and/or flow.  Record the model and make of your pool pumps as well as what they are used for.  For instance, you may have a filter pump, feature pump, and/or jet pump.  There will be at least one pump on your pool.
+   These days many pool pumps are variable speed.  If you have Pentair RS485 controlled variable speed or flow pumps, Nixie can control these for you and allow you to manage the speed and/or flow.  It will also report the energy use.  Record the model and make of your pool pumps as well as what they are used for.  For instance, you may have a filter pump, feature pump, and/or jet pump.  There will be at least one pump on your pool.
 * **Chlorinators:**
   Determine whether your have a chlorinator that can be automated by njsPC.  If it can this can also be controlled by your new pool controller.  Currently, the qualifying models are Pentair IntelliChlor and Aquarite models.
 * **Chemistry Controllers:**
