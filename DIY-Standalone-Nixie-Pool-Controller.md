@@ -251,7 +251,8 @@ Next install the 24vdc power supply on the top rail.  If you also have a 24vac p
 
 After you have the power supplies mounted, find a good spot for the Pi stack.  A good location for this is on the bottom rail since mounting the Pi lower in the enclosure will be a cooler spot for it than higher in the enclosure.  Furthermore, you don't want the convection heat from the power supplies rising up through your Pi stack.
 
-![image](https://user-images.githubusercontent.com/47839015/128612109-3b49f798-d25c-495f-8ebe-b8ba3f80b673.png)
+
+![image](https://user-images.githubusercontent.com/47839015/128644093-3f7bd4d1-5054-444e-8026-16dff7c50a6b.png)
 
 ## Keep Cool and be a Fan
 So pools tend to exist in warmer climates.  For that reason I would suggest that you vent your enclosure.  If you didn't get an enclosure with vents already installed, you should probably add one.  The idea is that the equipment in the enclosure will generate heat.  If you don't vent it out it will build up and create an issue with the electronics inside.  
