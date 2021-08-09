@@ -262,6 +262,32 @@ After you have the power supplies mounted, find a good spot for the Pi stack.  A
 
 ![image](https://user-images.githubusercontent.com/47839015/128644093-3f7bd4d1-5054-444e-8026-16dff7c50a6b.png)
 
+## Equipment Wiring
+At this point you should mount your enclosure at the pad.  Installing the software and hardware items into the box without the connected equipment will ease the installation so if you haven't done this, do it now.  Having a remote desktop connection to the pi over your local area network will also facilitate any troubleshooting and testing of the equipment you install.
+
+### Ethernet/Wifi
+The Raspberry Pi4 can be connected via ethernet or hardwire connection.  It is my preference to always connect networked devices in my home with a wire but the Wifi connection on the Raspberry Pi will suffice if that is your only option.  Remember your pool equipment is likely at the farthest reaches of your wifi network.  If you need to there are a number of Wifi extenders for the Raspberry Pi that can expand your range to the equipment pad if needed.
+
+### Pump Relays
+There are two types of circuit relays that you should be concerned with.  Basically, there are those that require less than 8A of power to operate such as lighting circuits and transformers and those that require more than 8A of power such as pumps, chlorinators, and other high power devices.  If you are in doubt as to what kind of power draw you have for the equipment or the equipment used 220v then please connect the equipment using a contactor relay driven by one of the relay circuits on the relay card described above.
+
+If you have a variable speed or flow pump that has an RS485 communication port, it should never be connected to a relay and be powered at all times.  No relay is required or desired for this scenario.  In fact, you will be defeating the circuit protection on the pump that energizes the pump circuitry to ensure cold weather does not harm the pump drive.
+
+Pumps that require a relay typically come in one of three categories.  These are Filter Pumps, Feature Pumps, and Booster Pumps.  Each pump type has a special purpose within your pool controller.
+
+If you are connecting a filter pump this is the main pump for the pool and its primary purpose is to circulate the water for the pool or pool/spa combo.   I would recommend that you label this your filter circuit.  The software will energize this relay whenever circulation is required.  If you have a salt chlorinator its power supply should be wired into the load side of the 3hp relay to ensure chlorinator can only operate when the filter pump relay is energized.  This is added protection to ensure the buildup of gasses within the pool plumbing does not occur.  If you aren't convinced that you should do this have a look at some of the risks [Salt Chlorinator Explosion](https://lmddgtfy.net/?q=salt%20chlorinator%20explosion).
+
+In the diagram below the chlorinator controller is presumed to be 110v.  If it is a 220v controller then the rightmost terminal of the 3hp Relay will be wired in lieu of the neutral wire.
+![image](https://user-images.githubusercontent.com/47839015/128785696-6283fc51-e8eb-4c22-ba38-7a1f7dc06891.png)
+
+This pool controller also supports dual speed pumps.  If you have one of these I would suggest that you get one of the 2-speed pump relays from Pentair or Hayward.  The instructions for installation are pretty straight forward but essentially you will use another relay from the Relay Hat for high speed.  Bear in mind wiring in a VST model pump with 4 relays is different and a 2-speed relay is not required.  You simply wire each of the speeds to one of the relays on the Relay Hat.  IMPORTANT: Please review the documentation for the two-speed relay that you purchase.  The wiring diagram below is provided primarily to show the low voltage wiring for the Relay Hat.
+
+![image](https://user-images.githubusercontent.com/47839015/128783077-4df2b190-db84-4884-892d-e8c398b09f3c.png)
+
+For a feature pump the wiring is the same.  However, this pump will only be energized when the circuit is turned on.  Again, if this is a VS, VF, VSF, or VST pump then you do not need a 3hp relay for it and the pump should be powered at all times directly from its own circuit breaker.  Some examples of a feature pump include pumps for spa jets, waterfalls, bubblers, and even spa blowers.  If it has a motor then you should hook it up to a high power contactor such as the suggested 3hp relay.
+
+
+
 ## Keep Cool and be a Fan
 So pools tend to exist in warmer climates.  For that reason I would suggest that you vent your enclosure.  If you didn't get an enclosure with vents already installed, you should probably add one.  The idea is that the equipment in the enclosure will generate heat.  If you don't vent it out it will build up and create an issue with the electronics inside.  
 
