@@ -1,6 +1,8 @@
 # Disclaimer
 Working with high voltage electricity is dangerous and can cause personal injury or DEATH as well as other property loss or damage if not used or handled properly.  This guide assumes you have some level of confidence performing do-it-yourself electrical work.  If you have any doubts whatsoever, PLEASE do the smart thing and hire a qualified electrician to perform the work for you.
 
+ALWAYS disconnect power at the source and verify no power is present when connecting or coming into contact with wires. VERIFY your wiring before re-applying power.
+
 # Getting Started
 So you want to assemble a pool controller from scratch parts.  While this may seem daunting, it really isn't that hard provided you have some level of confidence connecting and assembling equipment that is readily available.  This guide is broken into a few parts.  The first part is here to help you plan your work so you can work your plan.  The second part is describing the equipment and some suggestions on what, where, how and to obtain it.  The final part will focus on how to wire it all up.
 
@@ -259,8 +261,7 @@ Next install the 24vdc power supply on the top rail.  If you also have a 24vac p
 
 After you have the power supplies mounted, find a good spot for the Pi stack.  A good location for this is on the bottom rail since mounting the Pi lower in the enclosure will be a cooler spot for it than higher in the enclosure.  Furthermore, you don't want the convection heat from the power supplies rising up through your Pi stack.
 
-
-![image](https://user-images.githubusercontent.com/47839015/128644093-3f7bd4d1-5054-444e-8026-16dff7c50a6b.png)
+![image](https://user-images.githubusercontent.com/47839015/128788225-509b5214-d2e4-4192-afee-7abb5fb796a4.png)
 
 ## Equipment Wiring
 At this point you should mount your enclosure at the pad.  Installing the software and hardware items into the box without the connected equipment will ease the installation so if you haven't done this, do it now.  Having a remote desktop connection to the pi over your local area network will also facilitate any troubleshooting and testing of the equipment you install.
