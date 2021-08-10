@@ -289,8 +289,18 @@ This pool controller also supports dual speed pumps.  If you have one of these I
 For a feature pump the wiring is the same.  However, this pump will only be energized when the circuit is turned on.  Again, if this is a VS, VF, VSF, or VST pump then you do not need a 3hp relay for it and the pump should be powered at all times directly from its own circuit breaker.  Some examples of a feature pump include pumps for spa jets, waterfalls, bubblers, and even spa blowers.  If it has a motor then you should hook it up to a high power contactor such as the suggested 3hp relay.
 
 ### Automated Valves
+To wire in your automated valves use the 24vac transformer as the power supply and wire one leg through one of the relays.  njsPC will set the relay to the proper position based upon the configured valve assignment.  You may connect as many valve actuators as you have available relays.  The diagram below outlines a setup for a shared pool/spa system that also has a solar heater.  Once njsPC is configured these valves will rotate to the proper positions for pool mode and spa mode.  It will rotate the solar valve whenever the body setpoint for the selected body is greater than the water temperature and the solar sensor reads within the set offset temperature on the panels.
 
 ![image](https://user-images.githubusercontent.com/47839015/128940441-9164059b-7b7c-4ae9-a7a5-353bb4c431a3.png)
+
+### Gas Heaters
+Gas heaters are controlled via a 2-wire fireman's switch on the heater control board.  If your heater supports a 3-wire setup do not use it.  The 3-wire connection is only for two fixed temperature setpoints.   You will severely hobble your functionality because the heater controls within the heater are very very basic.
+
+Connect the fireman's switch to one of your available relays and set the thermostat for the heater to the highest temperature.  njsPC will call for heat through the fireman's switch whenever there is a call for heat.  Also, only connect the heater to the NO and COM terminals.  When power is cut to your pool controller you want the heater to cycle off.
+
+I have yet to find a gas pool heater that does not have a fireman's switch connection for automation.  It is a simple 2-wire connection that is located on the control board for the heater.  Review the manual for the heater and do not apply power to this connection.  Simply remove the existing jumper from the connection and wire them to the COM and NO terminals on one of your relays.
+
+![image](https://user-images.githubusercontent.com/47839015/128947717-893a513e-9634-4662-b1f9-e6e0113d92ae.png)
 
 
 ## Keep Cool and be a Fan
