@@ -26,7 +26,8 @@ Survey your equipment pad so that you know where things will be located
    Is there sufficient capacity to support another 20amp single pole breaker?
 * Determine the mounting location and some method of securing it.
    Your enclosure can be wall mounted or pole mounted as long as it is properly secured.
-   Mount your enclosure at least 12 inches off the ground and never mount your enclosure to a wooden fence.  If you have ever had a fence blow down you will know why.
+   Mount your enclosure at least 12 inches off the ground.  However, 12 inches is pretty low to the ground and unless your first name is Ben and your last name is Dover, I would suggest you mount it high enough off the ground so it isn't uncomfortable to work in the box.
+* Never mount your enclosure to a wooden fence.  If you have ever had a fence blow down you will know why.  It's a lot like tying your dogs leash to the ball hitch on your truck.  While its effective at keeping the dog from running off, there are too many potential hazards related to it.
 
 Identify the equipment you need to control.  Items include
 * **Pumps:**
@@ -267,7 +268,7 @@ After you have the power supplies mounted, find a good spot for the Pi stack.  A
 At this point you should mount your enclosure at the pad.  Installing the software and hardware items into the box without the connected equipment will ease the installation so if you haven't done this, do it now.  Having a remote desktop connection to the pi over your local area network will also facilitate any troubleshooting and testing of the equipment you install.
 
 ### Ethernet/Wifi
-The Raspberry Pi4 can be connected via ethernet or hardwire connection.  It is my preference to always connect networked devices in my home with a wire but the Wifi connection on the Raspberry Pi will suffice if that is your only option.  Remember your pool equipment is likely at the farthest reaches of your wifi network.  If you need to there are a number of Wifi extenders for the Raspberry Pi that can expand your range to the equipment pad if needed.
+The Raspberry Pi4 can be connected to ethernet using a wifi or hardwire connection.  It is my preference to always connect networked devices in my home with a wire but the wifi connection on the Raspberry Pi will suffice if that is your only option.  Remember your pool equipment is likely at the farthest reaches of your wifi network.  If your coverage wifi connection is weak on the equipment pad, there are a number of wifi extenders for the Raspberry Pi that can expand your range to the equipment.
 
 ### Circuit Relays
 There are two types of circuit relays that you should be concerned with.  Basically, there are those that require less than 8A of power to operate such as lighting circuits and transformers and those that require more than 8A of power such as pumps, chlorinators, and other high power devices.  If you are in doubt as to what kind of power draw you have for the equipment or the equipment used 220v then please connect the equipment using a 3hp contactor relay driven by one of the relay circuits on the relay card described above.  NOTE: The 8A power limit is based upon an 8A relay board.  Never exceed the power rating for the relay.
