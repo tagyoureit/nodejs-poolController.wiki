@@ -288,6 +288,9 @@ This pool controller also supports dual speed pumps.  If you have one of these I
 
 For a feature pump the wiring is the same.  However, this pump will only be energized when the circuit is turned on.  Again, if this is a VS, VF, VSF, or VST pump then you do not need a 3hp relay for it and the pump should be powered at all times directly from its own circuit breaker.  Some examples of a feature pump include pumps for spa jets, waterfalls, bubblers, and even spa blowers.  If it has a motor then you should hook it up to a high power contactor such as the suggested 3hp relay.
 
+### Automated Valves
+
+![image](https://user-images.githubusercontent.com/47839015/128940441-9164059b-7b7c-4ae9-a7a5-353bb4c431a3.png)
 
 
 ## Keep Cool and be a Fan
