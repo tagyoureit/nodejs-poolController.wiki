@@ -269,8 +269,8 @@ At this point you should mount your enclosure at the pad.  Installing the softwa
 ### Ethernet/Wifi
 The Raspberry Pi4 can be connected via ethernet or hardwire connection.  It is my preference to always connect networked devices in my home with a wire but the Wifi connection on the Raspberry Pi will suffice if that is your only option.  Remember your pool equipment is likely at the farthest reaches of your wifi network.  If you need to there are a number of Wifi extenders for the Raspberry Pi that can expand your range to the equipment pad if needed.
 
-### Pump Relays
-There are two types of circuit relays that you should be concerned with.  Basically, there are those that require less than 8A of power to operate such as lighting circuits and transformers and those that require more than 8A of power such as pumps, chlorinators, and other high power devices.  If you are in doubt as to what kind of power draw you have for the equipment or the equipment used 220v then please connect the equipment using a contactor relay driven by one of the relay circuits on the relay card described above.
+### Circuit Relays
+There are two types of circuit relays that you should be concerned with.  Basically, there are those that require less than 8A of power to operate such as lighting circuits and transformers and those that require more than 8A of power such as pumps, chlorinators, and other high power devices.  If you are in doubt as to what kind of power draw you have for the equipment or the equipment used 220v then please connect the equipment using a 3hp contactor relay driven by one of the relay circuits on the relay card described above.  NOTE: The 8A power limit is based upon an 8A relay board.  Never exceed the power rating for the relay.
 
 If you have a variable speed or flow pump that has an RS485 communication port, it should never be connected to a relay and be powered at all times.  No relay is required or desired for this scenario.  In fact, you will be defeating the circuit protection on the pump that energizes the pump circuitry to ensure cold weather does not harm the pump drive.
 
