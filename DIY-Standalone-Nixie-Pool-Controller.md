@@ -262,7 +262,7 @@ Next install the 24vdc power supply on the top rail.  If you also have a 24vac p
 
 After you have the power supplies mounted, find a good spot for the Pi stack.  A good location for this is on the bottom rail since mounting the Pi lower in the enclosure will be a cooler spot for it than higher in the enclosure.  Furthermore, you don't want the convection heat from the power supplies rising up through your Pi stack.
 
-![image](https://user-images.githubusercontent.com/47839015/128788225-509b5214-d2e4-4192-afee-7abb5fb796a4.png)
+![image](https://user-images.githubusercontent.com/47839015/128948857-5699512b-1e34-439c-b155-25bc4eb1065f.png)
 
 ## Equipment Wiring
 At this point you should mount your enclosure at the pad.  Installing the software and hardware items into the box without the connected equipment will ease the installation so if you haven't done this, do it now.  Having a remote desktop connection to the pi over your local area network will also facilitate any troubleshooting and testing of the equipment you install.
@@ -280,11 +280,12 @@ Pumps that require a relay typically come in one of three categories.  These are
 If you are connecting a filter pump this is the main pump for the pool and its primary purpose is to circulate the water for the pool or pool/spa combo.   I would recommend that you label this your filter circuit.  The software will energize this relay whenever circulation is required.  If you have a salt chlorinator its power supply should be wired into the load side of the 3hp relay to ensure chlorinator can only operate when the filter pump relay is energized.  This is added protection to ensure the buildup of gasses within the pool plumbing does not occur.  If you aren't convinced that you should do this have a look at some of the risks [Salt Chlorinator Explosion](https://lmddgtfy.net/?q=salt%20chlorinator%20explosion).
 
 In the diagram below the chlorinator controller is presumed to be 110v.  If it is a 220v controller then the rightmost terminal of the 3hp Relay will be wired in lieu of the neutral wire.
-![image](https://user-images.githubusercontent.com/47839015/128785696-6283fc51-e8eb-4c22-ba38-7a1f7dc06891.png)
+
+![image](https://user-images.githubusercontent.com/47839015/128948774-cd9e93eb-d519-4001-8375-b4b0e09c5448.png)
 
 This pool controller also supports dual speed pumps.  If you have one of these I would suggest that you get one of the 2-speed pump relays from Pentair or Hayward.  The instructions for installation are pretty straight forward but essentially you will use another relay from the Relay Hat for high speed.  Bear in mind wiring in a VST model pump with 4 relays is different and a 2-speed relay is not required.  You simply wire each of the speeds to one of the relays on the Relay Hat.  IMPORTANT: Please review the documentation for the two-speed relay that you purchase.  The wiring diagram below is provided primarily to show the low voltage wiring for the Relay Hat.
 
-![image](https://user-images.githubusercontent.com/47839015/128783077-4df2b190-db84-4884-892d-e8c398b09f3c.png)
+![image](https://user-images.githubusercontent.com/47839015/128948635-3e135413-a676-4d5d-8e6f-51965e2303db.png)
 
 For a feature pump the wiring is the same.  However, this pump will only be energized when the circuit is turned on.  Again, if this is a VS, VF, VSF, or VST pump then you do not need a 3hp relay for it and the pump should be powered at all times directly from its own circuit breaker.  Some examples of a feature pump include pumps for spa jets, waterfalls, bubblers, and even spa blowers.  If it has a motor then you should hook it up to a high power contactor such as the suggested 3hp relay.
 
