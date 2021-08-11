@@ -267,6 +267,10 @@ After you have the power supplies mounted, find a good spot for the Pi stack.  A
 ## Equipment Wiring
 At this point you should mount your enclosure at the pad.  Installing the software and hardware items into the box without the connected equipment will ease the installation so if you haven't done this, do it now.  Having a remote desktop connection to the pi over your local area network will also facilitate any troubleshooting and testing of the equipment you install.
 
+Before you begin I have a couple of tips for you.  Always use conductors designed to carry the load for the equipment you are connecting.  In most instances you will be using 18awg, 14awg, or 12awg stranded copper wire within the enclosure.  If you have a 15amp breaker going to your new controller enclosure use 14awg THHN stranded copper wire.  If you plan on more load and are using a 20amp breaker use 12awg THHN stranded copper wire.
+
+Always make sure your connections are tight.  A loose wire, especially on a high load connection, can melt down and destroy your work.  Take a moment and make sure everything is tight.
+
 ### Ethernet/Wifi
 The Raspberry Pi4 can be connected to ethernet using a wifi or hardwire connection.  It is my preference to always connect networked devices in my home with a wire but the wifi connection on the Raspberry Pi will suffice if that is your only option.  Remember your pool equipment is likely at the farthest reaches of your wifi network.  If your coverage wifi connection is weak on the equipment pad, there are a number of wifi extenders for the Raspberry Pi that can expand your range to the equipment.
 
