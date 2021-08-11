@@ -289,7 +289,7 @@ In the diagram below the chlorinator controller is presumed to be 110v.  If it i
 
 This pool controller also supports dual speed pumps.  If you have one of these I would suggest that you get one of the 2-speed pump relays from Pentair or Hayward.  The instructions for installation are pretty straight forward but essentially you will use another relay from the Relay Hat for high speed.  Bear in mind wiring in a VST model pump with 4 relays is different and a 2-speed relay is not required.  You simply wire each of the speeds to one of the relays on the Relay Hat.  IMPORTANT: Please review the documentation for the two-speed relay that you purchase.  The wiring diagram below is provided primarily to show the low voltage wiring for the Relay Hat.
 
-![image](https://user-images.githubusercontent.com/47839015/128948635-3e135413-a676-4d5d-8e6f-51965e2303db.png)
+![image](https://user-images.githubusercontent.com/47839015/129059113-a1830718-ef09-4106-9076-9245673aa64d.png)
 
 For a feature pump the wiring is the same.  However, this pump will only be energized when the circuit is turned on.  Again, if this is a VS, VF, VSF, or VST pump then you do not need a 3hp relay for it and the pump should be powered at all times directly from its own circuit breaker.  Some examples of a feature pump include pumps for spa jets, waterfalls, bubblers, and even spa blowers.  If it has a motor then you should hook it up to a high power contactor such as the suggested 3hp relay.
 
