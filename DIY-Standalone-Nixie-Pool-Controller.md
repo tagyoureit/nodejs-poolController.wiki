@@ -305,7 +305,7 @@ Connect the fireman's switch to one of your available relays and set the thermos
 
 I have yet to find a gas pool heater that does not have a fireman's switch connection for automation.  It is a simple 2-wire connection that is located on the control board for the heater.  Review the manual for the heater and do not apply power to this connection.  Simply remove the existing jumper from the connection and wire them to the COM and NO terminals on one of your relays.
 
-![image](https://user-images.githubusercontent.com/47839015/128947717-893a513e-9634-4662-b1f9-e6e0113d92ae.png)
+![image](https://user-images.githubusercontent.com/47839015/129127360-808a0ec8-b79f-4dac-b3bd-871c9ecea266.png)
 
 ### RS-485 Control
 A number of your equipment items may communicate using the RS-485 protocol.  These include variable speed/flow pumps, heatpumps (UltraTemp), Chlorinators (IntelliClor, AquaRite), and IntelliChem.  This pool controller can control them all.  An RS-485 comm port was connected in the main controller box.  Simply connect the data A and data B lines for to the connector in your pool controller enclosure.  You may connect as many RS-485 controlled devices as you like to the RS-485 communication bus in the controller enclosure.  Most often the control cables for these devices will be yellow and green.
