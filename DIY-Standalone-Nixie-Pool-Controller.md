@@ -262,7 +262,7 @@ Next install the 24vdc power supply on the top rail.  If you also have a 24vac p
 
 After you have the power supplies mounted, find a good spot for the Pi stack.  A good location for this is on the bottom rail since mounting the Pi lower in the enclosure will be a cooler spot for it than higher in the enclosure.  Furthermore, you don't want the convection heat from the power supplies rising up through your Pi stack.
 
-![image](https://user-images.githubusercontent.com/47839015/128948857-5699512b-1e34-439c-b155-25bc4eb1065f.png)
+![image](https://user-images.githubusercontent.com/47839015/129259864-ceb709ba-b245-47e1-bf50-d270574f2d6f.png)
 
 ## Equipment Wiring
 At this point you should mount your enclosure at the pad.  Installing the software and hardware items into the box without the connected equipment will ease the installation so if you haven't done this, do it now.  Having a remote desktop connection to the pi over your local area network will also facilitate any troubleshooting and testing of the equipment you install.
