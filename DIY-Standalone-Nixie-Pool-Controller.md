@@ -3,7 +3,7 @@ Working with high voltage electricity is dangerous and can cause personal injury
 
 ALWAYS disconnect power at the source and verify no power is present when connecting or coming into contact with wires. VERIFY your wiring before re-applying power.
 
-You should ALWAYS consult your local electrical code for the connections.  The wiring diagrams supplied here are may or may not be up to code within your jurisdiction.  Please ensure you follow your local electrical code.
+You should ALWAYS consult your local electrical code for the connections.  The wiring diagrams supplied here may or may not be up to code within your jurisdiction.  The information provided here is not intended to be instructional or "certified" electrical information for installation purposes.  It is provided for informational purposes only and should not be construed otherwise.  Please ensure you follow your local electrical codes.
 
 # Getting Started
 So you want to assemble a pool controller from scratch parts.  While this may seem daunting, it really isn't that hard provided you have some level of confidence connecting and assembling equipment that is readily available.  This guide is broken into a few parts.  The first part is here to help you plan your work so you can work your plan.  The second part is describing the equipment and some suggestions on what, where, how and to obtain it.  The final part will focus on how to wire it all up.
@@ -264,7 +264,7 @@ Next install the 24vdc power supply on the top rail.  If you also have a 24vac p
 
 After you have the power supplies mounted, find a good spot for the Pi stack.  A good location for this is on the bottom rail since mounting the Pi lower in the enclosure will be a cooler spot for it than higher in the enclosure.  Furthermore, you don't want the convection heat from the power supplies rising up through your Pi stack.
 
-![image](https://user-images.githubusercontent.com/47839015/129260577-c5de42ab-aab1-487e-8035-b517dd3ce48e.png)
+![image](https://user-images.githubusercontent.com/47839015/129459589-004f2e02-2aad-413a-9319-88be2fc6f22d.png)
 
 ## Equipment Wiring
 At this point you should mount your enclosure at the pad.  Installing the software and hardware items into the box without the connected equipment will ease the installation so if you haven't done this, do it now.  Having a remote desktop connection to the pi over your local area network will also facilitate any troubleshooting and testing of the equipment you install.
@@ -318,7 +318,7 @@ Connect the fireman's switch to one of your available relays and set the thermos
 
 I have yet to find a gas pool heater that does not have a fireman's switch connection for automation.  It is a simple 2-wire connection that is located on the control board for the heater.  Review the manual for the heater and do not apply power to this connection.  Simply remove the existing jumper from the connection and wire them to the COM and NO terminals on one of your relays.
 
-![image](https://user-images.githubusercontent.com/47839015/129127360-808a0ec8-b79f-4dac-b3bd-871c9ecea266.png)
+![image](https://user-images.githubusercontent.com/47839015/129459696-982ad38c-963b-4538-baad-0aab167ccc21.png)
 
 ### RS-485 Control
 A number of your equipment items may communicate using the RS-485 protocol.  These include variable speed/flow pumps, heatpumps (UltraTemp), Chlorinators (IntelliClor, AquaRite), and IntelliChem.  This pool controller can control them all.  An RS-485 comm port was connected in the main controller box.  Simply connect the data A and data B lines for to the connector in your pool controller enclosure.  You may connect as many RS-485 controlled devices as you like to the RS-485 communication bus in the controller enclosure.  Most often the control cables for these devices will be yellow and green.
