@@ -311,6 +311,19 @@ To wire in your automated valves use the 24vac transformer as the power supply a
 
 ![image](https://user-images.githubusercontent.com/47839015/128940441-9164059b-7b7c-4ae9-a7a5-353bb4c431a3.png)
 
+### Temperature Sensors
+The temperature of the water and the surrounding air are key factors in determining the comfort of your pool.  Adding temperature sensors, while optional, are inexpensive and ridiculously easy to do. So if you are on the fence climb on down and get to it.  If you plan on controlling a heater of any type temperature sensors are required.  Simply get some 10k temperature sensors that are made for swimming pools.  These can be obtained for less that $10 a piece and you can install up to 8 of them with the suggested equipment.  
+
+For most pools you only need one temperature sensor for air and one for water temperature.  If you have solar then another sensor is required near the panel installation.  You will be surprised at the difference in temperature on a roof vs that on the ground.  Finally, if you have a dual body system that has more than one filter/pump combo then you will need one water sensor for pump and filter combination.  Most pool/spa systems are shared where either you are in pool mode or spa mode and these share a water temperature sensor.
+
+The described temperature sensors are easy to install in that you only need to drill a single hole in the pipe between your pump and filter just large enough to fit the rounded probe end into the pipe.  Then simply use a stainless steel band clamp to hold it in place and seal the sensor into the hole.
+
+![image](https://user-images.githubusercontent.com/47839015/129462335-5ce958a1-c4f1-40b0-ba51-dac3463a206c.png)
+
+For air temperature simply suspend a temperature sensor out of direct sunlight under the pool controller enclosure.  For the solar sensor you will need to splice a wire long enough to place the sensor next to the solar panels on the roof.  When you have installed the sensors simply wire them to one of the INx ports on the Building Automation Hat.
+
+![image](https://user-images.githubusercontent.com/47839015/129462326-28587e30-c648-4577-bf7d-fce992ac065e.png)
+
 ### Gas Heaters
 Gas heaters are controlled via a 2-wire fireman's switch on the heater control board.  If your heater supports a 3-wire setup do not use it.  The 3-wire connection is only for two fixed temperature setpoints.   You will severely hobble your functionality because the heater controls within the heater are very very basic.
 
