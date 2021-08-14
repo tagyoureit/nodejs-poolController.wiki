@@ -3,6 +3,8 @@ Working with high voltage electricity is dangerous and can cause personal injury
 
 ALWAYS disconnect power at the source and verify no power is present when connecting or coming into contact with wires. VERIFY your wiring before re-applying power.
 
+You should ALWAYS consult your local electrical code for the connections.  The wiring diagrams supplied here are may or may not be up to code within your jurisdiction.  Please ensure you follow your local electrical code.
+
 # Getting Started
 So you want to assemble a pool controller from scratch parts.  While this may seem daunting, it really isn't that hard provided you have some level of confidence connecting and assembling equipment that is readily available.  This guide is broken into a few parts.  The first part is here to help you plan your work so you can work your plan.  The second part is describing the equipment and some suggestions on what, where, how and to obtain it.  The final part will focus on how to wire it all up.
 
@@ -274,7 +276,7 @@ Always make sure your connections are tight.  A loose wire, especially on a high
 ### Ethernet/Wifi
 The Raspberry Pi4 can be connected to ethernet using a wifi or hardwire connection.  It is my preference to always connect networked devices in my home with a wire but the wifi connection on the Raspberry Pi will suffice if that is your only option.  Remember your pool equipment is likely at the farthest reaches of your wifi network.  If your coverage wifi connection is weak on the equipment pad, there are a number of wifi extenders for the Raspberry Pi that can expand your range to the equipment.
 
-### Circuit Relays
+### High Circuit Relays
 There are two types of circuit relays that you should be concerned with.  Basically, there are those that require less than 8A of power to operate such as lighting circuits and transformers and those that require more than 8A of power such as pumps, chlorinators, and other high power devices.  If you are in doubt as to what kind of power draw you have for the equipment or the equipment used 220v then please connect the equipment using a 3hp contactor relay driven by one of the relay circuits on the relay card described above.  NOTE: The 8A power limit is based upon an 8A relay board.  Never exceed the power rating for the relay.
 
 If you have a variable speed or flow pump that has an RS485 communication port, it should never be connected to a relay and be powered at all times.  No relay is required or desired for this scenario.  In fact, you will be defeating the circuit protection on the pump that energizes the pump circuitry to ensure cold weather does not harm the pump drive.
@@ -292,6 +294,17 @@ This pool controller also supports dual speed pumps.  If you have one of these I
 ![image](https://user-images.githubusercontent.com/47839015/129059113-a1830718-ef09-4106-9076-9245673aa64d.png)
 
 For a feature pump the wiring is the same.  However, this pump will only be energized when the circuit is turned on.  Again, if this is a VS, VF, VSF, or VST pump then you do not need a 3hp relay for it and the pump should be powered at all times directly from its own circuit breaker.  Some examples of a feature pump include pumps for spa jets, waterfalls, bubblers, and even spa blowers.  If it has a motor then you should hook it up to a high power contactor such as the suggested 3hp relay.
+
+### Lighting Circuits
+Lighting circuits such as underwater lighting, feature lights, and landscape lights that draw less than 8 amps of current do not need a 3hp relay.  The line (HOT) 120vac can be wired directly to the relay hat.  Inventory the lights that you are connecting to the relay if there are more than 500 watts of lights or transformers, consider splitting these between relays or hooking them to a 3hp relay as described above.
+
+For underwater lighting circuits always install a junction box that sits above the level of the pool water.  This will ensure water does not flow out of the pool and into the electronics.  You must also ensure these circuits and any components associated with them are properly bonded to the pool equipment.  The diagram below represents the typical 120v pool light setup.
+
+![image](https://user-images.githubusercontent.com/47839015/129459225-553d6637-bd88-4bd3-a785-eadf00293979.png)
+
+For 12v lighting circuits like the 12v versions of IntelliBrite, GloBrite, or Magicstream, the preferred method is to connect the relay to a 120v GFCI protected circuit.  This cuts the power to the transformer whenever the relay is off.  The diagram below represents the typical 12v pool lighting setup.
+
+![image](https://user-images.githubusercontent.com/47839015/129459272-9eab9be6-b173-4205-a6dc-3e340ef722c4.png)
 
 ### Automated Valves
 To wire in your automated valves use the 24vac transformer as the power supply and wire one leg through one of the relays.  njsPC will set the relay to the proper position based upon the configured valve assignment.  You may connect as many valve actuators as you have available relays.  The diagram below outlines a setup for a shared pool/spa system that also has a solar heater.  Once njsPC is configured these valves will rotate to the proper positions for pool mode and spa mode.  It will rotate the solar valve whenever the body setpoint for the selected body is greater than the water temperature and the solar sensor reads within the set offset temperature on the panels.
