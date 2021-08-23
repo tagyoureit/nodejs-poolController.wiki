@@ -229,7 +229,7 @@ Once the I2c interface is enabled then we can install RelayEquipmentManager.
 
   `cd relayEquipmentManger`
 
-  `npm -i`
+  `npm i`
 
   `npm start`
 
