@@ -128,7 +128,7 @@ These work in a similar way to the HTTP bindings with some changes.
   }
 ```
 
-### InfluxDB
+### InfluxDB v1.8
 Add/configure the following under `interfaces` in `config.json`.
 ```js
        "influxDB": {
@@ -137,6 +137,7 @@ Add/configure the following under `interfaces` in `config.json`.
         "enabled": true,
         "fileName": "influxDB.json",
         "options": {
+          "version": 1,
           "protocol": "http",  // http/https
           "host": "192.168.0.1",
           "port": 32770,
@@ -144,6 +145,26 @@ Add/configure the following under `interfaces` in `config.json`.
           "password": "",  // optional
           "database": "pool",
           "retentionPolicy": "autogen"
+        }
+      }
+```
+
+### InfluxDB v2.0
+Add/configure the following under `interfaces` in `config.json`.  The token is now the preferred way to represent a username/password.  The org should be a string and is now required.  The bucket should be the ID and is now the combination of the database/retention policy.
+```js
+       "influxDBv2": {
+        "name": "InfluxDBv2",
+        "type": "influx",
+        "enabled": true,
+        "fileName": "influxDB.json",
+        "options": {
+          "version": 2,
+          "protocol": "http",
+          "host": "192.168.0.1",
+          "port": 9999,
+          "token": "...LuyM84JJx93Qvc7tfaXPbI_mFFjRBjaA==",
+          "org": "example-org",
+          "bucket": "57ec4eed2d90a50b"
         }
       }
 ```
