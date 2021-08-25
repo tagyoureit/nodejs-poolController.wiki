@@ -1,4 +1,4 @@
-# Data Structures for v6.x
+# Data Structures
 
 Version 6.x uses two sets of data structures to control the pool.  These include the configuration structures and the state structures.  
 

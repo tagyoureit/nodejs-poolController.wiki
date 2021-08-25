@@ -1,5 +1,7 @@
 # Configuration
 
+(These definitions may be out of date.  Check the code for most current definitions.)
+
 It always seemed that there should be a way for the Main controller to tell the remote controls/wireless/etc what the pool configuration is.  Sure enough, if any material changes (change temperature, circuit names, circuit configuration, schedules, egg timers, etc the Screenlogic Wireless unit will re-request all the status (aka it will be rebroadcast to every device).  
 
 ### 1. Date/Time

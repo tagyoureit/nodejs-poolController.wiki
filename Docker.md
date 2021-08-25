@@ -1,4 +1,4 @@
-### Pre-built Docker images
+# Pre-built Docker images
 
 If you just want to test it out with Docker and your RS-485 adapter is on the default port /dev/ttyUSB0
 
@@ -138,7 +138,7 @@ To get a specific version, just append it to the image name, for example:
 
 Pre-built images are multi-architecture (amd64, arm/v6 and arm/v7), which should cover most cases.  They are based on node-alpine and are reasonably small.
 
-### Build a customized Docker image
+# Build a customized Docker image
 
 If you would like to build for another architecture or add something to the image, you can build your own using the [Dockerfile](https://github.com/tagyoureit/nodejs-poolController/blob/master/Dockerfile) as a template or write your own.
 
