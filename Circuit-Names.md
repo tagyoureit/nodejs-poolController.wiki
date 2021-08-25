@@ -1,6 +1,6 @@
 # Circuit Names
 
-These are the 101 names that are available through the menu for the [circuits](Configuration#circuit-names) plus the 10 custom name indicators (#200-209).
+These are the 101 names that are available through the menu for the * Touch [circuits](Configuration#circuit-names) plus the 10 custom name indicators (#200-209).
 
 Name| ID
 ---|---:
