@@ -235,7 +235,7 @@ Once the I2c interface is enabled then we can install RelayEquipmentManager.
 
 3. The REM server should start from that command.  Leave this command prompt open for now.  Later we will install PM2 to automatically run REM, njsPC, and dashPanel when the Raspberry Pi starts up.
 
-### Install nodeJS-poolController
+### Install nodejs-poolController
 Now you need to install nodejs-PoolController.  This software is the command center for the pool and will talk to REM and dashPanel to operate the pool.
 
 1. Open a command prompt and issue the following command
@@ -244,11 +244,27 @@ Now you need to install nodejs-PoolController.  This software is the command cen
 
 2. Once the command completes and the repository has been successfully cloned, issue the following commands.
 
-   `cd nodejs-PoolController`
+   `cd nodejs-poolController`
 
-   `npm -i`
+   `npm i`
 
    `npm start`
+
+### Install dashPanel
+dashPanel is the user interface for nodejs-PoolController.  It provides an easy to use touch enabled website that allows you to configure and operate your pool.
+
+1. Open a command prompt and issue the following command
+
+   `git clone https://github.com/rstrouse/nodejs-poolController-dashPanel.git`
+
+2. Once the command completes and the repository has been successfully cloned, issue the following commands.
+
+   `cd nodejs-poolController-dashPane`
+
+   `npm i`
+
+   `npm start`
+
 
 ### Install PM2
 PM2 is a piece of software that automatically loads programs when the Raspberry Pi is booted up.  This way if power is interrupted on your pool controller or you reboot the Pi it will load up all the software we just installed as part of the bootup process.
