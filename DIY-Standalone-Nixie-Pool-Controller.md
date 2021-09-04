@@ -375,7 +375,9 @@ installed PM2 open a command prompt on the pi and issue the following command.
 This will stop njsPC so that we can enable the interface with REM.
 
 **Step 2**
-Enable the REM interface by editing the `nodejs-poolController/config.json` file.  Scroll down in the file until you find a section that looks like the following.  If you renamed your pi then use the name or the ip address in the host field if you did not then leave it as `raspberrypi`.  Next set the enabled field to `true`.  Make sure the commas and quotes are preserved.  When you are done save the file.
+Enable the REM interface by editing the `nodejs-poolController/config.json` file.  Scroll down in the file until you find a section that looks like the section below.  It is under the web.interfaces section of the file and if you search for the text "rem" it should get you to the start of the section.
+
+If you renamed your pi then use the name or the ip address in the host field if you did not then leave it as `raspberrypi`.  Next set the enabled field to `true`.  Make sure the commas and quotes are preserved.  When you are done save the file.
 ```
       "rem": {
         "name": "Relay Equipment Manager",
@@ -400,6 +402,7 @@ Enable the REM interface by editing the `nodejs-poolController/config.json` file
           "allowEIO3": true
         },
         "uuid": "321c5a05-d6f2-48e7-80cf-b1018714ae36"
+      }
 ```
 **Step 3**
 Restart njsPC by issuing the command `~$ pm2 start njsPC`
