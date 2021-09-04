@@ -350,7 +350,9 @@ I have yet to find a gas pool heater that does not have a fireman's switch conne
 ![image](https://user-images.githubusercontent.com/47839015/129459696-982ad38c-963b-4538-baad-0aab167ccc21.png)
 
 ### RS-485 Control
-A number of your equipment items may communicate using the RS-485 protocol.  These include variable speed/flow pumps, heatpumps (UltraTemp), Chlorinators (IntelliClor, AquaRite), and IntelliChem.  This pool controller can control them all.  An RS-485 comm port was connected in the main controller box.  Simply connect the data A and data B lines for to the connector in your pool controller enclosure.  You may connect as many RS-485 controlled devices as you like to the RS-485 communication bus in the controller enclosure.  Most often the control cables for these devices will be yellow and green.
+A number of your equipment items may communicate using the RS-485 protocol.  These include variable speed/flow pumps, heatpumps (UltraTemp), Chlorinators (IntelliClor, AquaRite), and IntelliChem.  This pool controller can control them all.  An RS-485 comm port was connected in the main controller box.  Simply connect the data A and data B lines for to the connector in your pool controller enclosure.  You may connect as many RS-485 controlled devices as you like to the RS-485 communication bus in the controller enclosure.  
+
+Most often the control cables for these devices will be yellow and green.  Connect the green wire to the RS485 (A-) and the yellow wire to the RS485 (B+) terminals on the Building Automation card.  It is important that these wires make good connection, if you have multiple RS485 devices make sure they have positive connection by adding terminal blocks.  If you put multiple wires into a single terminal ensure they have good connections.  It can be maddening trying to figure out why one device or another is not communicating properly.
 
 ## Keep Cool and be a Fan
 So pools tend to exist in warmer climates.  For that reason I would suggest that you vent your enclosure.  If you didn't get an enclosure with vents already installed, you should probably add one.  The idea is that the equipment in the enclosure will generate heat.  If you don't vent it out it will build up and create an issue with the electronics inside.  
@@ -363,3 +365,45 @@ After you install the out vent you will need an air inlet to get air into the en
 
 # Configuring the Software
 By this point you should be ready to configure REM to control the hardware and njsPC to operate it.  This is a tight connection between njsPC and REM to simplify the setup.  The extent of programming required here involves a mouse to get it done.  I'll walk you through setting up the relays and temp sensors and from there you should be able to figure out the rest.
+
+By this point your pi should have all the cards stacked and the requisite software installed and running when the Raspberry Pi starts up.
+
+#### Enable REM in njsPC
+**Step 1**
+installed PM2 open a command prompt on the pi and issue the following command.
+`~$ pm2 stop njsPC`
+This will stop njsPC so that we can enable the interface with REM.
+
+**Step 2**
+Enable the REM interface by editing the `nodejs-poolController/config.json` file.  Scroll down in the file until you find a section that looks like the following.  If you renamed your pi then use the name or the ip address in the host field if you did not then leave it as `raspberrypi`.  Next set the enabled field to `true`.  Make sure the commas and quotes are preserved.  When you are done save the file.
+```
+      "rem": {
+        "name": "Relay Equipment Manager",
+        "type": "rem",
+        "enabled": false,
+        "options": {
+          "protocol": "http://",
+          "host": "raspberrypi",
+          "port": 8080,
+          "headers": {
+            "content-type": "application/json"
+          }
+        },
+        "socket": {
+          "transports": [
+            "websocket"
+          ],
+          "upgrade": false,
+          "reconnectionDelay": 2000,
+          "reconnection": true,
+          "reconnectionDelayMax": 20000,
+          "allowEIO3": true
+        },
+        "uuid": "321c5a05-d6f2-48e7-80cf-b1018714ae36"
+```
+**Step 3**
+Restart njsPC by issuing the command `~$ pm2 start njsPC`
+
+#### Configure the Building Automation Card
+To configure hardware for your pool controller we will be configuring Relay Equipment Manager (REM).  REM is the hardware controller for your pool controller.  So from a browser window type `http://<ip address of the pi>:8080`.  A webpage will appear to allow configuration of the devices on the Pi.
+
