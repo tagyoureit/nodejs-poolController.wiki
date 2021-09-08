@@ -1,4 +1,4 @@
-# Bindings v6.0
+# Bindings v6.0+
 
 Version 6.0 includes all new bindings support for different interfaces.
 
@@ -236,7 +236,8 @@ MQTT is released with version 6.1 of njsPC.
   }
 }
 ```
-2. Make sure to run `npm i` if you intend to use the MQTT so dependencies are installed.
+2. There is an alternative `mqttAlt.json` you can use in the file name that more closely follows the MQTT spec.
+3. Make sure to run `npm i` if you intend to use the MQTT so dependencies are installed.
 
 
 #### Topics
