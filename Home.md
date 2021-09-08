@@ -14,7 +14,7 @@
     1. [In dashPanel](How-to-capture-all-packets-for-issue-resolution#-dashpanel)
     1. [Via API](How-to-capture-all-packets-for-issue-resolution#api-method)
     1. [Command Line](How-to-capture-all-packets-for-issue-resolution#command-line)
-- [MessageManager](MessageManager) - Snoop on RS485 traffic
+- [MessageManager](https://github.com/rstrouse/nodejs-poolController-dashPanel/wiki/Message-Manager) - Snoop on RS485 traffic
 # Setup and configuration
 - [Raspberry Pi Setup and Configuration (by gw8674)](https://github.com/rstrouse/nodejs-poolController-dashPanel/wiki/nodejs-poolController-dashPanel-setup-and-configuration-on-a-Raspberry-Pi-for-the-novice)
 - [RS485 Adapter Details](RS-485-Adapter-Details)
