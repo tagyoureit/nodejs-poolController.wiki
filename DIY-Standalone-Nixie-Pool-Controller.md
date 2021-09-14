@@ -327,6 +327,15 @@ To wire in your automated valves use the 24vac transformer as the power supply a
 
 ![image](https://user-images.githubusercontent.com/47839015/128940441-9164059b-7b7c-4ae9-a7a5-353bb4c431a3.png)
 
+**Optional Side Project: Connector Board for Valves**
+Since you don't have enough projects to do and might be looking for a clean way to connect the 3-pin JST-XH connectors that are affixed to most of the valve actuators out there, I have decided to share a recent board that I made from a simple prototype board.  This is assembled with some board mount screw connectors, JST-XH connectors, and a bit of 20awg hookup wire.  This can be mounted on a couple of DIN rail mounts and it arranges the valve plugs neatly in the enclosure.  So if you are friends with a soldering iron here is a cute little board for 4 valves.
+
+![image](https://user-images.githubusercontent.com/47839015/133341435-705184ca-a81f-4bb1-8292-578fff441ed6.png)
+
+Here is a diagram for the back of the board.
+
+![image](https://user-images.githubusercontent.com/47839015/133341518-bcd34d7f-c9eb-409f-8d56-54517da74a33.png)
+
 ### Temperature Sensors
 The temperature of the water and the surrounding air are key factors in determining the comfort of your pool.  Adding temperature sensors, while optional, are inexpensive and ridiculously easy to do. So if you are on the fence climb on down and get to it.  If you plan on controlling a heater of any type temperature sensors are required.  Simply get some 10k temperature sensors that are made for swimming pools.  These can be obtained for less that $10 a piece and you can install up to 8 of them with the suggested equipment.  
 
