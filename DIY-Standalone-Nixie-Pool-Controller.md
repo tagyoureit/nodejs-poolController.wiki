@@ -330,7 +330,7 @@ To wire in your automated valves use the 24vac transformer as the power supply a
 **Optional Side Project: Connector Board for Valves**
 Since you don't have enough projects to do and might be looking for a clean way to connect the 3-pin JST-XH connectors that are affixed to most of the valve actuators out there, I have decided to share a recent board that I made from a simple prototype board.  This is assembled with some board mount screw connectors, JST-XH connectors, and a bit of 20awg hookup wire.  This can be mounted on a couple of DIN rail mounts and it arranges the valve plugs neatly in the enclosure.  So if you are friends with a soldering iron here is a cute little board for 4 valves.
 
-![image](https://user-images.githubusercontent.com/47839015/133341435-705184ca-a81f-4bb1-8292-578fff441ed6.png)
+![image](https://user-images.githubusercontent.com/47839015/133490730-0b982b76-f0a7-4964-bcde-b4744b9e1a0e.png)
 
 Here is a diagram for the back of the board.
 
