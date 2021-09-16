@@ -293,7 +293,15 @@ Always make sure your connections are tight.  A loose wire, especially on a high
 The Raspberry Pi4 can be connected to ethernet using a wifi or hardwire connection.  It is my preference to always connect networked devices in my home with a wire but the wifi connection on the Raspberry Pi will suffice if that is your only option.  Remember your pool equipment is likely at the farthest reaches of your wifi network.  If your coverage wifi connection is weak on the equipment pad, there are a number of wifi extenders for the Raspberry Pi that can expand your range to the equipment.
 
 ### High Current Circuits
-There are two types of circuit relays that you should be concerned with.  Basically, there are those that require less than 8A of power to operate such as lighting circuits and transformers and those that require more than 8A of power such as pumps, chlorinators, and other high power devices.  If you are in doubt as to what kind of power draw you have for the equipment or the equipment used 220v then please connect the equipment using a 3hp contactor relay driven by one of the relay circuits on the relay card described above.  NOTE: The 8A power limit is based upon an 8A relay board.  Never exceed the power rating for the relay.
+There are two types of circuit relays that you should be concerned with.  Basically, there are those that require less than 8A of power to operate such as lighting circuits and transformers and those that require more than 8A of power such as pumps, chlorinators, and other high power devices.  If you are in doubt as to what kind of power draw you have for the equipment or the equipment used 220v then please connect the equipment using a 3hp contactor relay driven by one of the relay circuits on the relay card described above.  
+
+**NOTE:** The 8A power limit is based upon an 8A relay board.  Never exceed the power rating for the relay.
+
+Recently, I did some testing on the contactor coils.  To my surprise there is quite a bit of flyback using DC coil contactors.  Flyback is a sudden voltage spike that occurs when a relay contact is opened.  This voltage spike puts an undue load on the relay contacts and feeds voltage back into your power supply that you do not want.
+
+The fix for this is very easy and you should do it.  Install a 1n4007 diode between the coil contacts on the 3hp contactor biased so that the silver band on the diode is connected to the positive terminal and the other leg of the diode is connected to the negative terminal.  In my installation I created JST-XH pigtails that the 3hp contactors plug into.  I simply installed this diode between the + and - on the plug.
+
+![image](https://user-images.githubusercontent.com/47839015/133665790-e09afde3-bae2-4ac2-a895-8be3fd70a968.png)
 
 If you have a variable speed or flow pump that has an RS485 communication port, it should never be connected to a relay and be powered at all times.  No relay is required or desired for this scenario.  In fact, you will be defeating the circuit protection on the pump that energizes the pump circuitry to ensure cold weather does not harm the pump drive.
 
