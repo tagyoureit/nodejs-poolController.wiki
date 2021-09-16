@@ -259,7 +259,7 @@ dashPanel is the user interface for nodejs-PoolController.  It provides an easy 
 
 2. Once the command completes and the repository has been successfully cloned, issue the following commands.
 
-   `cd nodejs-poolController-dashPane`
+   `cd nodejs-poolController-dashPanel`
 
    `npm i`
 
