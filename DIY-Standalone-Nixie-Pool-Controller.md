@@ -301,6 +301,8 @@ Recently, I did some testing on the contactor coils.  To my surprise there is qu
 
 The fix for this is very easy and you should do it.  Install a 1n4007 diode between the coil contacts on the 3hp contactor biased so that the silver band on the diode is connected to the positive terminal and the other leg of the diode is connected to the negative terminal.  In my installation I created JST-XH pigtails that the 3hp contactors plug into.  I simply installed this diode between the + and - on the plug.
 
+Another way to do this is to install the diode between the contactor coil connection.  Be sure you have the diode with the silver band toward the positive terminal of the coil.  If you do not you are creating a short circuit and not the cute robot kind like Johnny Five.  Check it at least twice.
+
 ![image](https://user-images.githubusercontent.com/47839015/133665790-e09afde3-bae2-4ac2-a895-8be3fd70a968.png)
 
 If you have a variable speed or flow pump that has an RS485 communication port, it should never be connected to a relay and be powered at all times.  No relay is required or desired for this scenario.  In fact, you will be defeating the circuit protection on the pump that energizes the pump circuitry to ensure cold weather does not harm the pump drive.
