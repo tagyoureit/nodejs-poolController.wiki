@@ -25,7 +25,7 @@ Some planning is required before you start.  You should take a moment and verify
 Survey your equipment pad so that you know where things will be located
 * Find the location where your equipment breakers are located
    Is there space for 1 more single pole GFCI breaker in that panel?
-   Is there sufficient capacity to support another 20amp single pole breaker?
+   Is there sufficient capacity to support another 15amp single pole breaker?
 * Determine the mounting location and some method of securing it.
    Your enclosure can be wall mounted or pole mounted as long as it is properly secured.
    Mount your enclosure at least 12 inches off the ground.  However, 12 inches is pretty low to the ground and unless your first name is Ben and your last name is Dover, I would suggest you mount it high enough off the ground so it isn't uncomfortable to work in the box.
