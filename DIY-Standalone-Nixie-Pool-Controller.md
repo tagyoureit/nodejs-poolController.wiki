@@ -282,6 +282,10 @@ After you have the power supplies mounted, find a good spot for the Pi stack.  A
 
 ![image](https://user-images.githubusercontent.com/47839015/129459589-004f2e02-2aad-413a-9319-88be2fc6f22d.png)
 
+Recently, I created a pool controller for a friend.  This involved the components listed above stuffed inside an Altelix 14x12 box.  In his case, the breakers for the pool were installed inside an Intermatic dual timer box.  We removed the timers and installed 3hp relays where one of the timers were located and a 24vac transformer on the other side.  The pool controller enclosure is mounted on extended poles above the old timer box which was installed very low.  Below is the wiring diagram for that controller.
+
+![image](https://user-images.githubusercontent.com/47839015/133854710-9e6268b6-5f19-46ad-9b0d-7928e12b2148.png)
+
 ## Equipment Wiring
 At this point you should mount your enclosure at the pad.  Installing the software and hardware items into the box without the connected equipment will ease the installation so if you haven't done this, do it now.  Having a remote desktop connection to the pi over your local area network will also facilitate any troubleshooting and testing of the equipment you install.
 
