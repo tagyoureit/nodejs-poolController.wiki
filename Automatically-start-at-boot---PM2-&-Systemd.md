@@ -62,7 +62,7 @@ module.exports = {
         "scripts",
         "server",
         "themes",
-        "packge.json"
+        "package.json"
       ],
       "watch_delay": 5000
     },
