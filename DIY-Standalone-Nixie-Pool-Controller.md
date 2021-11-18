@@ -227,7 +227,7 @@ Once the I2c interface is enabled then we can install RelayEquipmentManager.
 
 2. Once the installation completes run the following commands.
 
-  `cd relayEquipmentManger`
+  `cd relayEquipmentManager`
 
   `npm i`
 
