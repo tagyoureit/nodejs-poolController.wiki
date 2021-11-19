@@ -433,7 +433,9 @@ Restart njsPC by issuing the command `~$ pm2 start njsPC`
 #### Configure the Building Automation Card
 To configure hardware for your pool controller we will be configuring Relay Equipment Manager (REM).  REM is the hardware controller for your pool controller.  So from a browser window type `http://<ip address of the pi>:8080`.  A webpage will appear to allow configuration of the devices on the Pi.
 
-Follow the instructions [here](https://github.com/rstrouse/relayEquipmentManager/wiki/Sequent-Microsystems-Boards#sequent-building-automation-hat-mega-bas) to set up inputs for the flow sensor and temperature sensors on your controller.
+Follow the instructions [here](https://github.com/rstrouse/relayEquipmentManager/wiki/Sequent-Microsystems-Boards#sequent-building-automation-hat-mega-bas) to set up inputs for the temperature sensors on your controller.  If you are using RS-485 devices such as pumps, chlorinators, or RS-485 heaters be sure to the set up the RS-485 pass through on the MEGA-BAS.
 
 #### Configure your Relays
 To configure your relays you need to first set them up in REM.  So from a browser window type `http://<ip address of the pi>:8080`.  Follow the instructions for setting up your relays.  [I2c Relay Setup](https://github.com/rstrouse/relayEquipmentManager/wiki/I2c-Multi-Relays)
+
+Configure all the relays for your valves, circuits, heaters, and lights in REM.  We will be assigning these to options using dashPanel configuration screens.
