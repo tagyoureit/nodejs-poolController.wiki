@@ -122,6 +122,24 @@ The type of circuit that is being defined.  This defines any special functions a
 * **ColorCascade**: Identifies the circuit as controlling a ColorCascade water feature with IntelliBrite capabilities. 
 ![image](https://user-images.githubusercontent.com/47839015/115806515-beb93800-a39b-11eb-9000-8f05aef8fd0c.png)
 
+### **Show as Feature**
+If the circuit is not a light circuit it will be hidden if unchecked.  If it is a lighting circuit this option will move the light into the features section when checked.
+
+### **Freeze Protection**
+When checked this circuit will be turned on should the air temperature drop below the Freeze Threshold defined in the General settings.  The default is 35F.
+
+### **Egg Timer**
+Defines the number of hours and minutes that the circuit should run before automatically turning off when the circuit is manually turned on.  This ensures that circuits are accidentally left on for extended periods of time.
+
+### **Don't Stop**
+Overrides the egg time so that when the circuit is manually turned on it will not automatically turn off.
+
+### **Connection**
+Nixie supports multiple REM servers.  Select the REM server from the connection dropdown that manages the circuit relay.
+
+### **Device**
+Select the relay device that the circuit is attached to.
+
 ## Heaters
 You may define up to 32 heaters associated with the bodies on your Nixie controller.  That would be a bit ridiculous but 32 jumped in our heads for some reason.  In most circumstances you may have up to two for each body.  To define your heaters select the gears icon at the top right of dashPanel.  Click the Add Heater button and a new heater panel will appear.  
 
