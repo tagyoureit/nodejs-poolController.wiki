@@ -4,10 +4,13 @@
 Nixie is a controller that operates entirely within njsPC.  She provides equipment control for devices associated with your pool.  When paired with relayEquipmentManager (REM), you can easily associate equipment with relays connected to a Raspberry Pi, Orange Pi, or BeagleBone computer, without programming experience.  Nixie operates in two distinct modes.  These modes include a cooperative mode and stand-alone mode.
 
 ## Cooperative Mode
-Nixie works to extend your existing outdoor controller by providing additional relay support for your pool.  You may add additional circuits, chemistry controllers, or valves.  Nixie will manage the logic for these devices for you.
+Nixie works to extend your existing outdoor controller by providing additional relay support for your pool.  You may add additional circuits, chemistry controllers, or valves.  Nixie will manage the logic for these devices for you.  
+
+In cooperative mode your main automation panel remains in control of the primary circuits for the pool.  Nixie simply acts as another control panel to the master panel.
 
 ## Stand-alone Mode
 When operating in stand-alone mode Nixie will allow you to define one of four profiles.  These profiles determine the body control for your setup. To set one of the stand-alone modes for Nixie open up dashPanel then click on the gears icon in the upper right of the screen.  From there select the Controller tab.  On the Model tab choose the Nixie model that best describes your pool setup.  NOTE: If you have a commercial OCP you will not be able to select a stand-alone model.
+
 ![image](https://user-images.githubusercontent.com/47839015/115802672-31261a00-a394-11eb-8081-bfb4c4f95a13.png)
 
 
@@ -36,10 +39,41 @@ Follow the instructions for setting up REM and label the GPIO, Sensors, and Rela
 
 Also take this opportunity to configure your temperature sensors.  As a rule of thumb you need 1 water temperature sensor for each filter.  An air temperature sensor should also be provided.  If you are expecting to set up a solar heater you will also need a solar sensor so the solar heater can calculate the times when solar is beneficial to heat the pool.
 
-## Filter
+## Bodies
+The number of bodies for the controller as added when you select the type of Nixie controller.  Nixie will add the number of required bodies under management.  Your only tasks here are to supply the estimated number of gallons in each body and some specific options related to the spa.  The capacity numbers are used in calculations for chemistry control and to suggest the number of bags of salt needed to reach the desired level for your chlorinator.
+
+### **Capacity**
+The capacity of water of the defined body in gallons.
+
+### **Spa Manual Heat**
+When the controller is switched into spa mode the Nixie will change the heat mode to heater if it is not already selected.  This option is really only useful for spa side remotes.
+
+![image](https://user-images.githubusercontent.com/47839015/142735709-4671e256-2144-4caf-9116-717495c39bf5.png)
+
+## Filters
 The filter relay(s) define when the filter is operating for the number of bodies you selected for your pool.  For single body and shared body configurations you will have one filter.  For dual body configurations there will be two filters.  For the no body's there will be none.  If you are using REM to manage the filter relay select the REM connection.  After selecting the connection, select the filter relay from the Device dropdown.  Once you have provided all the filter attributes click the Save Filter button to commit your changes.  Do this for each filter.
 
-![image](https://user-images.githubusercontent.com/47839015/115805644-3ab28080-a39a-11eb-9440-60d30e998dbb.png)
+### **Name**
+You can name the filter anything you like.
+
+### **Type**
+Choose the type of filter media that is used for the filter.
+
+### **Capacity**
+Filters sizes are determined by the surface area of media material.  Enter the media capacity and units used to define the media.
+
+### **Filter Pressure**
+The filter pressure section is used to calculate the cleaning cycle for the filter.  If you have a pressure sensor mounted on your filter Nixie will automatically calculate the clean percentage for your filter.  To do this it needs to know what the reference pressure is when the filter is clean and what it is when the filter is dirty.
+
+The circuit dropdown is used to limit the measurement of the cleaning pressure to times when that circuit is on exclusively.  Nixie understands the difference between circuits that are used for lighting so these are automatically excluded from the measurement.
+
+### **Connection**
+Nixie supports multiple REM servers.  Select the REM server from the connection dropdown that contains the filter relay.
+
+### **Device**
+Select the relay device that is attached to the filter relay.
+
+![image](https://user-images.githubusercontent.com/47839015/142736155-8228bf7a-2986-4854-a810-b3ecdff5d026.png)
 
 ## Valves
 Automated valves including IntelliValve and CV24s should have constant power applied to at least one pair of their 3 wire connector.  When connecting valves to a relay use a SPDT relay where the non-diverted (default position) is connected to the normally open side.  That way if njspc or REM is turned off the valve will cycle to the default position.  The normally closed side should be for the diverted position of the valve.
