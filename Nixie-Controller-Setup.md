@@ -99,7 +99,7 @@ Select the relay device that the valve is attached to.
 
 ![image](https://user-images.githubusercontent.com/47839015/142736475-dc972166-9337-4259-a69a-014c617c59f7.png)
 
-## AUX Circuits
+## Circuits --> AUX Circuits
 AUX Circuits are any device that is controlled by a relay.  To configure a circuit click the gears icon in the upper right hand corner of dashPanel then select the circuits tab.  On the AUX Circuits tab the pre-defined circuits to operate the stand-alone controller will already be there.  You do not attach these to REM as they are controlled via the filter relay(s).
 
 To add a circuit click the add circuit button.  A new circuit will appear in the list.  Define the circuit by providing it a name and selecting the appropriate REM relay.  The type determines the special functions related to the circuit.  For instance, if you select any of the lighting circuit types it will place that circuit into the Lights section of the dashPanel.  If you select one of the color changing options the color options will be provided for the light and send the appropriate on/off/on sequences to control the light to the relay.
@@ -132,13 +132,41 @@ When checked this circuit will be turned on should the air temperature drop belo
 Defines the number of hours and minutes that the circuit should run before automatically turning off when the circuit is manually turned on.  This ensures that circuits are accidentally left on for extended periods of time.
 
 ### **Don't Stop**
-Overrides the egg time so that when the circuit is manually turned on it will not automatically turn off.
+Overrides the egg timer so that when the circuit is manually turned on it will not automatically turn off.
 
 ### **Connection**
 Nixie supports multiple REM servers.  Select the REM server from the connection dropdown that manages the circuit relay.
 
 ### **Device**
 Select the relay device that the circuit is attached to.
+
+## Circuits --> Features
+Features are similar to Aux circuits but with one major distinction.  They do not control relays.  To configure a feature click the gears icon in the upper right hand corner of dashPanel then select the Circuits tab and the Features subtab.
+
+To add a Feature click the Add Feature button.  A new Feature will appear in the list.  Define the Feature by providing it a name and the attributes of the feature.
+### **Name**
+Name the feature whatever you like.
+
+### **Type**
+The type of feature that is being defined.  This defines any special functions associated with the circuit.
+* **Generic**: No special functions assigned
+* **Spillway**: When the circuit is turned on the return valve is diverted so that water is pulled from the pool and returned to the spa.
+
+### **Show as Feature**
+If this box is unchecked the feature will be hidden on the dashboard display.
+
+### **Freeze Protection**
+When checked this feature will be turned on should the air temperature drop below the Freeze Threshold defined in the General settings.  The default is 35F.
+
+### **Egg Timer**
+Defines the number of hours and minutes that the feature should remain on before automatically turning off when the feature is manually turned on.  This ensures that features are accidentally left on for extended periods of time.
+
+### **Don't Stop**
+Overrides the egg timer so that when the feature is manually turned on it will not automatically turn off.
+
+## Circuits --> Circuit Groups
+
+
 
 ## Heaters
 You may define up to 32 heaters associated with the bodies on your Nixie controller.  That would be a bit ridiculous but 32 jumped in our heads for some reason.  In most circumstances you may have up to two for each body.  To define your heaters select the gears icon at the top right of dashPanel.  Click the Add Heater button and a new heater panel will appear.  
