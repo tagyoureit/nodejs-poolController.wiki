@@ -438,4 +438,17 @@ Follow the instructions [here](https://github.com/rstrouse/relayEquipmentManager
 #### Configure your Relays
 To configure your relays you need to first set them up in REM.  So from a browser window type `http://<ip address of the pi>:8080`.  Follow the instructions for setting up your relays.  [I2c Relay Setup](https://github.com/rstrouse/relayEquipmentManager/wiki/I2c-Multi-Relays)
 
-Configure all the relays for your valves, circuits, heaters, and lights in REM.  We will be assigning these to options using dashPanel configuration screens.
+Configure all the relays for your valves, circuits, heaters, and lights in REM.  We will be assigning these to options using dashPanel configuration screens.  There are some special notes for the configuration related to relays configuration.  Be sure to provide meaningful names for each relay you configure in REM.
+
+**Circuits**
+For all pool types, the pool and/or spa should not be set up as a specific relay.  While you can do this the better implementation is to think in terms of filters and the number of relays you will be using are related to the number of filters installed on your pool.  So if you have a shared system with a pool and a spa you still only have one filter circuit.  This filter circuit relay will be used to engage items that should be on only when the filter pump is engaged.  REMEMBER: If the draw from the equipment is greater than 8 amps or the circuit is 220v, you must use a 3hp relay attached to the pi relay hat.
+
+**Valves**
+In shared body systems (pool/spa combo) plan on using two relays for the intake and return valves.  Set these up in REM to accommodate the mode in which the filter will operate.  All of the logic required to manage the equipment assigned to each body will be controlled by the Nixie controller.
+
+**Heaters**
+Heaters equipped with a fireman's switch must have a dedicated relay.
+
+**Lights**
+Many of the pool and landscape lights draw less than the 8amp maximum rating for the relay. You can often switch the hot leg of these using one of the relays on your relay hat.
+
