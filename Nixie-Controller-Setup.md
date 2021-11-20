@@ -68,7 +68,7 @@ The filter pressure section is used to calculate the cleaning cycle for the filt
 The circuit dropdown is used to limit the measurement of the cleaning pressure to times when that circuit is on exclusively.  Nixie understands the difference between circuits that are used for lighting so these are automatically excluded from the measurement.
 
 ### **Connection**
-Nixie supports multiple REM servers.  Select the REM server from the connection dropdown that contains the filter relay.
+Nixie supports multiple REM servers.  Select the REM server from the connection dropdown that manages the filter relay.
 
 ### **Device**
 Select the relay device that is attached to the filter relay.
@@ -82,8 +82,22 @@ If you are using a Nixe Shared model then an intake and return valve will have a
 
 You may add a ridiculous number of auxiliary valves to Nixie.  The diverted position of these valves are triggered by the state of the circuit or feature you assign to it.  For instance, if you have a circuit named Sheer Descent, then whenever the Sheer Descent circuit is energized the valve will be triggered to the diverted position.  If you are using REM select the connection and device that the valve is connected to.
 
-![image](https://user-images.githubusercontent.com/47839015/115969089-1668b800-a4f0-11eb-99c0-552f33d84430.png)
+### **Name**
+Name the valve whatever you like.  That is unless the valve is the intake or return valve.  These have fixed names.
 
+### **Type**
+The valve type does not have significance as of this writing.  When we get around to decoding the IntelliValve protocol this will become more significant.
+
+### **Pin Id**
+This is used only as a grouping for valve management concepts tied to external interfaces.  Its purpose is only to define the grouping used in these interfaces.  If you have to ask its use, just leave it at 0.
+
+### **Connection**
+Nixie supports multiple REM servers.  Select the REM server from the connection dropdown that manages the vale relay.
+
+### **Device**
+Select the relay device that the valve is attached to.
+
+![image](https://user-images.githubusercontent.com/47839015/142736475-dc972166-9337-4259-a69a-014c617c59f7.png)
 
 ## AUX Circuits
 AUX Circuits are any device that is controlled by a relay.  To configure a circuit click the gears icon in the upper right hand corner of dashPanel then select the circuits tab.  On the AUX Circuits tab the pre-defined circuits to operate the stand-alone controller will already be there.  You do not attach these to REM as they are controlled via the filter relay(s).
