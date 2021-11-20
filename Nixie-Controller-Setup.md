@@ -104,6 +104,22 @@ AUX Circuits are any device that is controlled by a relay.  To configure a circu
 
 To add a circuit click the add circuit button.  A new circuit will appear in the list.  Define the circuit by providing it a name and selecting the appropriate REM relay.  The type determines the special functions related to the circuit.  For instance, if you select any of the lighting circuit types it will place that circuit into the Lights section of the dashPanel.  If you select one of the color changing options the color options will be provided for the light and send the appropriate on/off/on sequences to control the light to the relay.
 
+### **Name**
+Name the circuit whatever you like.
+
+### **Type**
+The type of circuit that is being defined.  This defines any special functions associated with the circuit.
+* **Generic**: No special functions assigned
+* **Spillway**: When the circuit is turned on the return valve is diverted so that water is pulled from the pool and returned to the spa.
+* **Master Cleaner**: Identifies the circuit as controlling a booster pump or cleaner valve.  In this instance the filter pump must be engaged to turn on this circuit.
+* **Light**: Identifies the circuit as a generic light and will be placed into the lights section of the interface.
+* **IntelliBrite**: Identifies the circuit as controlling an IntelliBrite light.  Special circuit sequences are applied to change the themes and colors for the light.
+* **GloBrite**: Identifies the circuit as controlling a GloBrite light.  Special circuit sequences are applied to change the themes and colors for the light.
+* **GloBrite White**: Identifies the circuit as controlling a GloBrite White light.  Special circuit sequences are applied to change the dimming capabilities of the light.
+* **MagicStream**: Identifies the circuit as controlling a MagicStream laminar with IntelliBrite capabilities.
+* **ColorLogic**: Identifies the circuit as controlling a ColorLogic light.  Special circuit sequences are applied to change the themes and colors of the light.
+* **Dimmer**: Identifies the circuit as controlling a light with dimming abilities.
+* **ColorCascade**: Identifies the circuit as controlling a ColorCascade water feature with IntelliBrite capabilities. 
 ![image](https://user-images.githubusercontent.com/47839015/115806515-beb93800-a39b-11eb-9000-8f05aef8fd0c.png)
 
 ## Heaters
