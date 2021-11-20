@@ -165,8 +165,24 @@ Defines the number of hours and minutes that the feature should remain on before
 Overrides the egg timer so that when the feature is manually turned on it will not automatically turn off.
 
 ## Circuits --> Circuit Groups
+Circuit groups can be used to combine circuits and features into thematic macros.  To configure a circuit group click the gears icon in the upper right hand corner of dashPanel then select the circuits tab then the Circuit Groups subtab.  Like Features you do not attach circuit groups to REM since they are not designed to control a relay.
+
+Create the circuit group by clicking the Add Circuit Group button then add as many circuits or features to the group as you like.  To add a circuit to the group click the Add Circuit button and a new circuit line will appear.  To remove a circuit from the group click the trash can at the end of the line.  The circuit configurations will not be saved until the Save Group button is pressed.
 
 
+### **Name**
+Name the Circuit Group whatever you like.
+
+### **Show as Feature**
+If this box is unchecked the Circuit Group will be hidden on the dashboard display.
+
+### **Egg Timer**
+Defines the number of hours and minutes that the Circuit Group should remain on before automatically turning off when the it is manually turned on.  This ensures that features are accidentally left on for extended periods of time.
+
+### **Don't Stop**
+Overrides the egg timer so that when the Circuit Group is manually turned on it will not automatically turn off.
+
+![image](https://user-images.githubusercontent.com/47839015/142737898-24d2c57d-4866-4ea1-9dac-019809628753.png)
 
 ## Heaters
 You may define up to 32 heaters associated with the bodies on your Nixie controller.  That would be a bit ridiculous but 32 jumped in our heads for some reason.  In most circumstances you may have up to two for each body.  To define your heaters select the gears icon at the top right of dashPanel.  Click the Add Heater button and a new heater panel will appear.  
