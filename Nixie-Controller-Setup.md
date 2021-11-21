@@ -129,7 +129,7 @@ If the circuit is not a light circuit it will be hidden if unchecked.  If it is 
 When checked this circuit will be turned on should the air temperature drop below the Freeze Threshold defined in the General settings.  The default is 35F.
 
 ### **Egg Timer**
-Defines the number of hours and minutes that the circuit should run before automatically turning off when the circuit is manually turned on.  This ensures that circuits are accidentally left on for extended periods of time.
+Defines the number of hours and minutes that the circuit should run before automatically turning off when the circuit is manually turned on.  This ensures that circuits are not accidentally left on for extended periods of time.
 
 ### **Don't Stop**
 Overrides the egg timer so that when the circuit is manually turned on it will not automatically turn off.
@@ -159,7 +159,7 @@ If this box is unchecked the feature will be hidden on the dashboard display.
 When checked this feature will be turned on should the air temperature drop below the Freeze Threshold defined in the General settings.  The default is 35F.
 
 ### **Egg Timer**
-Defines the number of hours and minutes that the feature should remain on before automatically turning off when the feature is manually turned on.  This ensures that features are accidentally left on for extended periods of time.
+Defines the number of hours and minutes that the feature should remain on before automatically turning off when the feature is manually turned on.  This ensures that features are not accidentally left on for extended periods of time.
 
 ### **Don't Stop**
 Overrides the egg timer so that when the feature is manually turned on it will not automatically turn off.
@@ -177,7 +177,7 @@ Name the Circuit Group whatever you like.
 If this box is unchecked the Circuit Group will be hidden on the dashboard display.
 
 ### **Egg Timer**
-Defines the number of hours and minutes that the Circuit Group should remain on before automatically turning off when the it is manually turned on.  This ensures that features are accidentally left on for extended periods of time.
+Defines the number of hours and minutes that the Circuit Group should remain on before automatically turning off when the it is manually turned on.  This ensures that features are not accidentally left on for extended periods of time.
 
 ### **Don't Stop**
 Overrides the egg timer so that when the Circuit Group is manually turned on it will not automatically turn off.
