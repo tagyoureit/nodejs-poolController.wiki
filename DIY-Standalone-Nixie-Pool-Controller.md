@@ -227,7 +227,7 @@ Once the I2c interface is enabled then we can install RelayEquipmentManager.
 
 2. Once the installation completes run the following commands.
 
-  `cd relayEquipmentManager`
+  `cd ~/relayEquipmentManager`
 
   `npm i`
 
@@ -244,7 +244,7 @@ Now you need to install nodejs-PoolController.  This software is the command cen
 
 2. Once the command completes and the repository has been successfully cloned, issue the following commands.
 
-   `cd nodejs-poolController`
+   `cd ~/nodejs-poolController`
 
    `npm i`
 
@@ -259,7 +259,7 @@ dashPanel is the user interface for nodejs-PoolController.  It provides an easy 
 
 2. Once the command completes and the repository has been successfully cloned, issue the following commands.
 
-   `cd nodejs-poolController-dashPanel`
+   `cd ~/nodejs-poolController-dashPanel`
 
    `npm i`
 
