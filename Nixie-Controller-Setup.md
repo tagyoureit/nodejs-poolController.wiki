@@ -39,6 +39,35 @@ Follow the instructions for setting up REM and label the GPIO, Sensors, and Rela
 
 Also take this opportunity to configure your temperature sensors.  As a rule of thumb you need 1 water temperature sensor for each filter.  An air temperature sensor should also be provided.  If you are expecting to set up a solar heater you will also need a solar sensor so the solar heater can calculate the times when solar is beneficial to heat the pool.
 
+## General
+The general tab allows you to set up your personal information as well as some key system definitions.  These settings are global to your Nixie controller in that they provide options for the master controller.
+
+### Personal Information
+With the exception of the Longitude and Latitude settings on your controller, the Personal Information data is optional.  The Longitude and Latitude is used for the internal Heliotrope that calculates the Sunrise and Sunset times for your schedules.  A source of this information can be found at https://www.latlong.net/ by providing your address.
+
+### Timezone & Locality
+These settings are pulled from the server in which njsPC is installed.  You should not need to change these settings here.  If they are not correct check the timezone settings on your Raspberry Pi.
+
+### Delays
+If you are running a standalone Nixie controller you can manage the system delays in this section.  To enable or disable a type of delay check or uncheck the box next to the delay.  If the box is checked then Nixie will delay operations for the number of seconds provided while the actions are taking place. 
+ Details regarding these delays are provided below.
+
+* **Pump Off During Valve Action**:  This applies to Shared Body Nixie controllers where the filter pump(s) are delayed for a period of time to allow the intake and return valves to move to the appropriate position.  The reason for this is not for the reasons that you may think.  It is to isolate any heat in the spa or pool so that cold water from the pool does not enter the warm water in the spa and vice versa.  This is not for protection of the pump or valves since these are rated to accommodate this rotation with the pump running.
+
+* **Heater Start Delay**:  When a body is first started the heater start delay will delay any calls for heat to the heater.  This allows the water flow to stabilize before the heater engages.
+
+* **Cleaner Start Delay**:  Any circuit that is identified as a Master Cleaner type will be delayed after the body starts.  This ensures there is proper flow before starting any cleaner booster pumps on the circuit to prevent cavitation of the booster pump.
+
+* **Cleaner Off for Solar**:  If the cleaner is running when the solar heater starts calling for heat, the cleaner circuit will turn off for the specified number of seconds.  This allows for air to be evacuated from the solar system so that any booster pumps are not cavitated during solar startup.
+
+#### Cancelling a Delay
+During operation when delays are active a Cancel Delays button will appear on the Bodies panel in the dashboard.  This will list the current active delays and clear them so that delayed operations may complete.
+
+### Sensor Calibration
+The Sensor Calibration section allows you to configure and calibrate temperature data for Nixie.  You may also set the threshold temperature for when Nixie enters freeze protection mode.  
+
+This Freeze Threshold temperature is compared to the Air Sensor temperature to detect freeze conditions.  When the air temperature drops below the Freeze Threshold temperature, Nixie will turn on all circuits that are identified with the Freeze Protection checkbox. If you have a Pool/Spa combo and both the pool and spa have the Freeze Protection checkbox checked, Nixie will rotate between the Pool and Spa mode every 15 minute while Freeze Protection is engaged.  During Freeze protection all schedules are suspended for circuits with the Freeze Protection checkbox checked.
+
 ## Bodies
 The number of bodies for the controller as added when you select the type of Nixie controller.  Nixie will add the number of required bodies under management.  Your only tasks here are to supply the estimated number of gallons in each body and some specific options related to the spa.  The capacity numbers are used in calculations for chemistry control and to suggest the number of bags of salt needed to reach the desired level for your chlorinator.
 
