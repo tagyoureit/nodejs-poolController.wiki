@@ -227,15 +227,20 @@ Nixie supports different types of heaters.  Once a heater has been added to the 
 ### Gas Heater
 Gas heaters are those heaters that are controlled via a fireman's switch on the heater.  See the [DIY Nixie Controller](https://github.com/tagyoureit/nodejs-poolController/wiki/DIY-Standalone-Nixie-Pool-Controller#gas-heaters) for wiring suggestions.  Once you have set up REM to include a relay for the fireman's switch select the REM Connection and Device to point to the relay.
 
-#### Cooldown Delay:  You can set a cooldown delay that will force the valve positions and pump selection into cooldown mode for a period of time while disengaging the fireman's switch relay.  This is for some heaters that require water to continue to circulate for a period of time after heating.
+**Cooldown Delay:**  You can set a cooldown delay that will force the valve positions and pump selection into cooldown mode for a period of time while disengaging the fireman's switch relay.  This is for some heaters that require water to continue to circulate for a period of time after heating.  Set this to 0 to disable delay when switching off a heated body.
 
 **NOTE**: Pentair MasterTemp heaters do not require a cooldown delay.  Cooldown is accomplished using an internal blower that circulates air over the heat exchanger if power is supplied to the heater at all times.
 
 ### Solar Heater
 To set up a solar heater select the Solar Heater type from the dropdown.  The REM Connection and Device will activate when there is a call for heat or cooling from the solar heater.  You must have a solar temperature sensor installed near the panels on the roof to use a solar heater with Nixie.  This is used to determine effective heating from the solar array.
 
-#### Start Temp Delta:  This is the temperature offset from the water temperature to determine whether to engage solar for heat or cooling.  When the water temperature falls below the setpoint and the water temperature plus the Start Temp Delta is greater than the setpoint then Nixie will trip the solar valve relay to begin heating.  The reverse is true for cooling.
+**Start Temp Delta:**  This is the temperature offset from the water temperature to determine whether to engage solar for heat or cooling.  When the water temperature falls below the setpoint and the water temperature plus the Start Temp Delta is greater than the setpoint then Nixie will trip the solar valve relay to begin heating.  The reverse is true for cooling.
 
-#### Stop Temp Delta:  The temperature difference when the solar heater will disengage after solar heating or cooling has begun.
+**Stop Temp Delta:**  The temperature difference when the solar heater will disengage after solar heating or cooling has begun.
 
-#### Nocturnal Cooling:  When enabled Nixie will engage the solar valve if the Solar Temperature sensor reads less than the high limit setting for the body and the calculated sunset time has expired.
+**Nocturnal Cooling:**  When enabled Nixie will engage the solar valve if the Solar Temperature sensor reads less than the high limit setting for the body and the calculated sunset time has expired.
+
+### Heat Pump
+
+### UltraTemp
+Nixie supports UltraTemp heaters via RS485.
