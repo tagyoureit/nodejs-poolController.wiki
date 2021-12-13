@@ -251,3 +251,16 @@ Nixie supports UltraTemp heaters via its RS485 interface.  Be sure to select the
 **Cooling Enabled**:  Enables cooling mode and cooling setpoints for bodies assigned to the heater.  If the water temperature exceeds the setpoint then Nixie will engage the heater in cooling mode to lower the water temperature.
 
 **Differential Temp**: The differential temperature determines when a heat or cool cycle will shut the heater off.  After a cycle starts the heat or cool mode will disengage when the setpoint plus the differential is reached.
+
+### Hybrid (ETi Hybrid)
+Hybrid heaters combine a heat pump with a gas fired heater.  This combines the economy of a Heat Pump with the power of a Gas Heater while communicating over RS485.
+
+**NOTE:** If you have one of these we need a full replay captured while the heater is in operation.
+
+**Address**: The address that is assigned in the heater control panel for the heater.  You can assign up to 16 ETi hybrid heaters in your configuration.
+
+**Boost Temp**: This is only active in Hybrid heating mode and heats the water to the setpoint using the gas portion of the heater when the heater cannot heat to the setpoint using the heat pump.
+
+**Eco-Time**: This is only active in Hybrid heating mode.  The gas portion of the heater will activated after a period of time in which the heater cannot reach the setpoint using the heat pump portion of the heater.
+
+
