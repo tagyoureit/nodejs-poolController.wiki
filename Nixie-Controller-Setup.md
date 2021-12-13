@@ -261,6 +261,6 @@ Hybrid heaters combine a heat pump with a gas fired heater.  This combines the e
 
 **Boost Temp**: This is only active in Hybrid heating mode and heats the water to the setpoint using the gas portion of the heater when the heater cannot heat to the setpoint using the heat pump.
 
-**Eco-Time**: This is only active in Hybrid heating mode.  The gas portion of the heater will activated after a period of time in which the heater cannot reach the setpoint using the heat pump portion of the heater.
+**Economy Time**: This is only active in Hybrid heating mode.  The gas portion of the heater will activated after a period of time in which the heater cannot reach the setpoint using the heat pump portion of the heater.
 
 
