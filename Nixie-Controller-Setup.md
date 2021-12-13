@@ -241,6 +241,13 @@ To set up a solar heater select the Solar Heater type from the dropdown.  The RE
 **Nocturnal Cooling:**  When enabled Nixie will engage the solar valve if the Solar Temperature sensor reads less than the high limit setting for the body and the calculated sunset time has expired.
 
 ### Heat Pump
+Heat pumps operate by activating a relay for the fireman's switch.  Heat pumps typically operate in a similar fashion where the solar temp sensor indicates whether the heater has sufficient available heat to engage.  If no solar sensor is installed Nixie will use the air temp sensor to determine whether the heat pump should activate for heating.
 
 ### UltraTemp
-Nixie supports UltraTemp heaters via RS485.
+Nixie supports UltraTemp heaters via its RS485 interface.  Be sure to select the address defined in the heater control panel (1-16) for communication with the UltraTemp heater.  The heater RS485 data lines should be connected to the Nixie RS485 bus.  UltraTemp does not report the internal temperature sensor reading over RS485.  Unfortunately, it uses this sensor to heat or cool to the desired setpoint.  As a result, there can be a difference between what the water temperature is reading and what the heater thinks the temperature is within a few degrees.  Nixie will allow you to calibrate the water temperature sensor to the heater but you cannot calibrate the heater temperature sensor.
+
+**Address**: The address assigned to the UltraTemp heater.  This address must match the address set up in the UltraTemp control panel.  You can assign up to 16 UltraTemp heaters in your configuration.
+
+**Cooling Enabled**:  Enables cooling mode and cooling setpoints for bodies assigned to the heater.  If the water temperature exceeds the setpoint then Nixie will engage the heater in cooling mode to lower the water temperature.
+
+**Differential Temp**: The differential temperature determines when a heat or cool cycle will shut the heater off.  After a cycle starts the heat or cool mode will disengage when the setpoint plus the differential is reached.
