@@ -45,6 +45,10 @@ All you need to do is tell REM Chem the capacity of your supply tanks and REM Ch
 * **Demand Based Dosing** - REM Chem is constantly calculating chemical demand and uses these values to determine how much and when any chemical should be dosed.  This is different than many of the Chemistry controllers out there that only perform time or percentage based dosing.  REM Chem takes the amount of chemical needed to balance the water into account when applying a dose.
 * **Manual Dosing/Mixing Control** - You can supply a measured chemical dose manually from within the interface.  When the dose is complete it will resume automatic dosing.  Likewise if you add other chemicals and would like them to mix for a period of time you can add a manual mix that will suspend automatic dosing until the timer expires.
 * **Open Interface Control** - Like all aspects of njsPC you can use the built in interfaces for web sockets, MQTT, Influx, and others with your 3rd party applications.
+* **Charting, Graphing, and Dashboards** - All elements of your chemistry state can be output to InfluxDB for integration into your custom dashboards.
+
+![image](https://user-images.githubusercontent.com/47839015/150653917-1fdfa4d6-b440-41b4-9333-b7d0050ab2c6.png)
+
 * **Alert and Warnings** - REM Chem monitors your chemistry conditions, levels, and hardware.
 
 | Type | Text | Description | Remedy |
