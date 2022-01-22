@@ -1,5 +1,74 @@
 # DIY REM Chem Controller
-So you have set up njsPC and dashPanel but now want to manage your water chemistry.  The REM Chem controller is a fully functional chemistry controller that interfaces with sensors to manage the pH and ORP of your water.  This guide is written to give you some ideas regarding equipment and setup and follows the equipment and setup that I have been using on my own pool.
+So you have set up njsPC and dashPanel but now want to manage your water chemistry.  The REM Chem controller is a fully functional chemistry controller that interfaces with sensors to manage the pH and ORP of your water.  This guide is written to give you some ideas regarding equipment and setup and follows the equipment and setup that I have been using on my own pool.  Bear in mind the equipment used here can be substituted with a variety of hardware items as many others have cobbled their own equipment lists.
+
+## Features
+The REM Chem controller is feature rich and will provide automated dosing for chlorine as well as acid.  In my system I use tank based dosing for acid and IntelliChlor for sanitation control.  The system operates pretty hands off and only requires adding acid to the acid tank periodically.  There are a number of convenience features as well as safety features built into the system.
+
+### Rich Control Panel
+From dashPanel you can control all aspects of your chemistry controller.  This display allows you to view the current levels, add chemicals to your chemical tanks, enter testing results, manually dose chemicals, and set mix times after adding other chemicals.  From here you can also adjust your setpoints to match the target chemistry for your water.
+
+![image](https://user-images.githubusercontent.com/47839015/150649908-c00f3082-787d-4c1e-a769-6bbde5ecda26.png)
+
+### Safety Features
+REM Chem performs many checks to ensure the conditions are right for dosing chemicals.  It does this by constantly monitoring conditions for dosing.  Here are some of the safety features that are built into the software.
+
+**pH Control**
+* **Flow Verification** - Using a separate flow switch REM Chem will disable dosing an mixing operations when no flow is detected.
+* **Body Selection** - This ensures that doses can only occur when the assigned body is engaged.  Depending on how your pool is set up you may not want to dose chemicals while in spa mode for instance.  While switching body modes, acid doses are suspended.
+* **Startup Delay** - Delays any dosing or mixing operations to allow the system to stabilize before starting or resuming a dose.
+* **Max Dose by Volume/Time** - Limits the maximum volume of a single dose.  By limiting the dose volume you can fine tune your dosing strategy to reduce overshooting your setpoint.
+* **Disable on Freeze** - Ensures acid is not dosed while a freeze protection event is underway.
+* **pH Priority** - When dosing acid REM Chem will disable dosing for sanitation.  This includes shutting down IntelliChlor while the dosing pump is running.
+* **Max 24hr Limit** - Limits the amount of acid that can be dosed over a rolling 24 hour period.  When the max limit is reached REM Chem will no longer dose acid.  When the calculated total is less than the set volume dosing will automatically resume.
+
+**ORP Control**
+The safety features for ORP control are dependent upon your sanitation dosing equipment.  When using IntelliChlor for sanitation the safety requirements are fundamentally different than those required when dosing chlorine from a reservoir tank.
+
+**_All Dosing Equipment_**
+* **Flow Verification** - Like the pH control REM Chem will not initiate a dose for ORP control when no flow is detected.
+* **pH Lockout** - If the pH is higher than the assigned threshold then sanitizer dosing is suspended.  In high pH conditions the ORP values become less accurate so REM Chem will first ensure pH is in range before considering dosing sanitation.
+* **Body Selection** - This ensures that doses only occur when the assigned body mode is selected.
+* **Disable on Freeze** - Ensures chlorine or the chlorinator will not dose while a freeze protection event is underway.
+
+**_Liquid Chlorine_**
+Additional safety features are applied when the ORP dosing strategy is using a peristaltic pump to dose chlorine.
+* **Max Dose by Volume/Time** - Limits the maximum volume of a single dose.  By limiting the dose volume you can fine tune your dosing strategy to reduce overshooting your setpoint.
+* **Startup Delay** - Delays any dosing or mixing operations to allow the system to stabilize before starting or resuming a dose.
+* **Max 24hr Limit** - Limits the amount of chlorine that can be dosed over a rolling 24 hour period.  When the max limit is reached REM Chem will no longer dose chlorine.  When the calculated total is less than the set volume dosing will automatically resume.
+
+### Convenience Features
+In addition to its safety features, your REM Chem controller has many features that allow it to automate your chemistry with very little intervention.
+* **pH and ORP Levels** - At a glance you will be able to see the current pH and ORP levels without breaking out your test kit.
+* **CSI/LSI Levels** - The Calcite Saturation Index and Langelier Saturation Index are calculated constantly to keep track of the nature of your water.  These indexes are used to determine whether a scaling or corrosive nature exists with your water.
+* **Supply Tank Monitoring**
+All you need to do is tell REM Chem the capacity of your supply tanks and REM Chem will keep track of how much chemical has been dispensed.  A quick glance at the REM Chem control panel and you know whether you need to add any chemicals.
+* **Demand Based Dosing** - REM Chem is constantly calculating chemical demand and uses these values to determine how much and when any chemical should be dosed.  This is different than many of the Chemistry controllers out there that only perform time or percentage based dosing.  REM Chem takes the amount of chemical needed to balance the water into account when applying a dose.
+* **Manual Dosing/Mixing Control** - You can supply a measured chemical dose manually from within the interface.  When the dose is complete it will resume automatic dosing.  Likewise if you add other chemicals and would like them to mix for a period of time you can add a manual mix that will suspend automatic dosing until the timer expires.
+* **Open Interface Control** - Like all aspects of njsPC you can use the built in interfaces for web sockets, MQTT, Influx, and others with your 3rd party applications.
+* **Alert and Warnings** - REM Chem monitors your chemistry conditions, levels, and hardware.
+
+| Type | Text | Description | Remedy |
+|---|---|---|---|
+| Alarm | No Flow Detected | If all other conditions for dosing have been met and the dosing cannot occur | Check flow sensor and ensure pump is running |
+| Alarm | pH High | The pH level is higher than the configured limit | Verify your pH sensor is accurately reading pH and/or dose acid to reduce pH level |
+| Alarm | pH Low | The pH level is lower than the configured limit | Verify your pH sensor is accurately reading pH and/or add base to increase pH level |
+| Alarm | pH Tank Empty | The pH tank is empty | Add acid to your acid tank |
+| Alarm | pH Tank Low | The pH tank is nearing empty | Add acid soon to your acid tank |
+| Alarm | Freeze Protection Lockout | A freeze protection event has locked out dosing | Wait until it warms up and the freeze protection is cleared or uncheck the Disable on Freeze option |
+| Fault | pH Probe Fault | Communication with the pH probe has generated a fault | Review your Relay Equipment Manager configuration for troubleshooting |
+| Fault | ORP Probe Fault | Communication with the ORP probe has generated a fault | Review your Relay Equipment Manager configuration for troubleshooting |
+| Fault | Chlorinator Body Mismatch | The chlorinator was assigned to a different body than the REM Chem body | Ensure the chlorinator bodies match in the configuration |
+| Fault | Body Capacity not Valid | The capacity for the assigned body has not been supplied or is invalid | Double check the njsPC configuration for the body capacitie(s). |
+| Warn | Corrosion May Occur | The CSI/LSI index has fallen below the acceptable limit and plaster corrosion may occur | Perform functions to increase index * Increase pH Level * Increase Total Alkalinity within limits * Increase Calcium Hardness within limits |
+| Warn | Scaling May Occur | The CSI/LSI index has risin above the acceptable limit where scale can form on surfaces | Perform function to decrease index * Decrease pH Level * Decrease Total Alkalinity within limits |
+| Warn | Invalid Setup | Setup options are incorrect | Review REM Chem configuration setup |
+| Alert | pH Lockout | ORP dosing has been suspended because pH is too high | Decrease pH level to below lockout setpoint |
+| Alert | pH Daily Limit Reached | The 24hr pH dosing limit has been reached | Allow the previous doses to become older than 24 hours and let the pH dosing resume normally |
+| Status | Dosing Acid %mL of %mL | An acid dose is underway and will count up to the total mL calculated for the dose | |
+| Status | Dosing Chlorine %mL of %mL | A chlorine dose is underway and will count up to the total mL calculated for the dose | |
+| Status | Dosing Chlorine %lbs of %lbs | A chlorinator dose is underway and will count up to the total lbs calculated for the dose | |
+| Status | Mixing pH %hrs %min %sec | A mix operation for pH is underway and will count down to 0 | |
+| Status | Mixing ORP %hrs %min %sec | A mix operation for ORP is underway and will count down to 0 | |
 
 ## Anatomy of a Chemistry Controller
 There are two primary chemicals that are used to maintain the water balance for your pool water.  These include muriatic acid and chlorine.  When these two chemicals are in the correct proportions the management of your pool becomes a whole lot easier.  While these are not the only two chemicals used for maintaining healthy pool water, they are the ones that require the most attention.  Having a system that automates the testing and management of these tasks really shortens the pool maintenance requirement.
@@ -51,16 +120,18 @@ First follow the instructions to switch all three of the EZO circuits to I2c mod
 
 Next the Atlas Scientific Industrial probes do not come with connectors.  I installed SMA male connectors to the end of the probes and used bulkhead connectors on the bottom of my controller box to connect the probes.  Now if you want to be a masochist then you can use solder connectors but be aware the ground shielding on both of the probes are not tinned and will require some effort to get them to take any solder.  I proved it can be done but not without careful scraping of the individual strands on the braided coax shield and a bath of flux.  Do yourself a favor and simply use crimp connectors.
 
-Once the Raspberry Pi is installed in the enclosure then you can simply use some pre-made SMA pigtails to connect the Whitebox Labs T3 to the bulkhead connectors.  Then simply thread the probes onto those connectors for a neat, clean, and professional installation.
+Once the Raspberry Pi is installed in the enclosure then you can simply use some pre-made SMA pigtails to connect the Whitebox Labs T3 to the bulkhead connectors.  Then simply thread the probes onto those connectors for a neat, clean, and professional installation.  If you install the bulkhead connectors on the bottom of the box, then these connectors are shielded a bit from the weather.
 
 The Atlas industrial pH probe has a built in temperature sensor.  The advantage to this is that the temperature calibration for pH is built right into the pH probe.  However, if you are using the Atlas Lab or Consumer grade probes you will need to set up a water temperature feed in the software to the probe.  This is simply a checkbox in dashPanel that will send the water temperature to the probe so that it can calculate a properly adjusted pH value.
+
+
 
 ## Acid Tank
 For my acid tank I used the same tank and pump combination that is used by the Pentair IntelliChem and/or IntelliPh system.  This includes a tank mounted Stenner pump and an ingenious method for adding acid to the tank.  While the tank is only 3 1/4 gallons and there are plenty of 7 or even 15 gallon tanks out there, this tank typically lasts about 2 months before having to add acid now that I have managed to push my total alkalinity down to 60ppm.  When it was sitting at an impossible 200ppm I added acid to the tank every couple of weeks.
 
 The acid tank came with all the fittings and tubing to install the acid injector.  But since I didn't like that the acid injector would be sticking out on my plumbing I decided to tap a 1/4" elbow into my plumbing about 12" before my IntelliChlor.  This makes the tubing sit parallel to the return pipe instead of vertical when the included check valve is installed.
 
-Wiring of the acid pump is done by connecting a 24vdc power supply through a relay on the Raspberry Pi.  When there is a call for acid REM Chem will energize the pump for a calculate period of time to dispense the correct amount of acid to meet the calculated Acid demand.
+Wiring of the acid pump is done by connecting a 24vdc power supply through a relay on the Raspberry Pi.  When there is a call for acid REM Chem will energize the pump for a calculated period of time. So when a pump rated at 127mL/min runs for 45 second it will dose 93.75mL of chemical.  This dispenses the correct amount of acid to meet the calculated Acid demand.
 
 Equipment/Materials Used:
 * 1/4" male to female PVC elbow
