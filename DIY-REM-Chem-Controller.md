@@ -58,9 +58,15 @@ All you need to do is tell REM Chem the capacity of your supply tanks and REM Ch
 | Alarm | pH Low | The pH level is lower than the configured limit | Verify your pH sensor is accurately reading pH and/or add base to increase pH level |
 | Alarm | pH Tank Empty | The pH tank is empty | Add acid to your acid tank |
 | Alarm | pH Tank Low | The pH tank is nearing empty | Add acid soon to your acid tank |
+| Alarm | ORP High | The ORP level is higher than the configured limit | Verify your ORP sensor is accurately reading ORP |
+| Alarm | ORP Low | The ORP level is lower than the configured limit | Verify your ORP sensor is accurately reading ORP and/or add chlorine to increase ORP level |
+| Alarm | ORP Tank Empty | The ORP tank is empty | Add chlorine to your ORP tank |
+| Alarm | ORP Tank Low | The ORP tank is nearing empty | Add chlorine soon to your ORP tank |
 | Alarm | Freeze Protection Lockout | A freeze protection event has locked out dosing | Wait until it warms up and the freeze protection is cleared or uncheck the Disable on Freeze option |
 | Fault | pH Probe Fault | Communication with the pH probe has generated a fault | Review your Relay Equipment Manager configuration for troubleshooting |
+| Fault | pH Pump Fault | Communication with the acid pump has generated a fault | Review your Relay Equipment Manager configuration for troubleshooting |
 | Fault | ORP Probe Fault | Communication with the ORP probe has generated a fault | Review your Relay Equipment Manager configuration for troubleshooting |
+| Fault | ORP Pump Fault | Communication with the chlorine pump has generated a fault | Review your Relay Equipment Manager configuration for troubleshooting |
 | Fault | Chlorinator Body Mismatch | The chlorinator was assigned to a different body than the REM Chem body | Ensure the chlorinator bodies match in the configuration |
 | Fault | Body Capacity not Valid | The capacity for the assigned body has not been supplied or is invalid | Double check the njsPC configuration for the body capacitie(s). |
 | Warn | Corrosion May Occur | The CSI/LSI index has fallen below the acceptable limit and plaster corrosion may occur | Perform functions to increase index * Increase pH Level * Increase Total Alkalinity within limits * Increase Calcium Hardness within limits |
