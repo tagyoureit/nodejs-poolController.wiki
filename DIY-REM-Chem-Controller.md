@@ -95,6 +95,10 @@ So our measure of sanitation is Oxidation Reduction Potential (ORP).  This diffe
 
 A chemistry controller typically contains two main components flow cell that contains sensor probes, and a dosing mechanism that dispenses chemicals.  Each of these components work together to test the water and add the appropriate amount of each chemical to maintain a setpoint.  In this document we will go through each of these items and how they are assembled to build your own chemistry controller.
 
+Here is a schematic of my REM Chem installation.  As you can see the plumbing involved drilling and tapping two 3/8" NPT and one 1/4" NPT holes in the pipe and threading a pvc adapter into the plumbing.
+
+![image](https://user-images.githubusercontent.com/47839015/150662115-98f8f108-8a23-456c-a47b-612931b6838f.png)
+
 ## Flow Cells
 A flow cell is a piece of equipment that is used to move water past your chemistry sensor probes.  It is installed with an inlet and an outlet that ensures the probes always stay wet and are reading a representative sample of your water.
 
