@@ -213,7 +213,7 @@ You can override the above options, and also fine tune your measurements that ar
 
 Sample Grafana Dashboard Examples:
 
- * [Grafana v1.8 originally from MyAZPool](https://github.com/tagyoureit/nodejs-poolController/GrafanaExamples/MyAZPool-Influx-1.8.json)
+ * [Grafana v1.8 originally from MyAZPool](https://github.com/tagyoureit/nodejs-poolController/wiki/GrafanaExamples/MyAZPool-Influx-1.8.json)
 
 ### MQTT
 
