@@ -170,6 +170,24 @@ Before you begin, remove the valves on the bottom of the flow cell and the flow 
 
 Screw the flow cell to the vertical board while letting it rest on the bottom horizontal board.  This provides a way to keep the flow cell in position while drilling out the holes.  I recommend you do this or you may end up destroying a perfectly good flow cell should the drill bit catch.  This will also make sure you are drilling the holes in the position you want.
 
+If you are using a drill press clamp the jig to the drill press table so that the holes are offset.  Use a very low speed on the drill press and very little pressure.  If the bit begins to chatter you are using too much pressure on the press.
+
+If you are not using a drill press place the jig on the ground and stand on it so that it cannot move while drilling. Then stand over the hole and be very careful to get the hole as vertical as possible.  Try to keep the drill offset so that the holes are a bit off center from the existing 1/2" holes.
+
+Use a 59/64" bit and enlarge the holes to the proper size.
+
+![image](https://user-images.githubusercontent.com/47839015/151630413-db9ec88e-ff14-4348-8206-42bf69e12397.png)
+
+After you have drilled the holes use a 3/4" NPT tap.  Make sure this is an NPT tap so that the taper on the probe will seat and seal in the threaded hole.  Keep the tap straight as you thread it into the hole continuously checking for proper alignment.  As you screw in the tap remember that for every 3/4 turn you make on the tap back the tap out at least a 1/2 turn.  This cleans the new threads you cut.  Also, leave about 10 threads on the top of the tap so that the probe will make positive engagement as you screw it into position.
+
+Reassemble the Flow cell with the three ball valves and flow switch.  Use several wraps of teflon tape and do not overtighten the threads.  Teflon tape is what makes the fittings water tight not the act of tightening the component into the hole.  If you overtighten you risk breaking the flow cell housing.
+
+### Mount the Flow Cell
+Mount your flow cell to a convenient location.  If you have an automation system like IntelliCenter, IntelliTouch, or EasyTouch you can simply mount the cell to a 1/4" to 1/2" piece of ABS plastic mounted to the back of your load center.  I happened to have an aluminum plate left over from a previous project so I used that.  See the picture above.
+
+This is a very convenient location because if you live in a place where you do not winterize your pool, you can simply cover the entire load center with a thick contractor garbage bag and the heat from the internal transformers will keep the probes from freezing when there are a few hours below 32F during the overnight hours.  The trapped heat from the equipment will keep the temperature above freezing.
+
+### Plumb the Flow Cell
 
 
 
