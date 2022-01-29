@@ -1,4 +1,3 @@
-# DIY REM Chem Controller
 So you have set up njsPC and dashPanel but now want to manage your water chemistry.  The REM Chem controller is a fully functional chemistry controller that interfaces with sensors to manage the pH and ORP of your water.  This guide is written to give you some ideas regarding equipment and setup and follows the equipment and setup that I have been using on my own pool.  Bear in mind the equipment used here can be substituted with a variety of hardware items as many others have cobbled their own equipment lists.
 
 ## Features
@@ -226,7 +225,7 @@ This is the most straight installation for the flow switch.  Simply connect the 
 **Method 2** - Using a GPIO pin on the Raspberry Pi
 Another method for connecting the flow switch is to use a GPIO pin input.  First configure the GPIO pin in REM as an input.  Then wire up the switch as you see it below.
 
-![image](https://user-images.githubusercontent.com/47839015/151642622-72a76dad-6bad-43c2-a515-f3893e5a8b63.png)
+![image](https://user-images.githubusercontent.com/47839015/151643371-dc3ae5f2-2af7-4cdd-9372-21bf8e356cf4.png)
 
 ### Wire the pH and ORP Probes
 The Atlas Scientific Industrial probes do not come with SMA connectors.  This means that you will need to add two connectors to the pH probe and one connector to the ORP probe.  Use SMA crimp connectors unless your solder skills are very good.  The coated wire on the shielding is very difficult to solder.  It took me destroying about 4 connectors each before getting a good solder on the wire.
