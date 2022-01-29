@@ -115,7 +115,6 @@ Equipment/Materials Used:
 * 24-2awg PVC jacketed wire
 
 Plumbing the flow cell is a matter of finding a place in your plumbing that will provide consistent flow between the inlet and the outlet on the flow cell.  For me, I simply drilled an tapped the pipe before my gas heater for the inlet and after the gas heater for the outlet connection.  Then I threaded the John Guest elbow fittings into the pipe using the hole I tapped and connected the flow cell to the fittings using 3/8" tubing.  It is remarkably effective and very easy to do because there is no need to cut the pipe and insert additional fittings.
-![image](https://user-images.githubusercontent.com/47839015/149597649-cf014bb6-c8db-47d6-8a3f-d7ac7c68461a.png)
 
 The flow switch is connected to a GPIO pin on the Raspberry Pi using 24awg wire in the same manner you would connect a push button to a Raspberry Pi.  However, if you are already using a Sequent Mega-BAS on your pi simply configure one of the inputs as a dry contact and connect it up there.
 
@@ -188,6 +187,27 @@ Mount your flow cell to a convenient location.  If you have an automation system
 This is a very convenient location because if you live in a place where you do not winterize your pool, you can simply cover the entire load center with a thick contractor garbage bag and the heat from the internal transformers will keep the probes from freezing when there are a few hours below 32F during the overnight hours.  The trapped heat from the equipment will keep the temperature above freezing.
 
 ### Plumb the Flow Cell
+Your flow cell needs water to flow through it so that the probes are measuring a representative sample of the water in the pool.  So there are a number tap locations for the inlet and outlet (effluent).
+
+Find a location for the inlet and outlet.  The idea here is that the pressure should be higher in the plumbing where the inlet is plumbed than that of the outlet.  It is best if you drill into a fitting so that the tapped fitting has a thicker location to tap into.  If you do not have a fitting in a convenient location, you can cut a 2" slip fitting in quarters and glue one of the pieces to the pipe where you plan on tapping the fitting.  Use a clamp to get the fitting tight to the pipe.  You have a few location options here.
+
+Potential Inlet Locations:
+* Before a gas heater
+* Before the pool filter after the pool pump
+
+Potential Outlet Locations:
+* After a gas heater (NOTE: If you have a heater bypass this may not be enough flow restriction if the inlet is just before the gas heater)
+* Fitting threaded into the pool pump drain plug
+* Prior to the pool return valve
+
+![image](https://user-images.githubusercontent.com/47839015/151637630-1fc2fb42-28d5-454a-b439-22c7ec84f0e8.png)
+
+For the taps I simply tapped the plumbing with a 3/8" NPT John Guest elbow.  I used this so that the inlet and outlet plumbing ended up parallel with the pipe.  This way there is less chance of breaking off the connection while performing gymnastics on the equipment pad.  
+
+![image](https://user-images.githubusercontent.com/47839015/149597649-cf014bb6-c8db-47d6-8a3f-d7ac7c68461a.png)
+
+You can also use 3/8" tubing connectors for Globe flow cells.  These can be found online for about six bucks each and are carried by most of the online pool supply houses.  These use a 1/4" NPT tap and are threaded into the pipe in the same way as described above.
+
 
 
 
