@@ -240,7 +240,7 @@ Assuming you are using the same equipment that I am, mount the Whitebox Tentacle
 
 In port 1 install the Atlas Scientific EZO-ORP circuit making sure of its direction.  The VCC, PRB, and PGND connectors are closest to the probe connectors.  In port 2 install the Atlas Scientific EZO-PH circuit making sure of its direction.  Finally, install the Atlas Scientific EZO-RTD circuit into the non-isolated port.  It is important that neither the EZO-ORP or the EZO-PH circuits are installed in non-isolated port, only the EZO-RTD will function without isolation.
 
-![image](https://user-images.githubusercontent.com/47839015/151672126-3476d3ee-fe6c-4f52-b389-3a8ec4760a62.png)
+![image](https://user-images.githubusercontent.com/47839015/151672200-cbf38c1c-58cd-4d4d-b9fd-8bfd57cdeba8.png)
 
 ## Install Probes
 
