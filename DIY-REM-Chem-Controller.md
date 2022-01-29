@@ -192,13 +192,13 @@ Your flow cell needs water to flow through it so that the probes are measuring a
 Find a location for the inlet and outlet.  The idea here is that the pressure should be higher in the plumbing where the inlet is plumbed than that of the outlet.  It is best if you drill into a fitting so that the tapped fitting has a thicker location to tap into.  If you do not have a fitting in a convenient location, you can cut a 2" slip fitting in quarters and glue one of the pieces to the pipe where you plan on tapping the fitting.  Use a clamp to get the fitting tight to the pipe.  You have a few location options here.
 
 Potential Inlet Locations:
-* Before a gas heater
-* Before the pool filter after the pool pump
+* Before a gas heater - This will provide less pressure than installing the inlet just after the pool pump.  If you are having flow issues with your flow cell move the inlet to before the filter.
+* Before the pool filter after the pool pump - If you install your inlet tap before the pool filter it is highly suggested that you install a strainer in the plumbing before the flow cell.
 
 Potential Outlet Locations:
-* After a gas heater (NOTE: If you have a heater bypass this may not be enough flow restriction if the inlet is just before the gas heater)
-* Fitting threaded into the pool pump drain plug
-* Prior to the pool return valve
+* After a gas heater - If you have a heater bypass this may not be enough flow restriction if the inlet is just before the gas heater.
+* Fitting threaded into the pool pump drain plug - The suction from the drain tap in the pump will enhance the flow through the flow cell.
+* Prior to the pool return valve - This location can be used if there is no convenient place to tap the pipe when a chlorinator is installed.  However, this should be the last resort since it is likely you will be injecting chemicals upstream of this location.
 
 ![image](https://user-images.githubusercontent.com/47839015/151637630-1fc2fb42-28d5-454a-b439-22c7ec84f0e8.png)
 
@@ -207,6 +207,27 @@ For the taps I simply tapped the plumbing with a 3/8" NPT John Guest elbow.  I u
 ![image](https://user-images.githubusercontent.com/47839015/149597649-cf014bb6-c8db-47d6-8a3f-d7ac7c68461a.png)
 
 You can also use 3/8" tubing connectors for Globe flow cells.  These can be found online for about six bucks each and are carried by most of the online pool supply houses.  These use a 1/4" NPT tap and are threaded into the pipe in the same way as described above.
+
+#### Install Chemical Tanks
+Find a good location for the tank(s) in a location where you can get to them to easily refill them.  It is a good idea to place them out of the way so that they are not close to equipment that may be damaged by vapors escaping the tanks.  The most susceptible equipment are metal electrical boxes and electronics.  If you are constrained in where your placement might not be ideal you can extend the vent tubing to a location that is more remote.
+
+If you are using the Pentair chemical tanks I would suggest you bolt them to the equipment pad and if you are using other branded tanks make sure that they cannot be accidentally knocked over.  Think about whether dragging a garden hose around the pad might end in disaster.
+
+There is only one plumbing connection for each your chemical tank(s).  Refer to the diagram above for the acid injection point in the plumbing.  If you also have a chlorine tank, install that injection point at least 12 inches downstream of the acid injection point.
+
+### Wire the Flow Switch
+The flow switch can be wired using a couple of different methods.
+
+**Method 1** - Using a Sequent MEGA-BAS digital input
+This is the most straight installation for the flow switch.  Simply connect the two wires from the flow switch to one the flow MEGA-BAS inputs.  The jumper for this input should be installed on the middle set of pins.  Then configure REM to use the input as a digital input.
+
+![image](https://user-images.githubusercontent.com/47839015/151641631-e23d7ac4-b11c-422d-b60d-fb75ffd6cc11.png)
+
+**Method 2** - Using a GPIO pin on the Raspberry Pi
+Another method for connecting the flow switch is to use a GPIO pin input.  First configure the GPIO pin in REM as an input.  Then wire up the switch as you see it below.
+
+![image](https://user-images.githubusercontent.com/47839015/151642306-eeeb1d22-3234-4b4e-b3c8-64442b3a566b.png)
+
 
 
 
