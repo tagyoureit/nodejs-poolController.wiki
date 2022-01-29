@@ -1,14 +1,14 @@
 So you have set up njsPC and dashPanel but now want to manage your water chemistry.  The REM Chem controller is a fully functional chemistry controller that interfaces with sensors to manage the pH and ORP of your water.  This guide is written to give you some ideas regarding equipment and setup and follows the equipment and setup that I have been using on my own pool.  Bear in mind the equipment used here can be substituted with a variety of hardware items as many others have cobbled their own equipment lists.
 
-## Features
+# Features
 The REM Chem controller is feature rich and will provide automated dosing for chlorine as well as acid.  In my system I use tank based dosing for acid and IntelliChlor for sanitation control.  The system operates pretty hands off and only requires adding acid to the acid tank periodically.  There are a number of convenience features as well as safety features built into the system.
 
-### Rich Control Panel
+## Rich Control Panel
 From dashPanel you can control all aspects of your chemistry controller.  This display allows you to view the current levels, add chemicals to your chemical tanks, enter testing results, manually dose chemicals, and set mix times after adding other chemicals.  From here you can also adjust your setpoints to match the target chemistry for your water.
 
 ![image](https://user-images.githubusercontent.com/47839015/150649908-c00f3082-787d-4c1e-a769-6bbde5ecda26.png)
 
-### Safety Features
+## Safety Features
 REM Chem performs many checks to ensure the conditions are right for dosing chemicals.  It does this by constantly monitoring conditions for dosing.  Here are some of the safety features that are built into the software.
 
 **pH Control**
@@ -79,7 +79,7 @@ All you need to do is tell REM Chem the capacity of your supply tanks and REM Ch
 | Status | Mixing pH %hrs %min %sec | A mix operation for pH is underway and will count down to 0 | |
 | Status | Mixing ORP %hrs %min %sec | A mix operation for ORP is underway and will count down to 0 | |
 
-## Anatomy of a Chemistry Controller
+# Anatomy of a Chemistry Controller
 There are two primary chemicals that are used to maintain the water balance for your pool water.  These include muriatic acid and chlorine.  When these two chemicals are in the correct proportions the management of your pool becomes a whole lot easier.  While these are not the only two chemicals used for maintaining healthy pool water, they are the ones that require the most attention.  Having a system that automates the testing and management of these tasks really shortens the pool maintenance requirement.
 
 The pH of your water is important for a couple of reasons.  First, if you find scale forming on your tile this is a sign that your Calcite Saturation Index (CSI) is high or has been high at some point.  Unfortunately, a constant yo-yo of dosing acid to keep the pH levels in check takes more effort than I am willing to undertake.  So a system that tests the pH many times a minute and doses acid to counteract the increase in pH, does a very good job at managing the CSI of your pool water.
@@ -98,7 +98,7 @@ Here is a schematic of my REM Chem installation.  As you can see the plumbing in
 
 ![image](https://user-images.githubusercontent.com/47839015/150662115-98f8f108-8a23-456c-a47b-612931b6838f.png)
 
-### Flow Cells
+## Flow Cells
 A flow cell is a piece of equipment that is used to move water past your chemistry sensor probes.  It is installed with an inlet and an outlet that ensures the probes always stay wet and are reading a representative sample of your water.
 
 There are a number pre-made flow cells out there.  While you could certainly build your own from PVC there are advantages to using one of the pre-built ones out there.  For my purposes I bought an IPS Flow Cell assembly.  This came complete with a flow switch that is integrated into the REM Chem software to ensure chemicals are not dosed when there is no detected flow.  This is also the same cell that is used for some models the Globe and Rola-Chem controllers.
@@ -117,7 +117,7 @@ Plumbing the flow cell is a matter of finding a place in your plumbing that will
 
 The flow switch is connected to a GPIO pin on the Raspberry Pi using 24awg wire in the same manner you would connect a push button to a Raspberry Pi.  However, if you are already using a Sequent Mega-BAS on your pi simply configure one of the inputs as a dry contact and connect it up there.
 
-### Sensors
+## Sensors
 For reading pH and/or ORP you will need some sensors.  I used the industrial line of sensors from Atlas Scientific as well as their embedded EZO circuits.  These are remarkably easy to set up and there is direct software support for them in REM.  I also purchased a WhiteBox Labs Tentacle T3 hat for the Raspberry Pi that simply sits on top of the Pi and provides connections for all three sensors provided by the industrial pH and ORP probes.
 
 Equipment/Materials Used:
@@ -136,7 +136,7 @@ Once the Raspberry Pi is installed in the enclosure then you can simply use some
 
 The Atlas industrial pH probe has a built in temperature sensor.  The advantage to this is that the temperature calibration for pH is built right into the pH probe.  However, if you are using the Atlas Lab or Consumer grade probes you will need to set up a water temperature feed in the software to the probe.  This is simply a checkbox in dashPanel that will send the water temperature to the probe so that it can calculate a properly adjusted pH value.
 
-### Acid Tank
+## Acid Tank
 For my acid tank I used the same tank and pump combination that is used by the Pentair IntelliChem and/or IntelliPh system.  This includes a tank mounted Stenner pump and an ingenious method for adding acid to the tank.  While the tank is only 3 1/4 gallons and there are plenty of 7 or even 15 gallon tanks out there, this tank typically lasts about 2 months before having to add acid now that I have managed to push my total alkalinity down to 60ppm.  When it was sitting at an impossible 200ppm I added acid to the tank every couple of weeks.
 
 The acid tank came with all the fittings and tubing to install the acid injector.  But since I didn't like that the acid injector would be sticking out on my plumbing I decided to tap a 1/4" elbow into my plumbing about 12" before my IntelliChlor.  This makes the tubing sit parallel to the return pipe instead of vertical when the included check valve is installed.
@@ -148,7 +148,7 @@ Equipment/Materials Used:
 * Pentair 522472 IntelliChem Tank Assembly w/Pump
 * Sequent Relay
 
-### Chlorine Tank
+## Chlorine Tank
 My installation does not contain a chlorine tank.  However, if you would like to dose liquid chlorine to maintain an ORP level then REM Chem supports this ability.  Simply connect a chlorine tank with a pump to a relay and assign it to the hardware setup in dashPanel.  The controller will dose chlorine as well as acid when the sensors feel it is needed.  The chlorine and acid tank assemblies for Pentair are different part numbers.
 
 Equipment/Materials:
@@ -156,10 +156,10 @@ Equipment/Materials:
 * Pentair 522473 IntelliChem Tank Assembly w/Pump
 * Sequent Relay
 
-## System Installation
+# System Installation
 The system installation for this chemistry controller is straight forward.  First, you need to install the flow cell assembly, plumb the flow cell, and install your chemical tanks.   Then we will wire up the electrical connections and finally, configure the controller.  I am going to assume that you have njsPC, dashPanel, and REM installed already.  If you do not refer to the software section in the DIY Standalone Pool controller wiki.
 
-### Flow Cell Assembly
+## Flow Cell Assembly
 If you are using the same flow cell and probes that I am using you will need to drill and tap the flow cell for 3/4" NPT threads.  This must be done carefully as there is just enough plastic material on the flow cell to accommodate the larger hole size.  This is best done using a drill press but if you do not have one it can be done with a hand drill to enlarge the 1/2" hole but you must go slowly and not apply too much pressure while drilling.
 
 Before you begin, remove the valves on the bottom of the flow cell and the flow switch on the top of the flow cell.  You want to be working with the flow cell acrylic piece only.  These other items will impede your ability to drill the holes properly.  Next you should mount the flow cell to a jig.  I made a jig from 1/2" straight poplar by screwed together in an L formation where I could mount the flow cell to the back of the vertical portion of the jig.
@@ -180,12 +180,12 @@ After you have drilled the holes use a 3/4" NPT tap.  Make sure this is an NPT t
 
 Reassemble the Flow cell with the three ball valves and flow switch.  Use several wraps of teflon tape and do not overtighten the threads.  Teflon tape is what makes the fittings water tight not the act of tightening the component into the hole.  If you overtighten you risk breaking the flow cell housing.
 
-### Mount the Flow Cell
+## Mount the Flow Cell
 Mount your flow cell to a convenient location.  If you have an automation system like IntelliCenter, IntelliTouch, or EasyTouch you can simply mount the cell to a 1/4" to 1/2" piece of ABS plastic mounted to the back of your load center.  I happened to have an aluminum plate left over from a previous project so I used that.  See the picture above.
 
 This is a very convenient location because if you live in a place where you do not winterize your pool, you can simply cover the entire load center with a thick contractor garbage bag and the heat from the internal transformers will keep the probes from freezing when there are a few hours below 32F during the overnight hours.  The trapped heat from the equipment will keep the temperature above freezing.
 
-### Plumb the Flow Cell
+## Plumb the Flow Cell
 Your flow cell needs water to flow through it so that the probes are measuring a representative sample of the water in the pool.  So there are a number tap locations for the inlet and outlet (effluent).
 
 Find a location for the inlet and outlet.  The idea here is that the pressure should be higher in the plumbing where the inlet is plumbed than that of the outlet.  It is best if you drill into a fitting so that the tapped fitting has a thicker location to tap into.  If you do not have a fitting in a convenient location, you can cut a 2" slip fitting in quarters and glue one of the pieces to the pipe where you plan on tapping the fitting.  Use a clamp to get the fitting tight to the pipe.  You have a few location options here.
@@ -207,14 +207,14 @@ For the taps I simply tapped the plumbing with a 3/8" NPT John Guest elbow.  I u
 
 You can also use 3/8" tubing connectors for Globe flow cells.  These can be found online for about six bucks each and are carried by most of the online pool supply houses.  These use a 1/4" NPT tap and are threaded into the pipe in the same way as described above.
 
-#### Install Chemical Tanks
+## Install Chemical Tanks
 Find a good location for the tank(s) in a location where you can get to them to easily refill them.  It is a good idea to place them out of the way so that they are not close to equipment that may be damaged by vapors escaping the tanks.  The most susceptible equipment are metal electrical boxes and electronics.  If you are constrained in where your placement might not be ideal you can extend the vent tubing to a location that is more remote.
 
 If you are using the Pentair chemical tanks I would suggest you bolt them to the equipment pad and if you are using other branded tanks make sure that they cannot be accidentally knocked over.  Think about whether dragging a garden hose around the pad might end in disaster.
 
 There is only one plumbing connection for each your chemical tank(s).  Refer to the diagram above for the acid injection point in the plumbing.  If you also have a chlorine tank, install that injection point at least 12 inches downstream of the acid injection point.
 
-### Wire the Flow Switch
+## Wire the Flow Switch
 The flow switch can be wired using a couple of different methods.
 
 **Method 1** - Using a Sequent MEGA-BAS digital input
@@ -227,7 +227,7 @@ Another method for connecting the flow switch is to use a GPIO pin input.  First
 
 ![image](https://user-images.githubusercontent.com/47839015/151643371-dc3ae5f2-2af7-4cdd-9372-21bf8e356cf4.png)
 
-### Wire the pH and ORP Probes
+## Wire the pH and ORP Probes
 The Atlas Scientific Industrial probes do not come with SMA connectors.  This means that you will need to add two connectors to the pH probe and one connector to the ORP probe.  Use SMA crimp connectors unless your solder skills are very good.  The coated wire on the shielding is very difficult to solder.  It took me destroying about 4 connectors each before getting a good solder on the wire.
 
 After you have added the connectors to probes, connect an SMA pigtail to a bulkhead SMA female connector that is drilled through your enclosure.  Mount these so they protrude out the bottom of the enclosure as this will give some protection from rain.  So one end of the pigtail will be connected to the appropriate EZO circuit and the other end to the bulkhead connector.  Then screw the SMA male connector that you put on the end of the probe to the other end of the bulkhead connector.  When you are finished with all three connections you will have a connection for pH, Temperature, and ORP.
