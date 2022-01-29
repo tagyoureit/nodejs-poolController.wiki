@@ -310,11 +310,23 @@ I like to adjust that to 7.2 since it is very easy to read between the colors.  
 ### Install pH Probe
 Open the inlet valve on the Flow Cell to fill it with water.  If you do not have your pump running you can simply fill it with water through the probe holes.  The probes must not dry out so it is important that there is water in the flow cell before installing the probe.
 
-Wraps teflon tape around the lower threaded end of the probe.  Use several wraps since this is what actually seals the probe into the flow cell.  If you have a leak you did not use enough teflon tape.  **DO NOT OVERTIGHTEN THE PROBE** into your flow cell you will likely crack the acrylic.  Snug it down by hand by first rotating the probe counterclockwise in your hand several times to relieve stress on the wire while screwing it into the Flow Cell.
+Wrap teflon tape around the lower threaded end of the probe.  Use several wraps since this is what actually seals the probe into the flow cell.  If you have a leak you did not use enough teflon tape.  **DO NOT OVERTIGHTEN THE PROBE** into your flow cell you will likely crack the acrylic.  Snug it down by hand by first rotating the probe counterclockwise in your hand several times to relieve stress on the wire while screwing it into the Flow Cell.
 
 ### Calibrate the ORP Probe
+Like your pH probe, your ORP probe requires calibration prior to use.  ORP is not impacted greatly by temperature and it is only calibrated to a single standard.  The solutions however are impacted by temperature and I would suggest that the solution be close to 25C or 77F prior to performing the calibration.  The steps for calibration are pretty similar to those of the pH probe but we will only be calibrating to a single point.
 
+First pour at least 1 inch of calibration solution in a small cup.  If this is the first time using your probe grumble quietly as you remove that iron like tape from the probe cap.  Always rinse the probe, dry the end, then perform the hatchet chop maneuver to shake off any leftover liquid from the probe prior to putting the probe into the standard solution.
 
+Open the EZO-ORP device in REM so that we can watch the readings.  If the Calibrated value reads true clear it using the Clear button.  Place the probe into the standard solution and swirl for a couple of minutes.  Wait for the Probe ORP reading to stabilize then press the Calibrate button.
+
+Congratulations Calibration of the ORP probe is now complete.
+
+![image](https://user-images.githubusercontent.com/47839015/151675469-53933be8-b62d-4f98-ae31-05434cfb2fdf.png)
+
+### Install the ORP Probe
+If the flow cell has not been filled with water, open the inlet valve on the Flow Cell to fill it with water.  If you do not have your pump running you can simply fill it with water through the probe holes.  The probes must not dry out so it is important that there is water in the flow cell before installing the probe.
+
+Wrap teflon tape around the lower threaded end of the probe.  Use several wraps since this is what actually seals the probe into the flow cell.  If you have a leak you did not use enough teflon tape.  **DO NOT OVERTIGHTEN THE PROBE** into your flow cell you will likely crack the acrylic.  Snug it down by hand by first rotating the probe counterclockwise in your hand several times to relieve stress on the wire while screwing it into the Flow Cell.
 
 
 
