@@ -228,6 +228,13 @@ Another method for connecting the flow switch is to use a GPIO pin input.  First
 
 ![image](https://user-images.githubusercontent.com/47839015/151642622-72a76dad-6bad-43c2-a515-f3893e5a8b63.png)
 
+### Wire the pH and ORP Probes
+The Atlas Scientific Industrial probes do not come with SMA connectors.  This means that you will need to add two connectors to the pH probe and one connector to the ORP probe.  Use SMA crimp connectors unless your solder skills are very good.  The coated wire on the shielding is very difficult to solder.  It took me destroying about 4 connectors each before getting a good solder on the wire.
+
+After you have added the connectors to probes, connect an SMA pigtail to a bulkhead SMA female connector that is drilled through your enclosure.  Mount these so they protrude out the bottom of the enclosure as this will give some protection from rain.  So one end of the pigtail will be connected to the appropriate EZO circuit and the other end to the bulkhead connector.  Then screw the SMA male connector that you put on the end of the probe to the other end of the bulkhead connector.  When you are finished with all three connections you will have a connection for pH, Temperature, and ORP.
+
+
+
 
 
 
