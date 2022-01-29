@@ -261,6 +261,7 @@ On the feeds tab click the + icon in the header.  This will open up the Add Feed
 4. Select the Atlas EZO-pH circuit from the to Device dropdown.
 5. Select tempC in the Input dropdown
 6. When you have completed entering the values as you see below press the Save button on the Add Feed to I2c Device button.
+
 ![image](https://user-images.githubusercontent.com/47839015/151673113-ae713581-5bc8-4d43-9b02-15bff105ccbb.png)
 
 The temperature at the probe will now be feeding its information to the EZO-PH circuit.  
@@ -270,7 +271,7 @@ The temperature at the probe will now be feeding its information to the EZO-PH c
 ### Calibrate the pH Probe
 We are going to start by calibrating the pH probe.  The setup we created uses a very good three point calibration curve that is temperature compensated.
 
-Fill 3 small cups to at least one inch of solution each from the standard solutions 4.0, 7.0, and 10.0.  Have a bucket or larger container full of water so that the probe can be rinsed between calibration cycles. I uses a squirt bottle with distilled water to rinse my probe between solutions so use whichever method best suits your process.
+Fill 3 small cups to at least one inch of solution each from the standard solutions 4.0, 7.0, and 10.0.  Have a bucket or larger container full of water so that the probe can be rinsed between calibration cycles. I use a squirt bottle with distilled water to rinse my probe between solutions.  My theory is that since the water does not contain contaminates, it will not contaminate the standard solutions.  It is only a theory, so use whichever method best suits your process.
 
 I also have an iPad that I take to the pad and set it up so that I can use REM to send the calibration values to the probe circuits.
 
