@@ -242,7 +242,76 @@ In port 1 install the Atlas Scientific EZO-ORP circuit making sure of its direct
 
 ![image](https://user-images.githubusercontent.com/47839015/151672200-cbf38c1c-58cd-4d4d-b9fd-8bfd57cdeba8.png)
 
-## Install Probes
+## Calibrate and Install Probes
+Alright so now we have all the hardware set up that is required to measure our temperature compensated pH and ORP.  However, before we start installing probes, we must first calibrate them.  Please read the datasheets for the care and handling of your probes.  If they are not installed the the flow cell they should have the cap that shipped with the covering the end of the probe.  This cap should be filled with storage solution.
+
+Start the Raspberry Pi with the probes connected and install the three EZO circuits in the I2c tab.  You may find instructions for adding I2c devices in the REM documentation wiki.
+
+![image](https://user-images.githubusercontent.com/47839015/151672743-18bdb75a-1a18-4878-9db6-6a6c4d63eaeb.png)
+
+If you have not yet purchased calibration and storage solutions you should do this now.
+
+### Feed Temperature Compensation to pH Probe
+Before you begin you will want to feed the EZO-RTD temperature output to the EZO-PH circuit.  To do this click on the installed EZO-RTD then choose the Feeds tab on the device definition.
+
+On the feeds tab click the + icon in the header.  This will open up the Add Feed to I2c Device dialog.  Perform the following steps in this dialog.
+1. Select Internal Devices in the Connection dropdown.
+2. Choose Degrees Celsius from the Send Value dropdown.
+3. Increase the Sampling value to 3. This will smooth out the readings from the probe so that it uses at least three readings and chooses a median value.
+4. Select the Atlas EZO-pH circuit from the to Device dropdown.
+5. Select tempC in the Input dropdown
+6. When you have completed entering the values as you see below press the Save button on the Add Feed to I2c Device button.
+![image](https://user-images.githubusercontent.com/47839015/151673113-ae713581-5bc8-4d43-9b02-15bff105ccbb.png)
+
+The temperature at the probe will now be feeding its information to the EZO-PH circuit.  
+
+![image](https://user-images.githubusercontent.com/47839015/151672912-3dcb9763-906b-4035-832a-0ce92b52113b.png)
+
+### Calibrate the pH Probe
+We are going to start by calibrating the pH probe.  The setup we created uses a very good three point calibration curve that is temperature compensated.
+
+Fill 3 small cups to at least one inch of solution each from the standard solutions 4.0, 7.0, and 10.0.  Have a bucket or larger container full of water so that the probe can be rinsed between calibration cycles. I uses a squirt bottle with distilled water to rinse my probe between solutions so use whichever method best suits your process.
+
+I also have an iPad that I take to the pad and set it up so that I can use REM to send the calibration values to the probe circuits.
+
+If you have previously calibrated the probe press the Clear button to clear the existing calibration values.  The Calibration Points value should read 0.  You must calibrate the probe in the following order.  Mid Point first, then the Low Point, and Finally the High Point.  This will set a logarithmic curve in the pH calculation for the probe readings.
+
+**Calibrate Mid Point pH (7.0 solution)**
+If you are using the Atlas Scientific pH standards the 7.0 solution will be the yellow one.  Remove the shipping tape that is on the probe and unscrew the cap from the end of the probe.  When you are done cussing because that tape is a menace place the probe into the 7.0 solution and swirl it occasionally for at least two minutes.  It is important to wait for the values to stabilize.  
+
+Watch the EZO-PH device Readings section in REM and wait until the Probe pH value remains relatively stable.  Also, make sure the temperature reading seems correct for the temperature of the calibration solution.  If the temperature reads 25C there is a good chance that your feed from the EZO-RTD is not correctly set up.
+
+Once the probe readings stabilize press the Mid Point button on the EZO-PH Device window.  The results will be that the Probe pH reading will show very close to 7.0pH and the Calibration Points will change to 1.
+
+**Calibrate Low Point pH (4.0 solution)**
+After calibrating the Mid Point we need to calibrate the low point.  So rinse the probe end thoroughly to ensure we do not change the pH of our standard solution.  Dry the outside of the probe and shake any excess water from the probe by sharply moving the probe in a downward motion several times.  Think hacking with a hatchet.
+
+Place the probe end into the pH 4.0 solution.  If you are using the Atlas Scientific pH standards then this will be the red one.  Once again swirl the the probe in the solution waiting for the Probe pH value to stabilize.  The reading should push lower than the 7.0 and toward the 4.0 range.  If you are not seeing a difference here, there is likely a problem with your wiring.  Check your wiring before you proceed.
+
+Once the Probe pH value stabilizes press the Low Point button on the calibration section.  The Probe pH value should be in the 4.0 range and the Calibration Points display should now show 2.
+
+**Calibrate High Point pH (10.0 solution)**
+The final step for the calibration is to calibrate the high point of the probe.  Once again rinse the probe end thoroughly, dry it and shake any potential solution from the end using the hatchet motion.  Don't use the tomahawk chop as this can spray red fluid all over the place.
+
+Place the probe end into the 10.0 solution.  If you are using the Altas Scientific pH standards then this will be the blue one.  Once again swirl the probe in the solution, waiting for the Probe pH value to stabilize.  The reading should push higher than the 7.0 toward the 10.0 range.  Again if the probe values do not push higher you likely have connection problems.
+
+Once the Probe pH value stabilizes press the High Point button on the calibration section.  The Probe pH value should be in the 10.0 range and the Calibration Points display should now show 3.
+
+Congratulations you have calibrated your pH Probe.
+
+![image](https://user-images.githubusercontent.com/47839015/151674351-cb8a04a8-25c2-4c53-bcef-f5b198d9d255.png)
+
+**Alternate Mid Point Calibration**
+I have found that the standard solutions can degrade over time.  However, there is a clever way to get around this by making your own 7.0 standard then using the high and low point calibration solutions as normal.  Using your test kit take some pool water that is balanced to one of the colormetric standards on your test kit.  
+
+I like to adjust that to 7.2 since it is very easy to read between the colors.  Then use this sample as the Mid Point standard by changing the value next to the Mid Point button to the pH of that sample.  If you used 7.2 then change that value to 7.2 before pressing the Mid Point button.  Make sure you swirl in this solution for a couple of minutes and the Probe pH value stabilizes before pressing the Mid Point button.
+
+### Install pH Probe
+Open the inlet valve on the Flow Cell to fill it with water.  If you do not have your pump running you can simply fill it with water through the probe holes.  The probes must not dry out so it is important that there is water in the flow cell before installing the probe.
+
+Wraps teflon tape around the lower threaded end of the probe.  Use several wraps since this is what actually seals the probe into the flow cell.  If you have a leak you did not use enough teflon tape.  **DO NOT OVERTIGHTEN THE PROBE** into your flow cell you will likely crack the acrylic.  Snug it down by hand by first rotating the probe counterclockwise in your hand several times to relieve stress on the wire while screwing it into the Flow Cell.
+
+### Calibrate the ORP Probe
 
 
 
