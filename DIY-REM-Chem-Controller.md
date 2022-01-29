@@ -232,7 +232,7 @@ The Atlas Scientific Industrial probes do not come with SMA connectors.  This me
 
 After you have added the connectors to probes, connect an SMA pigtail to a bulkhead SMA female connector that is drilled through your enclosure.  Mount these so they protrude out the bottom of the enclosure as this will give some protection from rain.  So one end of the pigtail will be connected to the appropriate EZO circuit and the other end to the bulkhead connector.  Then screw the SMA male connector that you put on the end of the probe to the other end of the bulkhead connector.  When you are finished with all three connections you will have a connection for pH, Temperature, and ORP.
 
-
+![image](https://user-images.githubusercontent.com/47839015/151644547-2a39fbcb-5af5-4946-b394-fc7963e5732f.png)
 
 
 
