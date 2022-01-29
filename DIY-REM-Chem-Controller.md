@@ -328,6 +328,62 @@ If the flow cell has not been filled with water, open the inlet valve on the Flo
 
 Wrap teflon tape around the lower threaded end of the probe.  Use several wraps since this is what actually seals the probe into the flow cell.  If you have a leak you did not use enough teflon tape.  **DO NOT OVERTIGHTEN THE PROBE** into your flow cell you will likely crack the acrylic.  Snug it down by hand by first rotating the probe counterclockwise in your hand several times to relieve stress on the wire while screwing it into the Flow Cell.
 
+## Connect the Pumps
+If you are using the 24vdc pumps supplied with the Pentair Chem tanks, connect the ground wire to a ground inside your panel.  The other end should be connected to the normally closed side of an open relay on one of your relay boards.  This does not need a 3hp relay and can be simply wired directly to the relay.  Then take the center terminal of the relay (common) and connect it to 24vdc + from the power supply.
+
+If you are using a MEGA-BAS or MEGA-IND card to power your Raspberry Pi then this power supply can be shared for this purpose as well.  If you are using a 24vac power supply you can use that as well but you must convert the AC current to DC using an appropriately sized bridge rectifier.
+
+Some pumps require 24vac and even have a plug in end.  If you have a peristaltic pump like this switch the hot leg of the AC power with a relay on the Raspberry Pi.  Most of the Sequent relays are rated at 8A which will be fine for the load from the pump.
+
+The final step for pump installation is to determine how many mL/min is discharged by the pump.  Remove the entire injection assembly including the check valve from the plumbing.  Then using a mixing cup with mL graduations engage the pump for 1 minute using a stopwatch.  The amount of chemical that was dosed from the pump is the calibrated mL/min flow rate of your pump.  Do not rely on the ratings from the manufacturer as these will be wrong due to tubing length and variations in power supply.
+
+# Configuring REM Software
+Now that you have all your hardware installed it is time to configure your REM Chem controller.  We will go through each of the steps and settings so you can understand what the settings to.
+
+## Step 1: Set up Hardware
+All of the hardware items should be configured by this point in the REM Software and the REM Interface should be enabled in the configuration pages under the General --> Interfaces tab.
+
+Click on the Chemistry tab in the dashPanel configuration pages.  Then press the add controller button.  When the dialog appears select the dropdown on the Chem Controller button so that it says REM Chem.
+
+![image](https://user-images.githubusercontent.com/47839015/151679678-57c2b6ba-a684-4ad9-803b-696a0bfd9742.png)
+
+Then press the flask on the button and the REM Chem controller will be added.  At this point choose which body must be on for the REM Chem to dose chemicals.  My suggestion is that if you have a Pool/Spa combination you should select pool and not dose chemical when the spa is engaged.  At this point you can also name the controller.  This is the name that will appear on the dashBoard in dashPanel.
+
+Next select the Hardware tab if it is not already selected and we will set up each of the hardware components for the controller.
+
+![image](https://user-images.githubusercontent.com/47839015/151679831-a67eaa21-0bb2-4878-b4f1-3b9052f6ccef.png)
+
+### Set up Flow Sensor
+There are several options for setting up your flow switch.  It is recommended that you implement a flow sensor for REM Chem for safety reasons.  This is a verified check to ensure that the following conditions are true before any dosing can take place.
+1. The specified body is currently running
+2. Flow has been sensed that is sufficient enough to ensure chemicals do not build up in the plumbing
+
+From the dropdown select the type of flow sensor that is installed if you used the recommended flow switch above then choose flow switch.
+* **Flow Switch** - Binary switch that is on when flow is detected.  This is the simplest and most reliable option.
+* **Rate Sensor** - A flow rate sensor that reports gallons per minute.  The minimum flow rate should be supplied here when using this option.  An example of this are the inline flow sensors that use 4-20mA or 0-10v output to REM.
+* **Pressure Sensor** - If you added a filter pressure sensor you can use this sensor to ensure there is pressure at the filter before dosing.  You must supply the minimum pressure in psi required before dosing.
+
+Next choose the REM Server that was set up on the interfaces tab.  Once the REM Server is selected, all the devices from that server will appear in the dropdown.
+
+![image](https://user-images.githubusercontent.com/47839015/151680117-aa614432-13f4-4489-80b9-f2da30475895.png)
+
+### Set up pH probe
+From the Type dropdown choose the probe type.  If you are using the Atlas EZO-PH probe as recommended above select that option from the dropdown.  If you are using another type of probe njsPC will need to be periodically fed the pH readings from your external source.  This can be done through any of the common interfacing standards included in njsPC such as websockets, REST, or MQTT.
+
+#### **Atlas EZO-PH Configuration** -- Select the connection from the Connection dropdown, then all devices on the REM server will appear in the Device dropdown.  Find the probe in the device listing and select it from the list.
+
+![image](https://user-images.githubusercontent.com/47839015/151680307-9aac3736-5f73-43d3-8edc-9d19348cb3e3.png)
+
+There are a few checkboxes that you need to set up here.  Below are the recommended settings and the purpose of the setting.
+* **Flow Readings Only** - This ensures that there is flow in the system and the the proper body is currently running before using a pH reading for chemistry calculations.  You should check this box under most circumstances.
+* **Feed Body Temperature** - This option will send the body temperature from the current body to the probe to use as temperature compensation.  If you installed the Atlas Industrial probe that has built in temperature then you do NOT want to check this box.
+* **REM Feed** - This will automatically add a feed to REM so that it periodically sends the pH readings whenever there is a change.  You should check this option.
+
+![image](https://user-images.githubusercontent.com/47839015/151680454-38ed266e-5db9-43b8-8636-190f059e59da.png)
+
+### Set up ORP Probe
+
+
 
 
 
