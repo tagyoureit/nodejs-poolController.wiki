@@ -226,7 +226,7 @@ This is the most straight installation for the flow switch.  Simply connect the 
 **Method 2** - Using a GPIO pin on the Raspberry Pi
 Another method for connecting the flow switch is to use a GPIO pin input.  First configure the GPIO pin in REM as an input.  Then wire up the switch as you see it below.
 
-![image](https://user-images.githubusercontent.com/47839015/151642306-eeeb1d22-3234-4b4e-b3c8-64442b3a566b.png)
+![image](https://user-images.githubusercontent.com/47839015/151642622-72a76dad-6bad-43c2-a515-f3893e5a8b63.png)
 
 
 
