@@ -208,11 +208,13 @@ For the taps I simply tapped the plumbing with a 3/8" NPT John Guest elbow.  I u
 You can also use 3/8" tubing connectors for Globe flow cells.  These can be found online for about six bucks each and are carried by most of the online pool supply houses.  These use a 1/4" NPT tap and are threaded into the pipe in the same way as described above.
 
 ## Install Chemical Tanks
-Find a good location for the tank(s) in a location where you can get to them to easily refill them.  It is a good idea to place them out of the way so that they are not close to equipment that may be damaged by vapors escaping the tanks.  The most susceptible equipment are metal electrical boxes and electronics.  If you are constrained in where your placement might not be ideal you can extend the vent tubing to a location that is more remote.
+Find a good location for the tank(s) in a location where you can get to them to easily refill them.  It is a good idea to place them out of the way so that they are not close to equipment that may be damaged by vapors escaping the tanks.  The most susceptible equipment are metal electrical boxes and electronics.  If you are constrained in where your placement might not be ideal you can extend the vent tubing to a location that is more remote.  This will vent any gasses away from sensitive equipment.
 
 If you are using the Pentair chemical tanks I would suggest you bolt them to the equipment pad and if you are using other branded tanks make sure that they cannot be accidentally knocked over.  Think about whether dragging a garden hose around the pad might end in disaster.
 
 There is only one plumbing connection for each your chemical tank(s).  Refer to the diagram above for the acid injection point in the plumbing.  If you also have a chlorine tank, install that injection point at least 12 inches downstream of the acid injection point.
+
+Your injection point should include a check valve.  If you do not have a check valve, there is potential for the water in the plumbing to make its way back into your chemical tank.  In that instance you will save on chemicals but never balance your pool.
 
 ## Wire the Flow Switch
 The flow switch can be wired using a couple of different methods.
@@ -228,12 +230,19 @@ Another method for connecting the flow switch is to use a GPIO pin input.  First
 ![image](https://user-images.githubusercontent.com/47839015/151643371-dc3ae5f2-2af7-4cdd-9372-21bf8e356cf4.png)
 
 ## Wire the pH and ORP Probes
-The Atlas Scientific Industrial probes do not come with SMA connectors.  This means that you will need to add two connectors to the pH probe and one connector to the ORP probe.  Use SMA crimp connectors unless your solder skills are very good.  The coated wire on the shielding is very difficult to solder.  It took me destroying about 4 connectors each before getting a good solder on the wire.
+The Atlas Scientific Industrial probes do not come with SMA connectors.  This means that you will need to add two connectors to the pH probe and one connector to the ORP probe.  An SMA connector is a small shielded connector that screws onto an SMA female connector.  Use SMA crimp connectors compatible with rg174 cable unless your solder skills are very good.  The probe's coated wire on the shielding is very difficult to solder.  It took me destroying about 4 connectors each before getting a good solder on the wire.  
+
+I color coded my connectors using colored shrink wrap.  This isn't required because it is very hard to mess up which connector is which.  The pH probe will have two connections and ORP will have one.  The temperature portion of the pH probe will also appear to be smaller when you are finished.  However, if you have colored shrink wrap use it.  If you do not have colored shrink wrap do not forget to add shrink wrap to protect your connections and reduce stress on the connector.
 
 After you have added the connectors to probes, connect an SMA pigtail to a bulkhead SMA female connector that is drilled through your enclosure.  Mount these so they protrude out the bottom of the enclosure as this will give some protection from rain.  So one end of the pigtail will be connected to the appropriate EZO circuit and the other end to the bulkhead connector.  Then screw the SMA male connector that you put on the end of the probe to the other end of the bulkhead connector.  When you are finished with all three connections you will have a connection for pH, Temperature, and ORP.
 
-![image](https://user-images.githubusercontent.com/47839015/151644547-2a39fbcb-5af5-4946-b394-fc7963e5732f.png)
+Assuming you are using the same equipment that I am, mount the Whitebox Tentacle T3 to the end of your Raspberry Pi stack.  There are two versions of this board out there.  The original T3 and the T3 MkII.  You can tell them apart because the original T3 had BNC connectors and the MkII uses SMA connectors.  The SMA connectors are delicate on the MkII so when tightening the SMA connectors to the board be careful to not overtighten them.  You will break the connector off the board and have to solder it back on.
 
+In port 1 install the Atlas Scientific EZO-ORP circuit making sure of its direction.  The VCC, PRB, and PGND connectors are closest to the probe connectors.  In port 2 install the Atlas Scientific EZO-PH circuit making sure of its direction.  Finally, install the Atlas Scientific EZO-RTD circuit into the non-isolated port.  It is important that neither the EZO-ORP or the EZO-PH circuits are installed in non-isolated port, only the EZO-RTD will function without isolation.
+
+![image](https://user-images.githubusercontent.com/47839015/151672126-3476d3ee-fe6c-4f52-b389-3a8ec4760a62.png)
+
+## Install Probes
 
 
 
