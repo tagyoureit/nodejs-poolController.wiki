@@ -370,7 +370,8 @@ Next choose the REM Server that was set up on the interfaces tab.  Once the REM 
 ### Set up pH probe
 From the Type dropdown choose the probe type.  If you are using the Atlas EZO-PH probe as recommended above select that option from the dropdown.  If you are using another type of probe njsPC will need to be periodically fed the pH readings from your external source.  This can be done through any of the common interfacing standards included in njsPC such as websockets, REST, or MQTT.
 
-#### **Atlas EZO-PH Configuration** -- Select the connection from the Connection dropdown, then all devices on the REM server will appear in the Device dropdown.  Find the probe in the device listing and select it from the list.
+#### **Atlas EZO-PH Configuration**
+Select the connection from the Connection dropdown, then all devices on the REM server will appear in the Device dropdown.  Find the probe in the device listing and select it from the list.
 
 ![image](https://user-images.githubusercontent.com/47839015/151680307-9aac3736-5f73-43d3-8edc-9d19348cb3e3.png)
 
@@ -382,9 +383,36 @@ There are a few checkboxes that you need to set up here.  Below are the recommen
 ![image](https://user-images.githubusercontent.com/47839015/151680454-38ed266e-5db9-43b8-8636-190f059e59da.png)
 
 ### Set up ORP Probe
+Setting up the ORP probe is a lot like setting up the pH probe.  From the Type dropdown choose the probe type.  If you are using the Atlas EZO-PH probe as recommended above select that option from the dropdown.  If you are using another type of probe njsPC will need to be periodically fed the ORP readings from your external source.  This can be done through any of the common interfacing standards included in njsPC such as websockets, REST, or MQTT.
 
+#### **Atlas EZO-ORP Configuration**
+There are a few checkboxes that you need to set up here.  Below are the recommended settings and the purpose of the setting.
+* **Flow Readings Only** - This ensures that there is flow in the system and the the proper body is currently running before using an ORP reading for chemistry calculations.  You should check this box under most circumstances.
+* **REM Feed** - This will automatically add a feed to REM so that it periodically sends the pH readings whenever there is a change.  You should check this option.
 
+![image](https://user-images.githubusercontent.com/47839015/151680644-37c36bf5-4744-4906-ade7-743204bc521a.png)
 
+### Set up pH Pump
+For the purposes of this guide we will be only describing the options for Relay Pumps.  If you have an Atlas EZO-PMP installed and would like to use it follow the setup for that pump in the datasheet.  REM will request atomic doses based upon the configuration and calibration on the pump itself.
+
+#### **Relay Pump Configuration**
+The next step is to set up the relay for your pH pump. Whenever REM determines the need for a pH adjustment it will energize this relay to start the pump and run it for long enough the get the proper dose.  Just like before select the device that was set up in REM as the pump relay and fill in the proper settings.
+
+The options for this pump are listed below.
+* **Flow** - Enter the calibrated flow rating that you took earlier when you finalized the pump setup.
+* **Tank** - Enter the total tank capacity for your chemical tank.  This will be used to determine the level of acid or base in the tank.
+
+![image](https://user-images.githubusercontent.com/47839015/151680779-9db63d59-6897-4f4a-bed7-caecfa0fce79.png)
+
+### Set up ORP Pump
+For the purposes of this guide we will be only describing the options for Relay Pumps.  If you have an Atlas EZO-PMP installed and would like to use it follow the setup for that pump in the datasheet.  REM will request atomic doses based upon the configuration and calibration on the pump itself.  If you are using an SWG chlorinator choose No pump for this setting.  We will be setting up the chlorinator on the ORP tab.
+
+#### **Relay Pump Configuration**
+The next step is to set up the relay for your pH pump. Whenever REM determines the need for an ORP adjustment it will energize this relay to start the pump and run it for long enough the get the proper dose.  Just like before select the device that was set up in REM as the pump relay and fill in the proper settings.
+
+The options for this pump are listed below.
+* **Flow** - Enter the calibrated flow rating that you took earlier when you finalized the pump setup.
+* **Tank** - Enter the total tank capacity for your chemical tank.  This will be used to determine the level of chlorine in the tank.
 
 
 
