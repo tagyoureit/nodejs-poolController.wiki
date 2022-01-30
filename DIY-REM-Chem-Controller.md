@@ -422,6 +422,8 @@ Navigate to the pH Settings tab from there you will be presented by a number of 
 * **pH Enabled** - Check this box if you would like REM Chem to manage pH.  If you simply want REM Chem to monitor the pH but not dose chemicals, then uncheck this box.
 * **pH Dose Priority** - When checked, REM Chem will balance the pH prior to dispensing other chemicals.  The reason for this is that the ORP readings are impacted by the pH level of the water.  High pH will reduce the sanitation ability of the water and the ORP readings will reflect this condition.
 
+![image](https://user-images.githubusercontent.com/47839015/151710752-d1fc15a3-1682-4a16-9489-7b31c4278202.png)
+
 ### Dosing Parameters
 The dosing parameters determine how REM Chem will calculate how much dose is required and what conditions are to be used when dosing.  As a general rule pH changes to not occur instantly and in fact adding muriatic acid to the water goes through 
 * **Dose** - Select whether REM will be dosing Acid or Base to control the pH.
