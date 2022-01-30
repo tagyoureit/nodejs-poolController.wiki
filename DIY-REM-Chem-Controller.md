@@ -497,7 +497,16 @@ These settings provide the ideal ranges for the three main chemistry readings.  
 ### Tank Alarm Settings
 These settings allow you to set when you should be warned to add chemicals to the tanks.  When the percentage full of the tank falls below the percentage but greater than empty, a low tank warning will be displayed in dashPanel.  If the tank is empty then a tank empty alarm is displayed and dosing is suspended.
 
+## Configure Setpoints
+It is strongly advised that you balance and test your pool chemistry prior to allowing REM Chem to manage it.  REM Chem is designed to maintain proper levels not initially balance your pool.  When you have tested your pool you should provide the Index values as these have an impact on the CSL/LSI values and the acid demand calculations.
 
+The balance calculation is entirely up to you but I prefer the Calcite Saturation Index (CSI) over the Langelier Saturation Index (LSI).  Both of these can be used to keep your chemistry in line so that your water is neither corrosive or leaving scale deposits on your tile.  If you would like to know more about these indexes I suggest you take some time and read some of the numerous articles on-line regarding meaning of the indexes.
+
+### Setpoints
+These setpoints control the pH and ORP values that REM Chem will be targeting.
+
+### Index Values
+I know you are going to say why do I automate my testing and chemicals when I still need to test my water.  Well the answer is very simple.  The index values do not change very quickly over time so your manual testing requirements can be reduced.  Test your water and supply these values periodically.
 
 
 
