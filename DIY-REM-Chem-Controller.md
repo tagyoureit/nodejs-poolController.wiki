@@ -405,7 +405,9 @@ The options for this pump are listed below.
 ![image](https://user-images.githubusercontent.com/47839015/151680779-9db63d59-6897-4f4a-bed7-caecfa0fce79.png)
 
 ### Set up ORP Pump
-For the purposes of this guide we will be only describing the options for Relay Pumps.  If you have an Atlas EZO-PMP installed and would like to use it follow the setup for that pump in the datasheet.  REM will request atomic doses based upon the configuration and calibration on the pump itself.  If you are using an SWG chlorinator choose No pump for this setting.  We will be setting up the chlorinator on the ORP tab.
+For the purposes of this guide we will be only describing the options for Relay Pumps.  If you have an Atlas EZO-PMP installed and would like to use it follow the setup for that pump in the datasheet.  REM will request atomic doses based upon the configuration and calibration on the pump itself.
+
+If you do not have a Chlorine tank and pump simply set the pump type to No Pump.  This will be true if you are managing ORP with an SWG Chlorinator like IntelliChlor.  If your chlorinator is capable of being externally controlled we will be setting this up later.
 
 #### **Relay Pump Configuration**
 The next step is to set up the relay for your pH pump. Whenever REM determines the need for an ORP adjustment it will energize this relay to start the pump and run it for long enough the get the proper dose.  Just like before select the device that was set up in REM as the pump relay and fill in the proper settings.
@@ -413,6 +415,33 @@ The next step is to set up the relay for your pH pump. Whenever REM determines t
 The options for this pump are listed below.
 * **Flow** - Enter the calibrated flow rating that you took earlier when you finalized the pump setup.
 * **Tank** - Enter the total tank capacity for your chemical tank.  This will be used to determine the level of chlorine in the tank.
+
+## Configure pH Settings
+Navigate to the pH Settings tab from there you will be presented by a number of options.  These options tell REM Chem how you would like to manage your pH.  REM Chem will perform regular cycles of Monitoring, Dosing, and Mixing.  When the pH is at or below the setpoint REM Chem will be monitoring the pH levels.  Then when the pH level drops below the setpoint REM Chem will dose enough chemicals to bring the pH into alignment with the setpoint.  Finally, after dosing REM Chem will perform a mixing delay to allow the chemical that was just dosed to take effect.
+
+* **pH Enabled** - Check this box if you would like REM Chem to manage pH.  If you simply want REM Chem to monitor the pH but not dose chemicals, then uncheck this box.
+* **pH Dose Priority** - When checked, REM Chem will balance the pH prior to dispensing other chemicals.  The reason for this is that the ORP readings are impacted by the pH level of the water.  High pH will reduce the sanitation ability of the water and the ORP readings will reflect this condition.
+
+### Dosing Parameters
+The dosing parameters determine how REM Chem will calculate how much dose is required and what conditions are to be used when dosing.  As a general rule pH changes to not occur instantly and in fact adding muriatic acid to the water goes through 
+* **Dose** - Select whether REM will be dosing Acid or Base to control the pH.
+* **By** - Select the calculation method used to determine the dosing strategy.
+   1. **Manual** - Dosing is manually controlled despite the chemical demand
+   2. **Time** - Use the time that the pump is running to determine how much chemical is dosed.  When selected you ma enter a max single dose time in hours, minutes, and seconds.
+   3. **Volume** - This is the recommended setting for pH dosing control.  When selected you will have the option to choose the maximum single dose that should be applied at any time.
+* **Using** - This option only appears when you are dosing acid.  Tell REM Chem what the strength of the acid you have in your tank is.  Personally, I use 14.5% from Home Depot.  This can be added directly to the tank and will not harm components.   If you are using an acid the is greater than 29% it is recommended that you dilute it by 50% and use the 14.5% setting.
+* **Delay** - This is used to delay any dose applications when the pump first starts.  This is so any priming can take place and the water being sampled in the flow cell is representative of the water in the pool not the water in the pipes.
+* **Max Vol/Time** - The options will change for this field depending on whether you are dosing by volume or time.  In general dosing by volume is recommended.  The max dose at any given time will be determined by how much of a pH change occurs when you dose.  The Total Alkalinity as well as the total water volume play a role in how much to dose at a time.  As a starting point give it 200mL as an initial value.  If REM Chem is not keeping up with the pH then increase it to find a happy point where the pH can be stabilized.
+* **Max limit per rolling 24 hours** - REM Chem keeps track of how much chemical it has dosed over a 24hour period and limit dosing to make sure any situations where conditions could cause the pH readings to be inaccurate will be kept in check.  Some of these conditions could include.
+   1. **pH Probe out of calibration** - The pH probe is reading higher or lower than the actual pH.
+   2. **Addition of other chemicals** - Adding other chemicals to the water can cause the pH to swing wildly.  This includes shock products, calcium, and event liquid chlorine.
+   3. **Invalid setpoints** - Under normal circumstances this shouldn't happen but you could be trying to for instance lower your Total Alkalinity and as a result push your pH setpoint to 7.2 then forget about it.  REM Chem will temper this situation by limiting the total doses over a 24 hour period to even it out.  I would suggest however, if you are doing something like this that you monitor your chemistry.
+* **Disable on Freeze** - You can disable dosing when a freeze condition is detected.  This keeps your dosing strategy consistent with normal pool operation.
+
+### Mixing Parameters
+The mixing parameters tell REM Chem under which conditions a mixing event is underway.  After chemicals are dosed into the water they take some time to affect the pH.
+* **Time** - The number of hours and minutes that should be given to allow a dose to fully impact the water chemistry.  Start with 45 minutes and if you find the pH always hovering above the setpoint decrease this time to allow REM Chem to apply smaller doses more often.  If REM Chem often overshoots the setpoint increase the time to allow chemical doses to affect the pH before attempting another dose.
+* **Mix only when flow detected** - This setting will suspend the mixing time whenever the pump is off and continue the mixing countdown when the pump is re-engaged.  So if your normal pump cycle ends it will suspend the mixing time and continue it when the pump turns back on again.  I keep this option checked as I find the effects of the dose are impacted by whether there is circulation in my pool.
 
 
 
