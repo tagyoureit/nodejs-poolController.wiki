@@ -487,6 +487,8 @@ The mixing parameters tell REM Chem under which conditions a mixing event is und
 ## Configure Alarm Settings
 The Alarms tab on the REM Chem configuration provides thresholds for when certain alarms appear on the dashPanel Chemistry bubble.  Every pool is different and this allows you to personalize what the tolerances should be.  
 
+![image](https://user-images.githubusercontent.com/47839015/151714421-17df0517-94fa-408c-824a-96b1242a2256.png)
+
 ### Ideal Range Settings
 These settings provide the ideal ranges for the three main chemistry readings.  Check the box next to the alarm and provide the Low and High point values for when the alarm should be displayed.
 
