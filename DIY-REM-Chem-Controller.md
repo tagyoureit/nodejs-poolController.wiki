@@ -484,5 +484,20 @@ The mixing parameters tell REM Chem under which conditions a mixing event is und
 * **Time** - The number of hours and minutes that should be given to allow a dose to fully impact the water chemistry.  Start with 1 hour and if you find the ORP always hovering below the setpoint decrease this time to allow REM Chem to apply smaller doses more often.  If REM Chem often overshoots the setpoint increase the time to allow chemical doses to affect the ORP before attempting another dose.
 * **Mix only when flow detected** - This setting will suspend the mixing time whenever the pump is off and continue the mixing countdown when the pump is re-engaged.  So if your normal pump cycle ends it will suspend the mixing time and continue it when the pump turns back on again.
 
+## Configure Alarm Settings
+The Alarms tab on the REM Chem configuration provides thresholds for when certain alarms appear on the dashPanel Chemistry bubble.  Every pool is different and this allows you to personalize what the tolerances should be.  
+
+### Ideal Range Settings
+These settings provide the ideal ranges for the three main chemistry readings.  Check the box next to the alarm and provide the Low and High point values for when the alarm should be displayed.
+
+* **Balance** - This is the range for the CSI or LSI calculation depending on which index you are using.  If the value is lower than the low value dashPanel will display `Corrosion May Occur` and if the value is higher than the high value then dashPanel will display `Scaling May Occur`.
+* **pH** - This changes the acceptable pH range.  If the pH level is above this range then dashPanel will display `pH Level High` and if it is below the low value then dashPanel will display `pH Level Low`.
+* **ORP** - This changes the acceptable ORP range.  If the ORP level is above this range then dashPanel will display `ORP Level High` and if it is below the low value then dashPanel will display `ORP Level Low`. 
+
+### Tank Alarm Settings
+These settings allow you to set when you should be warned to add chemicals to the tanks.  When the percentage full of the tank falls below the percentage but greater than empty, a low tank warning will be displayed in dashPanel.  If the tank is empty then a tank empty alarm is displayed and dosing is suspended.
+
+
+
 
 
