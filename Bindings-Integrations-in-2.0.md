@@ -144,7 +144,8 @@ Add/configure the following under `interfaces` in `config.json`.
           "username": "",  // optional
           "password": "",  // optional
           "database": "pool",
-          "retentionPolicy": "autogen"
+          "retentionPolicy": "autogen",
+          "batchSize": 100 // optional, # of points to write in each batch.  Default = 100
         }
       }
 ```
