@@ -165,7 +165,8 @@ Add/configure the following under `interfaces` in `config.json`.  The token is n
           "port": 9999,
           "token": "...LuyM84JJx93Qvc7tfaXPbI_mFFjRBjaA==",
           "org": "example-org",
-          "bucket": "57ec4eed2d90a50b"
+          "bucket": "57ec4eed2d90a50b",
+          "batchSize": 100 // optional, # of points to write in each batch.  Default = 100
         }
       }
 ```
