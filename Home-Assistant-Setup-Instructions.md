@@ -145,6 +145,7 @@ sensor:
 
 ~~~
 
+_Note: the following switches may need to be rewritten due to MQTT changes in njs-PC as of v7.1 - see [discussion here](https://gitter.im/nodejs-poolController/Lobby?at=6233d52899d94f5f0c572dbb)_
 ~~~
 switch:
 
