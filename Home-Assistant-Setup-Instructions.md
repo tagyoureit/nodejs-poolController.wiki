@@ -143,10 +143,6 @@ sensor:
     unit_of_measurement: psi
     expire_after: 6000
 
-~~~
-
-_Note: the following switches may need to be rewritten due to MQTT changes in njs-PC as of v7.1 - see [discussion here](https://gitter.im/nodejs-poolController/Lobby?at=6233d52899d94f5f0c572dbb)_
-~~~
 switch:
 
 #Pool Controller Sensors
@@ -154,9 +150,12 @@ switch:
     name: Pool
     icon: mdi:pool
     state_topic: "pool/state/circuits/6/pool"
-    command_topic: "pool/state/circuits/setState"
-    payload_on: '{"id":6,"isOn":"on"}'
-    payload_off: '{"id":6,"isOn":"off"}'
+    value_template: "{{ value_json.isOn }}"
+    command_topic: "pool/state/circuits/toggleState"
+    payload_on: '{"id": 6}'
+    payload_off: '{"id": 6}'
+    state_on: "on"
+    state_off: "off"
     optimistic: false
     retain: false
     qos: 0
@@ -165,9 +164,12 @@ switch:
     name: Pool Pump Speed 1
     icon: mdi:pump
     state_topic: "pool/state/circuits/2/pumpsp1"
-    command_topic: "pool/state/circuits/setState"
-    payload_on: '{"id":2,"isOn":"on"}'
-    payload_off: '{"id":2,"isOn":"off"}'
+    value_template: "{{ value_json.isOn }}"
+    command_topic: "pool/state/circuits/toggleState"
+    payload_on: '{"id": 2}'
+    payload_off: '{"id": 2}'
+    state_on: "on"
+    state_off: "off"
     optimistic: false
     retain: false
     qos: 0
@@ -176,9 +178,12 @@ switch:
     name: Pool Pump Speed 2
     icon: mdi:pump
     state_topic: "pool/state/circuits/3/pumpsp2"
-    command_topic: "pool/state/circuits/setState"
-    payload_on: '{"id":3,"isOn":"on"}'
-    payload_off: '{"id":3,"isOn":"off"}'
+    value_template: "{{ value_json.isOn }}"
+    command_topic: "pool/state/circuits/toggleState"
+    payload_on: '{"id": 3}'
+    payload_off: '{"id": 3}'
+    state_on: "on"
+    state_off: "off"
     optimistic: false
     retain: false
     qos: 0
@@ -187,9 +192,12 @@ switch:
     name: Pool Pump Speed 3
     icon: mdi:pump
     state_topic: "pool/state/circuits/4/pumpsp3"
-    command_topic: "pool/state/circuits/setState"
-    payload_on: '{"id":4,"isOn":"on"}'
-    payload_off: '{"id":4,"isOn":"off"}'
+    value_template: "{{ value_json.isOn }}"
+    command_topic: "pool/state/circuits/toggleState"
+    payload_on: '{"id": 4}'
+    payload_off: '{"id": 4}'
+    state_on: "on"
+    state_off: "off"
     optimistic: false
     retain: false
     qos: 0
@@ -198,9 +206,12 @@ switch:
     name: Pool Pump Speed 4
     icon: mdi:pump
     state_topic: "pool/state/circuits/5/pumpsp4"
-    command_topic: "pool/state/circuits/setState"
-    payload_on: '{"id":5,"isOn":"on"}'
-    payload_off: '{"id":5,"isOn":"off"}'
+    value_template: "{{ value_json.isOn }}"
+    command_topic: "pool/state/circuits/toggleState"
+    payload_on: '{"id": 5}'
+    payload_off: '{"id": 5}'
+    state_on: "on"
+    state_off: "off"
     optimistic: false
     retain: false
     qos: 0
