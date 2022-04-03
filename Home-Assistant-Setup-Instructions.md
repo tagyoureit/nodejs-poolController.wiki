@@ -230,8 +230,55 @@ switch:
     retain: false
     qos: 0
 ~~~
+~~~
+climate:
+  - platform: mqtt
+    name: "Pool Heater 2"
+    min_temp: 40
+    max_temp: 104
+    modes:
+      - "off"
+      - "heat"
+    current_temperature_topic: "pool/state/temps/bodies/1/pool/temp"
+    value_template: "{{ value_json.temp }}"
+    mode_state_topic: "pool/state/temps/bodies/1/pool/heatMode"
+    mode_state_template: >-
+      {% if value_json.heatMode.val == 0 %}
+        off
+      {% elif value_json.heatMode.val == 1 %}
+        off
+      {% elif value_json.heatMode.val == 2 %}
+        heat
+      {% endif %}
+    mode_command_topic: "pool/state/body/heatMode"
+    mode_command_template: >-
+      {% set values = { 'heat':'{"heatMode":2, "id":1}', 'off':'{"heatMode":1, "id":1}'} %}    
+      {{ values[value] if value in values.keys() else '{"heatMode":1, "id":1}' }}
+    action_topic: "pool/state/temps/bodies/1/pool/heatStatus"
+    action_template: >-
+      {% if value_json.heatStatus.val == 0 %}
+        off
+      {% elif value_json.heatStatus.val == 1 %}
+        heating
+      {% endif %}
+    temperature_command_topic: pool/setpoint #REQUIRES AN AUTOMATION - SEE BELOW
+    temperature_state_topic: "pool/state/temps/bodies/1/pool/setPoint"
+    temperature_state_template: "{{ value_json.setPoint }}"
+~~~
+~~~
+Automation in HA Config for syncing setpoint temperature:
+- alias: "pool setpoint converter"
+  trigger:
+    platform: mqtt
+    topic: pool/setpoint
+  action:
+    service: mqtt.publish
+    data_template:
+      topic: pool/state/body/setPoint # <-- from https://github.com/tagyoureit/nodejs-poolController/wiki/Bindings-Integrations-in-2.0#mqtt
+      payload: '{"id":1,"setPoint":{{trigger.payload | int}}}' # <-- id sets body/circuit
 
-
+~~~
+~~~
 ## Automation Example 1 - Node-Red
 
 You will need the following or similar automations to keep the temperature and/or chlorinator set points synchronized between nodejs-poolController and Home Assistant. You will need to remap references to your specific HA and MQTT servers in node-red after importing the code below.
