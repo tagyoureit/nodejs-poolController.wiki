@@ -61,7 +61,6 @@ module.exports = {
         "pages",
         "scripts",
         "server",
-        "themes",
         "package.json"
       ],
       "watch_delay": 5000
