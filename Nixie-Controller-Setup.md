@@ -60,6 +60,24 @@ If you are running a standalone Nixie controller you can manage the system delay
 
 * **Cleaner Off for Solar**:  If the cleaner is running when the solar heater starts calling for heat, the cleaner circuit will turn off for the specified number of seconds.  This allows for air to be evacuated from the solar system so that any booster pumps are not cavitated during solar startup.
 
+* **Manual Priority Delay**:  This is a delay that will allow a circuit to override schedules that may affect it.  This is controlled at the system level by the setting in General->Delays->Manual Priority Override.  From the manual:
+```
+From the manual: 
+Manual OP Priority: ON: This feature allows for a circuit to be manually switched OFF and switched ON within a scheduled program, the circuit will continue to run for a maximum of 12 hours or whatever that circuit Egg Timer is set to, after which the scheduled program will resume. This feature will turn off any scheduled program to allow manual pump override. The Default setting is OFF.
+
+## When on
+1.  If a schedule should be on and the user turns the schedule off then the schedule expires until such time as the time off has expired.  When that occurs the schedule should be reset to run at the designated time.  If the user resets the schedule by turning the circuit back on again then the schedule will be ignored and the circuit will run until the egg timer expires or the circuit/feature is manually turned off.  This setting WILL affect other schedules that may impact this circuit.
+
+## When off
+1. "Normal" = If a schedule should be on and the user turns the schedule off then the schedule expires until such time as the time off has expired.  When that occurs the schedule should be reset to run at the designated time.  If the user resets the schedule by turning the circuit back on again then the schedule will resume and turn off at the specified time.
+```
+
+When a schedule is active, and the `Manual Operation Priority` is turned on, the circuit can be toggled and it will enter the override condition.  The condition can be cancelled itself by using the `Cancel Delays` below (which will cancel all delays) or turning off the circuit in question which will only cancel it's delay.
+
+Additionally, if you want to turn on the override condition for a circuit when it is not in a schedule (or the global setting is not on) you can long press on any circuit for >750ms and it will turn on the delay for just that circuit.
+
+Circuit Groups and Light Groups have special treatment.  If any member of the group has manual priority turned on then the entire group will be considered to have manual priority on.  Changing the desired state of a group member will toggle the group state and also cancel the manual priority.
+
 #### Cancelling a Delay
 During operation when delays are active a Cancel Delays button will appear on the Bodies panel in the dashboard.  This will list the current active delays and clear them so that delayed operations may complete.
 
