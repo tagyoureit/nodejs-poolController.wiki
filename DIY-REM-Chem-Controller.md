@@ -329,7 +329,7 @@ If the flow cell has not been filled with water, open the inlet valve on the Flo
 Wrap teflon tape around the lower threaded end of the probe.  Use several wraps since this is what actually seals the probe into the flow cell.  If you have a leak you did not use enough teflon tape.  **DO NOT OVERTIGHTEN THE PROBE** into your flow cell you will likely crack the acrylic.  Snug it down by hand by first rotating the probe counterclockwise in your hand several times to relieve stress on the wire while screwing it into the Flow Cell.
 
 ## Connect the Pumps
-If you are using the 24vdc pumps supplied with the Pentair Chem tanks, connect the ground wire to a ground inside your panel.  The other end should be connected to the normally closed side of an open relay on one of your relay boards.  This does not need a 3hp relay and can be simply wired directly to the relay.  Then take the center terminal of the relay (common) and connect it to 24vdc + from the power supply.
+If you are using the 24vdc pumps supplied with the Pentair Chem tanks, connect the ground wire to a ground inside your panel.  The other end should be connected to the normally open side of an open relay on one of your relay boards.  This does not need a 3hp relay and can be simply wired directly to the relay.  Then take the center terminal of the relay (common) and connect it to 24vdc + from the power supply.
 
 If you are using a MEGA-BAS or MEGA-IND card to power your Raspberry Pi then this power supply can be shared for this purpose as well.  If you are using a 24vac power supply you can use that as well but you must convert the AC current to DC using an appropriately sized bridge rectifier.
 
