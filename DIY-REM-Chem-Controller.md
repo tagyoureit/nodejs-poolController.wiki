@@ -271,9 +271,9 @@ The temperature at the probe will now be feeding its information to the EZO-PH c
 ### Calibrate the pH Probe
 We are going to start by calibrating the pH probe.  The setup we created uses a very good three point calibration curve that is temperature compensated.
 
-Fill 3 small cups to at least one inch of solution each from the standard solutions 4.0, 7.0, and 10.0.  Have a bucket or larger container full of water so that the probe can be rinsed between calibration cycles. I use a squirt bottle with distilled water to rinse my probe between solutions.  My theory is that since the water does not contain contaminates, it will not contaminate the standard solutions.  It is only a theory, so use whichever method best suits your process.
+Fill 3 small cups to at least one inch of solution each from the standard solutions 4.0, 7.0, and 10.0.  Have a bucket or larger container full of water so that the probe can be rinsed between calibration cycles. I use a squirt bottle with tap water to rinse my probe between solutions.  It has been brought to my attention recently that distilled water is not a good choice for rinsing the probe since the absence of salts in distilled water can pull the potassium salts from the standard solutions inside the probe.  Use regular tap water to rinse and shake the excess water from the probe.  Finally, dry the outside of the probe so you do not contaminate the calibration solutions.
 
-I also have an iPad that I take to the pad and set it up so that I can use REM to send the calibration values to the probe circuits.
+I also have an iPad that I take to the pad and set it up so that I can use REM to send the calibration values to the probe circuits.  During the calibration process decrease read interval so that it reads more often.  I like to use 2000ms since it gives a steady read interval and makes it easy to see a stable pH value.
 
 If you have previously calibrated the probe press the Clear button to clear the existing calibration values.  The Calibration Points value should read 0.  You must calibrate the probe in the following order.  Mid Point first, then the Low Point, and Finally the High Point.  This will set a logarithmic curve in the pH calculation for the probe readings.
 
@@ -425,7 +425,7 @@ Navigate to the pH Settings tab from there you will be presented by a number of 
 ![image](https://user-images.githubusercontent.com/47839015/151710752-d1fc15a3-1682-4a16-9489-7b31c4278202.png)
 
 ### Dosing Parameters
-The dosing parameters determine how REM Chem will calculate how much dose is required and what conditions are to be used when dosing.  As a general rule pH changes to not occur instantly and in fact adding muriatic acid to the water goes through 
+The dosing parameters determine how REM Chem will calculate how much dose is required and what conditions are to be used when dosing.  As a general rule pH changes do not occur instantly and in fact adding muriatic acid to the water goes through a period where the buffers in the water react with the acid to reach a stable change in the pH.  As you operate REM Chem the best maximum dose values will need to be adjusted to get to a point where the amount of acid dosed does not overshoot the setpoint and does not always fall short of the setpoint.
 * **Dose** - Select whether REM will be dosing Acid or Base to control the pH.
 * **By** - Select the calculation method used to determine the dosing strategy.
    1. **Manual** - Dosing is manually controlled despite the chemical demand
