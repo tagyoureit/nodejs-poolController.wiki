@@ -47,7 +47,8 @@ module.exports = {
         "web",
         "package.json"
       ],
-      "watch_delay": 5000
+      "watch_delay": 5000,
+      "kill_timeout": 15000
     },
     {
       "name": "dashPanel",
@@ -63,7 +64,8 @@ module.exports = {
         "server",
         "package.json"
       ],
-      "watch_delay": 5000
+      "watch_delay": 5000,
+      "kill_timeout": 15000
     },
     {
       "name": "njsPC",
@@ -80,7 +82,8 @@ module.exports = {
         "web",
         "package.json"
       ],
-      "watch_delay": 5000
+      "watch_delay": 5000,
+      "kill_timeout": 15000
     }
   ]
 };
