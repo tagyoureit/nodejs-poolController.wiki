@@ -38,41 +38,54 @@ On a Raspberry Pi it is a good idea to install a remote desktop application such
 Follow the steps below to install the prerequisites and software.
 1. To get started on a Raspberry pi it is a good idea to update your OS.  
 To do this open a command prompt and run the following command.
-`sudo apt update`
+```
+sudo apt update
+```
 
 2. Install Git.  If you have already done this you can skip this step.
 From the command prompt run the following command.
-`sudo apt install git`
+```
+sudo apt install git
+```
 
 3. Install Node Version Manager.  This is the most direct way to install and manage Node.js versions on a Raspberry Pi.
 From the command prompt run the following command.  After you run this script close the command prompt.
-`curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash`
+```
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
+```
 
 4. Install Node.js
 From a new command prompt window use the following command to install a supported version of Node.JS as of this writing the software has been thoroughly tested on versions 12.x to 14.x of the node platform.
-`nvm install 14.20.0`
+```
+nvm install 14.20.0
+```
 
 ### Pool Controller Components
 
 Install the packages you need for your installation. You can install all of them on the same platform or install the pre-requisites above on multiple platforms and choose the software you would like install on this pi.  Once the software is installed you may perform the update procedure to download and install new versions.
 
 **nodejs-poolController**
-`cd ~`
-`git clone https://github.com/tagyoureit/nodejs-poolController.git`
-`cd ~/nodejs-poolController`
-`npm i`
+```
+cd ~
+git clone https://github.com/tagyoureit/nodejs-poolController.git
+cd ~/nodejs-poolController`
+npm i
+```
 
 **nodejs-poolController-dashPanel**
-`cd ~`
-`git clone https://github.com/rstrouse/nodejs-poolController-dashPanel.git`
-`cd ~/nodejs-poolController-dashPanel`
-`npm i`
+```cd ~
+git clone https://github.com/rstrouse/nodejs-poolController-dashPanel.git
+cd ~/nodejs-poolController-dashPanel
+npm i
+```
 
 **relayEquipmentManager**
-`cd ~`
-`git clone https://github.com/rstrouse/relayEquipmentManager.git`
-`cd ~/relayEquipmentManager`
-`npm i`
+```
+cd ~
+git clone https://github.com/rstrouse/relayEquipmentManager.git
+cd ~/relayEquipmentManager
+npm i
+```
 
 ### Optional Software
 It is a good idea to install PM2 on the Raspberry Pi.  This will run your poolController components any time the Raspberry Pi is restarted.  To install PM2 follow the instructions in the wiki for [PM2 Installation](https://github.com/tagyoureit/nodejs-poolController/wiki/Automatically-start-at-boot---PM2-&-Systemd)
