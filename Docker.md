@@ -97,6 +97,30 @@ services:
     image: alpine/socat
 ```
 
+#### Docker ReadyNAS example:
+
+```
+services:
+  poolcontroller:
+    container_name: poolcontroller
+    restart: always
+    group_add:
+      - dialout
+    devices:
+      - /dev/ttyUSB0
+    ports:
+      - "4200:4200"
+    image: msmi/nodejs-poolcontroller:7.6.1
+  poolcontroller-dashpanel:
+    restart: always
+    container_name: poolcontroller-dashpanel
+    ports:
+      - "5150:5150"
+    image: msmi/nodejs-poolcontroller-dashpanel:7.6.1
+    depends_on:
+      - poolcontroller
+```
+
 Socat is useful if you'd like to occasionally run from somewhere else, or not using a Docker container, for testing or development.  It's very stable.
 
 #### Docker serial port access
