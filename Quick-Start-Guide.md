@@ -1,6 +1,6 @@
 Below are some instructions on how to get started using nodejs-PoolController and dashPanel.  The software supports a wide variety of operating systems and platforms so choose the platform that makes sense for your environment and the equipment you would like to control.  While most users use a Raspberry Pi to host the software, it is not required for njsPC or dashPanel.  The poolController and dashPanel will run the same on any of the supported OSs.  If you are using REM for hardware control however, it is only supported on the Raspberry Pi, BeagleBone Black, or Orange Pi.
 
-# Supported Commercial Controllers
+# Supported Commercial Automation
 nodejs-poolController will work with your existing pool automation to extend it or simply give you a better user experience.  When an existing master controller is detected for your pool nodejs-PoolController will simply act as another control panel on your system.  If one of these do not exist it will install as a master controller named Nixie to take control of the supported equipment.  To communicate with any of the Pentair automation systems you must install an inexpensive and readily available RS485 adapter then make a two wire RS485 connection to the RS485 bus.
 * Pentair EasyTouch (all models)
 * Pentair IntelliTouch (all models)
@@ -11,6 +11,9 @@ nodejs-poolController will work with your existing pool automation to extend it 
 _** NOTE: You cannot configure the hardware for AquaLink or SunTouch using nodejs-poolController. However, system status and control is available._
 
 After you install the software and connect the two wire RS485 port to the outdoor control panel (OCP), nodejs-PoolController will interrogate the current setup on the OCP to configure the software for your pool.  You will see your defined circuits, pumps, heaters, valves, chlorinators, and chemistry controllers.  You can then control your automation system using any of the installed controllers.  nodejs-PoolController simply becomes another controller on the automation system.
+
+# No Automation
+If you do not have one of the listed automation systems above you are not out of luck.  nodejs-PoolController can operate as a standalone system.  This system is called Nixie and you can configure it to have as much automation as you like.  Here is a link that describes building a full blown DIY pool automation system using this software and off-the-shelf components.  What is described here is not a shoestring implementation using the suggested equipment.  However, you can install as much of it as needed for your automation.  [DIY Standalone Nixie Pool Controller](https://github.com/tagyoureit/nodejs-poolController/wiki/DIY-Standalone-Nixie-Pool-Controller)
 
 # What are the Components?
 The entire pool control solution is made up of two primary pieces of software.  These are nodejs-PoolController and nodejs-PoolController-dashPanel. nodejs-PoolController is central hub for your pool controller.  It is responsible for communicating with your pool equipment and any other software that needs to know about the pool.  dashPanel is simply a web server that is used to provide a human user interface to the nodejs-poolController server.  This means that you can install nodejs-poolController and nodejs-poolController-dashPanel on two completely unrelated hardware devices.
