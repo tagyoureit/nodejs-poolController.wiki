@@ -10,6 +10,8 @@ nodejs-poolController will work with your existing pool automation to extend it 
 
 _** NOTE: You cannot configure the hardware for AquaLink or SunTouch using nodejs-poolController. However, system status and control is available._
 
+After you install the software and connect the two wire RS485 port to the outdoor control panel (OCP), nodejs-PoolController will interrogate the current setup on the OCP to configure the software for your pool.  You will see your defined circuits, pumps, heaters, valves, chlorinators, and chemistry controllers.  You can then control your automation system using any of the installed controllers.  nodejs-PoolController simply becomes another controller on the automation system.
+
 # What are the Components?
 The entire pool control solution is made up of two primary pieces of software.  These are nodejs-PoolController and nodejs-PoolController-dashPanel. nodejs-PoolController is central hub for your pool controller.  It is responsible for communicating with your pool equipment and any other software that needs to know about the pool.  dashPanel is simply a web server that is used to provide a human user interface to the nodejs-poolController server.  This means that you can install nodejs-poolController and nodejs-poolController-dashPanel on two completely unrelated hardware devices.
 
