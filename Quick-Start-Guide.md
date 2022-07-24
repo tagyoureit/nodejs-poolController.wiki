@@ -98,13 +98,39 @@ It is a good idea to install PM2 on the Raspberry Pi.  This will run your poolCo
 ## MacOS Quick Start
 To get started on using nodejs-PoolController and its associated packages you will first need to install the pre-requisites.
 
-1. Install Git.  Most versions of MacOS will already have Git installed but if it does not this link will get you started. [Git for MacOS](https://github.com/git-guides/install-git#install-git-on-mac)
+1. Install Git
+There are several ways to install Git on a Mac. The easiest is probably to install the Xcode Command Line Tools. On Mavericks (10.9) or above you can do this simply by trying to run git from the Terminal the very first time.
+
+  `$ git --version`
+  If you don’t have it installed already, it will prompt you to install it.
+
+  If you want a more up to date version, you can also install it via a binary installer. A macOS Git installer is maintained and available for download at the [Git website](https://git-scm.com/download/mac).
 
 2. Install Node.js
-You can find install instructions for your MacOS version at [Nodejs.org](https://nodejs.org/en/download/).  Use the installer for version 14.20.x.
+You can find install instructions for your MacOS version at [Nodejs.org](https://nodejs.org/en/download/).  Use the installer for version [14.20.x](https://nodejs.org/download/release/latest-v14.x/).
 
 **nodejs-poolController**
+```
+cd ~
+git clone https://github.com/tagyoureit/nodejs-poolController.git
+cd ~/nodejs-poolController`
+npm i
+```
 
 **nodejs-poolController-dashPanel**
+```cd ~
+git clone https://github.com/rstrouse/nodejs-poolController-dashPanel.git
+cd ~/nodejs-poolController-dashPanel
+npm i
+```
 
 **relayEquipmentManager**
+```
+** Note: REM can be installed on Mac for testing/mocking/emulating purposes.  
+It will only control hardware on a Raspberry Pi/Beaglebone/OrangePi. **
+
+cd ~
+git clone https://github.com/rstrouse/relayEquipmentManager.git
+cd ~/relayEquipmentManager
+npm i
+```
