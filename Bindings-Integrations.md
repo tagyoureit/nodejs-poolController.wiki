@@ -1,6 +1,4 @@
-# Bindings v6.0+
-
-Version 6.0 includes all new bindings support for different interfaces.
+# Bindings 
 
 Currently included are bindings for:
 * SmartThings/Hubitat
@@ -9,6 +7,8 @@ Currently included are bindings for:
 * Valve Relays
 * MQTT
 * Relay Equipment Manager
+* Home Assistant (Community provided)
+* Custom bindings
 
 ### SmartThings/Hubitat
 Add/configure the following under `interfaces` in `config.json`.
@@ -352,158 +352,37 @@ Payload/message should follow the same format as the [api](https://tagyoureit.gi
  - topic: `easytouch2-8/state/circuits/setState`
  - payload: `{"id": 9, "isOn": true}`
 
+### Home Assistant (HA)
+@gadget-monk helped implement an auto-discovery HA service.  You can read about the background [here](https://github.com/tagyoureit/nodejs-poolController/discussions/465).  His work is now included in the default bindings since HA is becoming more popular.  This binding has some missing components in it.  Feel free to dive in (see below) and help complete the binding.
 
-## Customize the bindings
-You may want to customize the bindings and what information is sent to the bound service.  The bindings files referenced in the configurations can be found in `web/bindings` directory.  
+## Custom bindings or Customize the bindings
+You may want to create a new binding or customize existing bindings.  This lets you add or tailor the information that is sent to an outbound service.  The built-in bindings files referenced in the configurations can be found in `web/bindings` directory.  
 
-#### "@bind=read_this;"
-Events and data can be bound with `@bind=somejs;`.  The bindings will replace the "somejs" with valid javascript.  
+If you want to develop or modify existing bindings this is the route for you.  This is preferred to editing the existing bindings in-place because when you want to next do a `git pull` and update the app NPM will complain.  These custom bindings (and the directory) are not part of the Github updates and will not effect pulling new versions of the app.
+
+Step 1:
+Start with an existing bindings file or create a new one (see any of the included examples above or use a same like [home assistant - basic](https://github.com/tagyoureit/nodejs-poolController/discussions/465#discussioncomment-2844612)).
+
+Step 2:
+Open dashPanel and navigate to the interfaces tab. Then select the Add Interface button.
+
+Step 3:
+Click on the Upload Bindings button and upload the homeAssistant.json file to the njsPC server. It will place this file in the web/bindings/custom directory.
+
+Step 4:
+Select the options as you see in the screenshot. Then press the Add Interface button.
+
+![Add a binding image](https://user-images.githubusercontent.com/1646840/187820950-ef0751d1-09ee-4c04-b8cf-218684c4f0e2.png)
+
+
+Step 5:
+The previous step will add an interface into the configuration for an MQTT client. Open the newly created interface and enter the server information for your broker. Don't forget to check the enabled checkbox to start the interface.
+
+
+### "@bind=read_this;"
+In the bindings files you will see events and data can be bound with `@bind=somejs;`.  The bindings will replace the "somejs" with valid javascript.  
 
 See [data structures](https://github.com/tagyoureit/nodejs-poolController/wiki/Version-6-Data-Structures) for a list of events and the associated data.
 * eventName = name of the socket output event 
 * data = the data that is sent with the output event
 
-
-# Integrations v2.0 - v5.3
-
-Starting with 2.0, you can easily add integrations.  These would be middleware that would listen for output from the program and then do something with it.
-
-## Listening
-
-The listening part consists of Socket.IO events.  These events are:
-
-1. Socket#circuit
-1. Socket#time
-1. Socket#temp
-1. Socket#pump
-1. Socket#heat
-1. Socket#schedule
-1. Socket#chlorinator
-1. Socket#search
-1. Socket#all
-
-These are the same Socket.IO events that drive the bootstrap UI.
-
-## Setup
-
-1.  In 'config.json', add a new entry under "Integrations"  Our sample will be `outputToConsole`.
-
-```
-    "Integrations": {
-        "outputToConsole": 1
-    },
-```
-
-You can disable the integration by setting this value to 0.
-
-1.  (optional) Add a section to `config.json` with any parameters that you want to pass to the integration
-
-```
-    "outputToConsole": {
-      "level": "info"
-    },
-```
-
-## JS File
-
-Now that you are telling the app about the file, create a file with the same name in the `./integrations` directory.  This sample would be called `./integrations/outputToConsole.js`
-
-### Contents of file
-
-The file needs to have certain components included.  The skeleton of the file should be:
-```
-module.exports = function(container) {
-
-    var io = container.socketClient
-    var socket = io.connect('https://localhost:3000', {
-        secure: true,
-        reconnect: true,
-        rejectUnauthorized: false
-    });
-
-    function init() {
-        container.logger.verbose('outputToConsole Loaded')
-    }
-
-    return {
-        init: init
-    }
-}
-```
-
-## Subscribing to Sockets
-
-To listen to the events, simply call them like:
-```
-    //This is a listener for the time event.  data is what is received.
-    socket.on('time', function(data){
-      console.log('The time was broadcast, and outputToConsole received it.  The time is: %s', JSON.stringify(data))
-    })
-```
-
-`data` is a JSON object and can be parsed through.  It varies depending upon the event that is listening.
-
-# Included integrations
-
-## outputToSocketExample
-A sample that shows how to connect with the base code.
-    
-Add the following to your `config.json` at the same level as the poolController.
-
-    ```
-    "integrations": {
-        "outputSocketToConsoleExample": 1
-    },
-    "outputSocketToConsoleExample": {
-        "level": "warn"
-    }
-    ```
-
-## socketISY
-An integration to connect the poolController app to your ISY hub.
-
-Add the following to your `config.json` at the same level as the poolController.
-
-```
- "socketISY": {
-        "username": "blank",
-        "password": "blank",
-        "ipaddr": "127.0.0.1",
-        "port": 12345,
-        "Variables": {
-            "chlorinator": {
-                "saltPPM": 16
-            },
-            "pump": {
-                "1": {
-                    "watts": 25,
-                    "rpm": 24,
-                    "currentprogram": 13,
-                    "program1rpm": 10,
-                    "program2rpm": 11,
-                    "program3rpm": 12,
-                    "program4rpm": 13,
-                    "power": 14,
-                    "timer": 15
-                }
-            },
-            "circuit": {
-                "1": {
-                    "status": 8
-                },
-                "2": {
-                    "status": 3
-                },
-                "3": {
-                    "status": 2
-                }
-            },
-            "temperatures": {
-                "poolTemp": 17,
-                "spaTemp": 18,
-                "airTemp": 19,
-                "spaSetPoint": 20
-            }
-        }
-    }
-```
