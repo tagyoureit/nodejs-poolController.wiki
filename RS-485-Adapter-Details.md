@@ -97,7 +97,7 @@ And the port settings should be 9600 baud, no parity, 8 data bits, 1 stop bit, n
 
 ## Step 5
 
-Now that you have your RS485 adapter configured and verified in the operating system, change the line in your config.json
+Now that you have your RS485 adapter configured and verified in the operating system, update this in the Setup (gears) -> Controller -> RS485 port in dashPanel.  If you don't have dashPanel installed, stop njsPC and edit the following line in the `config.json` in the root directory.
 
 ...
 "network": {
