@@ -6,7 +6,7 @@ If you just want to test it out with Docker and your RS-485 adapter is on the de
 
 ### Docker Compose examples
 
-For a more permanent install, use a docker-compose file.
+For a more permanent install, use a docker compose file.
 
 #### Server-only minimal example:
 
@@ -144,7 +144,7 @@ Both of these avoid either running as root or using a --priviledged container.
 
 To update to the latest images:
 
-`$ docker-compose pull && docker-compose up -d`
+`$ docker compose pull && docker compose up -d`
 
 If you're running without volumes and need to get a copy of the current config:
 
@@ -156,7 +156,7 @@ Connect to the running container:
 
 To get a specific version, just append it to the image name, for example:
 
-`$ docker pull msmi/nodejs-poolcontroller:7.0.1`
+`$ docker pull msmi/nodejs-poolcontroller:7.6.1`
 
 [All available tags](https://hub.docker.com/repository/docker/msmi/nodejs-poolcontroller/tags) for pre-built images.
 
@@ -248,6 +248,6 @@ You will need to update your git repo and rebuild your image to get the latest c
 ```
 $ git pull
 $ docker build --tag mynjspc --file ../Dockerfile.mine .
-$ dco up -d
+$ docker compose up -d
 ```
 
