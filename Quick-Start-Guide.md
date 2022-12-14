@@ -78,7 +78,8 @@ npm i
 ```
 
 **nodejs-poolController-dashPanel**
-```cd ~
+```
+cd ~
 git clone https://github.com/rstrouse/nodejs-poolController-dashPanel.git
 cd ~/nodejs-poolController-dashPanel
 npm i
