@@ -27,14 +27,14 @@
 - [Nixie Controller Setup](Nixie-Controller-Setup) - Configure hardware not controlled by a Pentair OCP
 
 # Integrations
-- [Bindings Integration](Bindings-Integrations-in-2.0)
-    1. [SmartThings/Hubitat](Bindings-Integrations-in-2.0#smartthingshubitat)
-    1. [Vera](Bindings-Integrations-in-2.0#vera)
-    1. [Valve Relays](Bindings-Integrations-in-2.0#valve-relays)
-    1. [HTTP](Bindings-Integrations-in-2.0#http-bindings)
-    1. [Influx (1.8 & 2.0)](Bindings-Integrations-in-2.0#influx)
-    1. [MQTT](Bindings-Integrations-in-2.0#mqtt)
-    1. [Customize the bindings](Bindings-Integrations-in-2.0#customize-the-bindings)
+- [Bindings Integration](Bindings-Integrations)
+    1. [SmartThings/Hubitat](Bindings-Integrations#smartthingshubitat)
+    1. [Vera](Bindings-Integrations#vera)
+    1. [Valve Relays](Bindings-Integrations#valve-relays)
+    1. [HTTP](Bindings-Integrations#http-bindings)
+    1. [Influx (1.8 & 2.0)](Bindings-Integrations#influx)
+    1. [MQTT](Bindings-Integrations#mqtt)
+    1. [Customize the bindings](Bindings-Integrations#customize-the-bindings)
 - [Home Assistant](Home-Assistant-Setup-Instructions)
 - [Homeseer](Homeseer-Setup-Instructions)
 
