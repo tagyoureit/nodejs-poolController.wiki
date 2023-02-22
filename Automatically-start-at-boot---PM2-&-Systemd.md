@@ -112,7 +112,7 @@ Environment=NODE_ENV=production
 Type=simple
 User=pi
 WorkingDirectory=/home/pi/nodejs-poolController
-ExecStart=/usr/local/bin/node dist/app.js
+ExecStart=/usr/bin/node dist/app.js
 Restart=on-failure
 RestartSec=15s
 
