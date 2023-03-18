@@ -160,7 +160,7 @@ To get a specific version, just append it to the image name, for example:
 
 [All available tags](https://hub.docker.com/repository/docker/msmi/nodejs-poolcontroller/tags) for pre-built images.
 
-Pre-built images are multi-architecture (amd64, arm/v6 and arm/v7), which should cover most cases.  They are based on node-alpine and are reasonably small.
+Pre-built images are multi-architecture (arm/v6, arm/v7, arm64 and amd64), which should cover most cases.  They are based on node-alpine and are reasonably small.
 
 # Build a customized Docker image
 
