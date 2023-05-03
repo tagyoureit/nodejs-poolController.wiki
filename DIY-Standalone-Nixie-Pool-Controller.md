@@ -195,15 +195,17 @@ There are some prerequisite software items needed by the relayEquipmentManager, 
 
 **Install Node Version Manager and nodejs**
 
+(See [NVM](https://github.com/nvm-sh/nvm) for the most recent installation instructions.)
+
 1. Open a command prompt on the Raspberry Pi
 2. Issue the following command
 
-   `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.3/install.sh | bash`
+   `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash`
 
 3. Close the command prompt and open a new one.
 4. Issue the following command
 
-   `nvm install 12.18.3`
+   `nvm install 16.16.0`
 
 **Install git (github)**
 
