@@ -56,11 +56,11 @@ sudo apt install git
 3. Install Node Version Manager.  This is the most direct way to install and manage Node.js versions on a Raspberry Pi.
 From the command prompt run the following command.  After you run this script close the command prompt.
 ```
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
 ```
 
 4. Install Node.js
-From a new command prompt window use the following command to install a supported version of Node.JS as of this writing the software has been thoroughly tested on versions 12.x to 14.x of the node platform.
+From a new command prompt window use the following command to install a supported version of Node.JS as of this writing the software has been thoroughly tested on versions 16.x to 18.x of the node platform.
 ```
 nvm install 18
 ```
@@ -108,7 +108,7 @@ There are several ways to install Git on a Mac. The easiest is probably to insta
   If you want a more up to date version, you can also install it via a binary installer. A macOS Git installer is maintained and available for download at the [Git website](https://git-scm.com/download/mac).
 
 2. Install Node.js
-You can find install instructions for your MacOS version at [Nodejs.org](https://nodejs.org/en/download/).  Use the installer for version [14.20.x](https://nodejs.org/download/release/latest-v14.x/).
+You can find install instructions for your MacOS version at [Nodejs.org](https://nodejs.org/en/download/).  Use the installer for version [18.x.x](https://nodejs.org/download/release/latest-v14.x/).
 
 **nodejs-poolController**
 ```
