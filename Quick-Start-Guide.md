@@ -32,7 +32,7 @@ There is really only pre-requisite software package required to run nodejs-PoolC
 
 Among the recommended pre-requisites is a piece of software called Git.  Git is very convenient for installing and updating the software components.  Since you are reading this it is likely you have had some exposure to the open source software repository which is hosted on GitHub.  Git is simply the utility used to securely update your software when you ask to update it.  It does not push anything to your computer or modify the operating system in any way.
 
-* Node.js v12+
+* Node.js v16+
 * Git
 
 The installation instructions are different for each operating system so find the quick start section that relates to your OS below.
@@ -62,7 +62,7 @@ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
 4. Install Node.js
 From a new command prompt window use the following command to install a supported version of Node.JS as of this writing the software has been thoroughly tested on versions 12.x to 14.x of the node platform.
 ```
-nvm install 14.20.0
+nvm install 18
 ```
 
 ### Pool Controller Components
