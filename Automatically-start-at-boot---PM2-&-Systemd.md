@@ -9,7 +9,7 @@ How to get PM2 installed and running poolController on RPi or Linux
 Environment File method 
 1. Install PM2 with `sudo npm install -g pm2`
 1. Quit nodejs-poolController if its running.
-1. Put the script below in your home directory and call in `ecosystem.config.js`.  If you do not need all three apps (REM, dashPanel, nodejs-poolController), simply delete the sections between/including the {} for the app that you do not want to start.
+1. Put the script below in your home directory and call it `ecosystem.config.js`.  If you do not need all three apps (REM, dashPanel, nodejs-poolController), simply delete the sections between/including the {} for the app that you do not want to start.
 1. `pm2 start ecosystem.config.js`
 1. `pm2 save`
 1. Run `pm2 ls` to see your app(s) running with pm2. It will show uptime of the app and reset counter.  `pm2 monit` will bring up a UI for monitoring the same.
