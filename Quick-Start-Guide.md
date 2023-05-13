@@ -58,8 +58,9 @@ From the command prompt run the following command.  After you run this script cl
 ```
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
 ```
+4. Exit the terminal and restart the terminal session for NVM to be recognized in the environment.
 
-4. Install Node.js
+5. Install Node.js
 From a new command prompt window use the following command to install a supported version of Node.JS as of this writing the software has been thoroughly tested on versions 16.x to 18.x of the node platform.
 ```
 nvm install 18
