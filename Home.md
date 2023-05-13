@@ -4,6 +4,9 @@
 
 <img src="https://tagyoureit.github.io/nodejs-poolController/images/v6/clients/dashPanel.png?raw=true" height="350">
 
+## Quick Start
+* [Quick Start](https://github.com/tagyoureit/nodejs-poolController/wiki/Quick-Start-Guide)
+
 ## Projects and Github Homepages
 * [nodejs-poolController](https://github.com/tagyoureit/nodejs-poolController) - this app.  The core interface and Nixie
 * [Relay Equipment Manager](https://github.com/rstrouse/relayEquipmentManager) - REM. Control valves, heaters, relays, lights via your own hardware (Works standalone or with DIY Standalone pool controller and Nixie)
