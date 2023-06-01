@@ -395,7 +395,27 @@ By this point you should be ready to configure REM to control the hardware and n
 
 By this point your pi should have all the cards stacked and the requisite software installed and running when the Raspberry Pi starts up.
 
-#### Enable REM in njsPC
+#### Enable REM in njsPC (through dashPanel)
+**Step 1**
+Open dashPanel and click the gears (configuration) in the upper right.
+
+**Step 2**
+Navigate to Controller->Interfaces and expand the Relay Equipment Manager section
+
+![2023-06-01_10-49-28](https://github.com/tagyoureit/nodejs-poolController/assets/1646840/096b655d-9810-43e2-a0d6-9b3671ccb154)
+
+**Step 3**
+Click Find REM Controllers and through SSDP njsPC should find the REM installation.  
+
+![2023-06-01_10-50-27](https://github.com/tagyoureit/nodejs-poolController/assets/1646840/c4692149-956c-4457-a92d-8b22705c071c)
+
+**Step 4**
+Select your controller, enable the interface, and save it.  The interface name will turn from gray to black.
+
+![2023-06-01_10-54-00](https://github.com/tagyoureit/nodejs-poolController/assets/1646840/713a87b0-1ff6-4064-97de-51e7b808784f)
+
+
+#### Enable REM in njsPC (manual method)
 **Step 1**
 installed PM2 open a command prompt on the pi and issue the following command.
 `~$ pm2 stop njsPC`
