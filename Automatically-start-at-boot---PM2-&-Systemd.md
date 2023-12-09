@@ -89,7 +89,33 @@ module.exports = {
 };
 ```
 
-`pm2 logs` is useful for looking at the console logs of your app(s) for troubleshooting.
+### If Pi is not your username
+
+From @FlaMike - https://github.com/tagyoureit/nodejs-poolController/discussions/801#discussioncomment-7809175
+
+Success at long last with pm2!!! For the benefit of others, this is what I had to do.
+
+First, the path names in the ecosystem.config.js must match your home directory. If you've changed the name of your pi, you must update the ecosystem.config.js to match your home directory in all of the "cwd" lines. In my case, the home directory was "michael" for my login name. So in each of the three "cwd" lines, make sure your absolute directory names match your home directory. In my case, I replaced 'pi' with 'michael'. You must do this before starting pm2, lest you wind up with the mess I had.
+e.g., "cwd": "/home/michael/relayEquipmentManager",
+
+I had not done the above--I used the mode file verbatim. Hence I had the pid errors noted above.
+
+If you mess up like I did, do the following in each of the 3 program directories (nodejs-poolController, nodejs-poolController-dashPanel, and relayEquipmentManager):
+
+remove the node-modules directory
+remove the package-lock.json file
+run npm install
+From your home directory:
+    uninstall pm2 by doing the following:
+      pm2 unstartup
+      pm2 kill
+      npm remove pm2 -g
+      rm -rf ~/.pm2
+
+ You can then reinstall pm2, but make sure the ecosystem.config.js is correctly pointing to your home directory first!!!!   And  now you should be good to go forward.
+
+### Logs
+`pm2 logs` or `pm2 monit` is useful for looking at the console logs of your app(s) for troubleshooting.
 
 <a name="module_nodejs-poolController--systemd"></a>
 # Systemd
