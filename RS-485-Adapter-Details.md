@@ -14,7 +14,7 @@ Here are some community recommended adapters:
 * [Industrial RS 485](https://www.amazon.com/gp/product/B081MB6PN2/ref=ppx_yo_dt_b_search_asin_title?ie=UTF8&psc=1)
 * [GearMo Mini USB to RS485 / RS422 Adapter](https://www.amazon.com/gp/product/B005CPI0JQ/ref=ppx_yo_dt_b_asin_title_o06_s00?ie=UTF8&psc=1)
 * [Moyina USB to RS485 Adapter](https://www.amazon.com/dp/B07SD65BVF/?coliid=I2ZXMUX22W8KIE&colid=151RLMN7IIZ9X&psc=1&ref_=lv_ov_lig_dp_it)
-
+* [Elfin EW11 Rs485 -> Wifi adapter](https://www.amazon.com/External-Antenna-Interface-Ethernet-Converter/dp/B08G8LFFGN) &nbsp;&nbsp;&nbsp;&nbsp;   [setup info](Elfin-EW11-RS485%E2%80%90WiFi-setup)
 ## Step 3
 
 You have your RS-485 adapter now, great!  Can you see when you browse devices (on Windows) or does it show up in the `/dev` directory on Mac/Linux? 
