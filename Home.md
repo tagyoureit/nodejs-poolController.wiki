@@ -21,7 +21,7 @@
 # Setup and configuration
 - [Raspberry Pi Setup and Configuration (by gw8674)](https://github.com/rstrouse/nodejs-poolController-dashPanel/wiki/nodejs-poolController-dashPanel-setup-and-configuration-on-a-Raspberry-Pi-for-the-novice)
 - [RS485 Adapter Details](RS-485-Adapter-Details)
-- [Elfin EW11 RS485‐WiFi setup](Elfin EW11 RS485‐WiFi setup)
+- [Elfin-EW11-RS485‐WiFi-setup](Elfin EW11 RS485‐WiFi setup)
 - [Socat](Socat) - Use an RS485 adapter on one computer and send the packets to another computer
 - [Automatically start at boot (PM2 and Systemd)](https://github.com/tagyoureit/nodejs-poolController/wiki/Automatically-start-at-boot---PM2-&-Systemd)
 - [Docker](wiki/Docker)
