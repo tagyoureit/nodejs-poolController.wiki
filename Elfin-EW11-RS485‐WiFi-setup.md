@@ -3,13 +3,13 @@ The Elfin EW11 RS485 connects to a RS485 network and makes that network availabl
 
 There are two models:
 * EW11:  internal antenna
-* EW11-0: external antenna
+* EW11-0: external antenna  (Reverse Polarity SMA connector aka RP-SMA)
 * size (without antenna)  61x28x18mm
 * mounting for a few installation types are included
 * both accept power from 5-36 VDC
 * both have RJ45 connectors for a custom cable, and include a 4-PIN header to connect to your equipment.
 
-I (rmeden) installed mine inside my Intellitouch power center. I got the external antenna version (just in case), so far it's working fine inside, laying behind the low-voltage panel.  I just needed to cross some wires.
+I (rmeden) installed mine inside my Intellitouch power center. I just needed to cross some wires on the RS485 connectors. I bought the external antenna version (just in case). Turns out the signal is a bit weak, I'm considering an antenna extension cable.  If you get one, note the connectors are RP-SMA.  
 
 ![ew11](https://github.com/tagyoureit/nodejs-poolController/assets/4335030/c56a44b4-a7cb-47e7-9145-3fa3aab67874)
 
