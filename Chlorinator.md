@@ -1,4 +1,4 @@
-#### This page is for the Pentair (aka AquaRite, NatureSoft, MineralSprings, SmartPure, etc) Salt Chlorinator
+#### This page is for the Pentair and Hayward (aka AquaRite, NatureSoft, MineralSprings, SmartPure, etc) Salt Chlorinator
 
 
 # Packets
