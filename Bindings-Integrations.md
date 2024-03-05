@@ -149,6 +149,10 @@ Add/configure the following under `interfaces` in `config.json`.
         }
       }
 ```
+#### Sample Grafana Dashboard Examples:
+
+ * [Grafana v1.8 originally from MyAZPool](https://github.com/tagyoureit/nodejs-poolController/wiki/GrafanaExamples/MyAZPool-Influx-1.8.json)
+
 
 ### InfluxDB v2.0
 Add/configure the following under `interfaces` in `config.json`.  The token is now the preferred way to represent a username/password.  The org should be a string and is now required.  The bucket should be the ID and is now the combination of the database/retention policy.
@@ -213,9 +217,6 @@ You can override the above options, and also fine tune your measurements that ar
     }
 ```
 
-Sample Grafana Dashboard Examples:
-
- * [Grafana v1.8 originally from MyAZPool](https://github.com/tagyoureit/nodejs-poolController/wiki/GrafanaExamples/MyAZPool-Influx-1.8.json)
 
 ### MQTT
 
