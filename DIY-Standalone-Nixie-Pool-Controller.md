@@ -71,7 +71,7 @@ Additional Items for the Neat and Tidy
 ## Budget
 The costs for putting this controller together vary depending on the equipment you need to control.  Below is a budget for a top of the line pool controller.  You can do this for a lot cheaper if you do some research.  If you work at it you can get this down to less than $200 for a single body system.  That is a far cry from the $1,500 minimum for a commercially available system that has less capability that what we are talking about here.
 
-The bottom line here is that the components for your controller can vary depending on your needs and budget.  Spend a bit of time and do a little research.  If you have any questions submit them on the [gitter](https://gitter.im/nodejs-poolController/Lobby) page and somebody will give you some help.
+The bottom line here is that the components for your controller can vary depending on your needs and budget.  Spend a bit of time and do a little research.  If you have any questions submit them on the [discussions](https://github.com/tagyoureit/nodejs-poolController/discussions) page and somebody will give you some help.
 
 **Single Body Dream System (Pool or Spa)**
 
