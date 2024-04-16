@@ -41,7 +41,7 @@
     1. [Customize the bindings](Bindings-Integrations#customize-the-bindings)
 - [Home Assistant](Home-Assistant-Setup-Instructions)
 - [Homeseer](Homeseer-Setup-Instructions)
-
+- [UDI Eisy/Polisy](https://github.com/tagyoureit/nodejs-poolController/issues/917)
 
 
 # API and Data Structures
