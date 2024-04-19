@@ -59,9 +59,9 @@ Connect the wires.  Once you see the driver listed in the /dev directory, you sh
 There are only two possible ways to wire the DATA+ and DATA- wires.  To see if you are getting the proper communications from the bus, before you even try to run this program, run from your unix command line
 
 ### RasPi
-If you aren't getting serial data after following the below Mac/Linux instructions, check your RasPi Config settionsgs. 
+If you aren't getting serial data after following the below Mac/Linux instructions, check your RasPi Config settings. 
 1.  sudo raspi-config
-1.  under interfacing options, serial, answer no to both questions to disable the serial interface.
+1.  under interfacing options, serial, answer yes to enable the serial interface and no to disable the serial port shell.
 
 ### Mac/Linux
 
