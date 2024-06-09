@@ -278,7 +278,7 @@ Automation in HA Config for syncing setpoint temperature:
       payload: '{"id":1,"setPoint":{{trigger.payload | int}}}' # <-- id sets body/circuit
 
 ~~~
-~~~
+
 ## Automation Example 1 - Node-Red
 
 You will need the following or similar automations to keep the temperature and/or chlorinator set points synchronized between nodejs-poolController and Home Assistant. You will need to remap references to your specific HA and MQTT servers in node-red after importing the code below.
