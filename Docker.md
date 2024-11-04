@@ -38,9 +38,11 @@ services:
     ports:
       - "4200:4200"
     volumes:
-      - /data/poolcontroller/config.json:/app/config.json
       - /data/poolcontroller/data:/app/data
       - /data/poolcontroller/logs:/app/logs
+      - type: bind
+        source: /data/poolcontroller/config.json
+        target: /app/config.json
     image: msmi/nodejs-poolcontroller
 ```
 
@@ -58,8 +60,10 @@ services:
     ports:
       - "4200:4200"
     volumes:
-      - /data/poolcontroller/config.json:/app/config.json
       - /data/poolcontroller/data:/app/data
+      - type: bind
+        source: /data/poolcontroller/config.json
+        target: /app/config.json
     image: msmi/nodejs-poolcontroller
   poolcontroller-dashpanel:
     restart: always
@@ -67,7 +71,9 @@ services:
     ports:
       - "5150:5150"
     volumes:
-      - /data/poolcontroller-dashpanel/config.json:/app/config.json
+      - type: bind
+        source: /data/poolcontroller-dashpanel/config.json
+        target: /app/config.json
     image: msmi/nodejs-poolcontroller-dashpanel
     depends_on:
       - poolcontroller
@@ -83,8 +89,10 @@ services:
     ports:
       - "4200:4200"
     volumes:
-      - /data/poolcontroller/config.json:/app/config.json
       - /data/poolcontroller/data:/app/data
+      - type: bind
+        source: /data/poolcontroller/config.json
+        target: /app/config.json
     image: msmi/nodejs-poolcontroller
   socat:
     command: tcp-listen:9801,fork,reuseaddr file:/dev/ttyUSB0,b9600,raw,echo=0
