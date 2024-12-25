@@ -81,7 +81,7 @@ The bottom line here is that the components for your controller can vary dependi
 | Raspberry Pi4 | Microcontroller brains of the system | $190 | This is for a fully outfitted kit with 128Gb SD Card |
 | 24vdc Power Supply | Powers the Microcontroller and peripherals | $90 | Model SDR-240-24 |
 | Building Automation Hat | Powers the Pi and provides sensor inputs | $80 | There are cheaper alternatives listed in the section below |
-| 8-Relay Hat | Relays for controlling equipment and valves | $35 | Stack as many as you need to control all your equipment |
+| 8-Relay Hat | Relays for controlling equipment and valves | $45 | Stack as many as you need to control all your equipment |
 | Temperature Sensors | Provides temperature values for both air and water | $17 | You can find these in packs of 2 |
 | Base Costs | | $422 | |
 
@@ -148,13 +148,13 @@ You will find the ratings for power supplies of this type in VA (volt-amps) so a
 I recommend this card because it provides all the sensor needs, power supply, and RS485 connectivity all in one neat package.  You will find with RelayEquipmentManager it is very easy to configure and offers support for up to 8 temperature sensors, dry contact switches, or 0-10v sensor inputs.  The best part is that there is no other circuitry required to measure temperature from this board using standard 10k pool temperature probes.
 
 You will be wiring the 24vdc power supply to this board so no other power is required to power the Raspberry Pi or the relays.
-[Sequent Microsystems Building Automation Hat](https://sequentmicrosystems.com/products/raspberry-pi-building-automation)
+[Sequent Microsystems Building Automation Hat](https://sequentmicrosystems.com/collections/building-automation)
 
 As an alternative to this hat you can use any of the ADS11x5 cards out there for temperature sensors, a 5vdc power supply for the Pi, and a couple of resistors.  To see how to wire a up a 10k temperature sensor using a voltage divider here is a tutorial. [Temperature Sensors](https://github.com/rstrouse/relayEquipmentManager/wiki/Temperature-Sensors)
 
 ## Sequent Microsystems 8 Relay Hat
 You have quite a bit of leeway here regarding relays for your Raspberry Pi.  While you can use GPIO pins attached to a relay, this hat provides 8 high power relays on a compact single board without extra external power.  You will require one relay for every circuit, valve, and heater in your pool controller but you can add as many of these hats as you need to get up to 64 relays.
-[Sequent Microsystems 8 Relay Hat](https://sequentmicrosystems.com/collections/all-io-cards/products/raspberry-pi-relays-stackable-card)
+[Sequent Microsystems 8 Relay Hat](https://sequentmicrosystems.com/products/8-relays-stackable-card-for-raspberry-pi)
 
 If you choose to go another route there are several options from Docker Pi as well as MCP230xx based boards that are supported for relays.  I would not suggest the cheap low level trigger relays since these will cycle as the Raspberry Pi boots up.  Sure they can be wired with a pull up but it just complicates things.
 
