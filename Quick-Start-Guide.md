@@ -22,7 +22,7 @@ The entire pool control solution is made up of two primary pieces of software.  
 The software is supported for the following operating systems.  You can mix or match the hardware that you install the hardware components as long as there is network access between them.
 * Raspberry Pi OS
 * MacOS
-* Windows 7-11
+* Windows 7-11 Quick Start [HERE](https://github.com/tagyoureit/nodejs-poolController/wiki/Windows-Quick-Start)
 * Linux
 
 Find the section related to the OS you are installing on to get instructions on setup and configuration.
