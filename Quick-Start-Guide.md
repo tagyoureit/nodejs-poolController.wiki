@@ -40,6 +40,9 @@ The installation instructions are different for each operating system so find th
 ## Raspberry Pi Quick Start
 On a Raspberry Pi it is a good idea to install a remote desktop application such as Remote Desktop in Windows or VNC for other platforms.  Search the web for current installation instructions for either of these two software packages for the Pi.
 
+(rmeden note:  I was able to run nodejs_pool controller on a RaspberryPi Zero 2W, but the "npm run build" ran out of memory.  I ran the did the install/build on a Windows machine, then copied the built directory to the Pi,  started it with "npm run start:cached" and it worked!)
+
+
 Follow the steps below to install the prerequisites and software.
 1. To get started on a Raspberry pi it is a good idea to update your OS.  
 To do this open a command prompt and run the following command.
