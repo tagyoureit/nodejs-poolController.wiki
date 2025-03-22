@@ -78,7 +78,9 @@ Install the packages you need for your installation. You can install all of them
 cd ~
 git clone https://github.com/tagyoureit/nodejs-poolController.git
 cd ~/nodejs-poolController
-npm i
+npm iinstall
+npm run build
+npm run start:cached
 ```
 
 **nodejs-poolController-dashPanel**
@@ -87,6 +89,8 @@ cd ~
 git clone https://github.com/rstrouse/nodejs-poolController-dashPanel.git
 cd ~/nodejs-poolController-dashPanel
 npm i
+npm run build
+npm run start:cached
 ```
 
 **relayEquipmentManager**
