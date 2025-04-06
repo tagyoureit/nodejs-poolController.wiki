@@ -78,7 +78,7 @@ Install the packages you need for your installation. You can install all of them
 cd ~
 git clone https://github.com/tagyoureit/nodejs-poolController.git
 cd ~/nodejs-poolController
-npm iinstall
+npm install
 npm run build
 npm run start:cached
 ```
