@@ -153,6 +153,8 @@ Add/configure the following under `interfaces` in `config.json`.
 
  * [Grafana v1.8 originally from MyAZPool](https://github.com/tagyoureit/nodejs-poolController/wiki/GrafanaExamples/MyAZPool-Influx-1.8.json)
 
+Also, a [Prometheus exporter](https://github.com/ibehren1/nodejs-poolController-prometheus-exporter) by @ibehren1.  Thanks for the contribution!
+
 
 ### InfluxDB v2.0
 Add/configure the following under `interfaces` in `config.json`.  The token is now the preferred way to represent a username/password.  The org should be a string and is now required.  The bucket should be the ID and is now the combination of the database/retention policy.
