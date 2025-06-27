@@ -119,6 +119,9 @@ services:
     ports:
       - "4200:4200"
     image: msmi/nodejs-poolcontroller:7.6.1
+    volumes:
+      - /usr/share/zoneinfo/US/Pacific:/etc/localtime:ro
+
   poolcontroller-dashpanel:
     restart: always
     container_name: poolcontroller-dashpanel
@@ -127,6 +130,8 @@ services:
     image: msmi/nodejs-poolcontroller-dashpanel:7.6.1
     depends_on:
       - poolcontroller
+    volumes:
+      - /usr/share/zoneinfo/US/Pacific:/etc/localtime:ro
 ```
 
 Socat is useful if you'd like to occasionally run from somewhere else, or not using a Docker container, for testing or development.  It's very stable.
