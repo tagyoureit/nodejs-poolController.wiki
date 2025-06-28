@@ -104,6 +104,7 @@ services:
       - /dev/ttyUSB0
     image: alpine/socat
 ```
+Socat is useful if you'd like to occasionally run from somewhere else, or not using a Docker container, for testing or development.  It's very stable.
 
 #### Docker ReadyNAS example:
 
@@ -133,8 +134,6 @@ services:
     volumes:
       - /usr/share/zoneinfo/US/Pacific:/etc/localtime:ro
 ```
-
-Socat is useful if you'd like to occasionally run from somewhere else, or not using a Docker container, for testing or development.  It's very stable.
 
 #### Docker serial port access
 
