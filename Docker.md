@@ -156,6 +156,7 @@ If your host directory (e.g. /data/poolcontroller/data) is owned by root or anot
 Error writing pool state Error: EACCES: permission denied, open '/app/data/poolState.json'
 
 Sample fix if you are using root:
+
 sudo chown -R 1000:1000 /data/poolcontroller/data
 sudo chmod -R u+rw /data/poolcontroller/data
 
