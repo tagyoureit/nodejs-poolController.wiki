@@ -150,7 +150,15 @@ is probably the safest.  Beware that group_add existed in the v2 compose spec, b
 
 If you have a v3 docker-compose file, then next easiest way is to include `user: "node:dialout"`.
 
-Both of these avoid either running as root or using a --priviledged container.
+Both of these avoid either running as root or using a --privileged container. If you do choose to use root, then you must ensure that the mounted host directory for /app/data is writable by the container's user, else the poolConfig.json and poolState.json may not be created or updated properly. 
+
+If your host directory (e.g. /data/poolcontroller/data) is owned by root or another user, you may see errors like:
+Error writing pool state Error: EACCES: permission denied, open '/app/data/poolState.json'
+
+Sample fix if you are using root:
+sudo chown -R 1000:1000 /data/poolcontroller/data
+sudo chmod -R u+rw /data/poolcontroller/data
+
 
 #### Notes
 
