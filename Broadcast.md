@@ -17,7 +17,7 @@
   3. [Temp/Heat](#temperature-heat)
 - [Pump](pumps) messages 
   1.  [Pump Status Messages](pumps/#pump-status-message)
-- [Miscellaneous](Misc) information about special (mostly bitmask) packets
+- [Miscellaneous](https://github.com/tagyoureit/nodejs-poolController/wiki/Broadcast#actions) information about special (mostly bitmask) packets
 - [Chlorinator](Chlorinator)
 
 The primary bit to look at when deciding what type of message is being broadcast is the Action/Command bit.  

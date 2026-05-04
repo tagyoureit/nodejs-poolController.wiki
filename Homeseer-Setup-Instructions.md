@@ -6,7 +6,7 @@ These instructions provided courtesy of [@miamijerry](https://github.com/miamije
 >
 > Open terminal and paste
 >
-> `nano /home/pi/nodejs-poolController/config.json`
+> `nano ~/nodejs-poolController/config.json`
 >
 ```json
  "mqtt": {

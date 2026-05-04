@@ -54,7 +54,7 @@ I will make every effort to describe each hardware item, its purpose, and any pr
 
 Here is an abbreviated bill of materials for all the items we are discussing:
 1. Controller Enclosure
-2. Raspberry Pi4
+2. Raspberry Pi 4 or Pi 5
 3. 24vdc Power Supply
 4. 24vac Power Supply
 5. Sequent Microsystems MEGA-BAS Building Automation Card
@@ -78,7 +78,7 @@ The bottom line here is that the components for your controller can vary dependi
 | Item | Purpose | Cost | Notes |
 | ---- | ------- | ---- | ----- |
 | Enclosure | Houses everything at the pad | $140 | This is for a top of the line 14x12x8 Altelix Enclosure |
-| Raspberry Pi4 | Microcontroller brains of the system | $190 | This is for a fully outfitted kit with 128Gb SD Card |
+| Raspberry Pi 4/5 | Microcontroller brains of the system | ~$100-150 | Pi 4 (4GB+) or Pi 5 kit with 64GB+ SD Card |
 | 24vdc Power Supply | Powers the Microcontroller and peripherals | $90 | Model SDR-240-24 |
 | Building Automation Hat | Powers the Pi and provides sensor inputs | $80 | There are cheaper alternatives listed in the section below |
 | 8-Relay Hat | Relays for controlling equipment and valves | $45 | Stack as many as you need to control all your equipment |
@@ -98,7 +98,7 @@ The bottom line here is that the components for your controller can vary dependi
 | Item | Purpose | Cost | Notes |
 | ---- | ------- | ---- | ----- |
 | Enclosure | Houses everything at the pad | $60 | Polycarbonate with door |
-| Raspberry Pi4 | Microcontroller brains of the system | $75 | Pi4 4Gb 64Gb SD Card |
+| Raspberry Pi 4/5 | Microcontroller brains of the system | ~$60-80 | Pi 4 4GB or Pi 5 with 64GB SD Card |
 | 5vdc Power Supply | Powers the Pi and peripherals | $18 | Meanwell MDR-40-5 |
 | ADS111x5 | Analog to digital converter for sensors | $7 | 16-Bit ADC |
 | Relay Board | Relays for controlling equipment and valves | $10 | GPIO controlled 5v relay board |
@@ -121,10 +121,12 @@ Here are a couple of enclosure options to get you started
 
 [Altelix 17x14x6 Vented](https://altelix.com/altelix-17x14x6-vented-din-rail-polycarbonate-abs-weatherproof-nema-enclosure/)
 
-## Raspberry Pi 4
-The processor requirements for your pool controller require Linux, Windows, or MacOS to operate njsPC or dashPanel.  However, unless you want to re-write the RelayEquipmentManager to operate on an Arduino, just get a Raspberry Pi and be done with it.  RelayEquipmentManager does however, support BeagleBone Black and OrangePi as options for its use.  For the description of this installation we will focus on running all three parts of the system on a single Raspberry Pi 4.
+## Raspberry Pi 4/5
+The processor requirements for your pool controller require Linux, Windows, or MacOS to operate njsPC or dashPanel.  However, unless you want to re-write the RelayEquipmentManager to operate on an Arduino, just get a Raspberry Pi and be done with it.  RelayEquipmentManager does however, support BeagleBone Black and OrangePi as options for its use.  For the description of this installation we will focus on running all three parts of the system on a single Raspberry Pi 4 or Pi 5.
 
-If you are new to Raspberry Pi I would suggest just getting a starter kit that includes the noobs distro on the card.  Raspberry Pi comes in 4 or 8gb versions but I always seem to buy the 8gb version.  It isn't required but Raspberry Pi always seems to end up getting more use so the extra ram is always a plus.  For the SD card get at least 34gb since as I mentioned earlier you may want to start playing with Grafana and other options that are available once you get your butt out of the dark ages.
+> **Pi 5 Note:** The Raspberry Pi 5 uses a different HAT connector standard (HAT+ with a new ID EEPROM format). Most Pi 4 HATs (including Sequent Microsystems boards) will physically fit and work on the Pi 5, but check with the HAT manufacturer for confirmed compatibility. The Pi 5 also uses a different power connector (USB-C PD) and may require a 27W power supply for demanding HAT stacks.
+
+If you are new to Raspberry Pi I would suggest just getting a starter kit.  Use the [Raspberry Pi Imager](https://www.raspberrypi.com/software/) to flash Raspberry Pi OS to your SD card.  Raspberry Pi comes in 4 or 8gb versions but I always seem to buy the 8gb version.  It isn't required but Raspberry Pi always seems to end up getting more use so the extra ram is always a plus.  For the SD card get at least 34gb since as I mentioned earlier you may want to start playing with Grafana and other options that are available once you get your butt out of the dark ages.
 
 For mounting the Pi in the enclosure you should also consider a DIN rail mounting kit.  I like the ones that mount the Pi perpendicular to the DIN rail.  This makes for a neat installation where connectors are readily accessible.  Here is an example from Adafruit but there are a ton of them out there. [Raspi DIN Mount](https://www.adafruit.com/product/4557).  As an aside I have only used the metal ones so I don't know how well the polycarbonate ones perform.
 
@@ -200,12 +202,12 @@ There are some prerequisite software items needed by the relayEquipmentManager, 
 1. Open a command prompt on the Raspberry Pi
 2. Issue the following command
 
-   `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash`
+   `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash`
 
 3. Close the command prompt and open a new one.
 4. Issue the following command
 
-   `nvm install 16.16.0`
+   `nvm install 20`
 
 **Install git (github)**
 
@@ -250,7 +252,9 @@ Now you need to install nodejs-PoolController.  This software is the command cen
 
    `npm i`
 
-   `npm start`
+   `npm run build`
+
+   `npm run start:cached`
 
 ### Install dashPanel
 dashPanel is the user interface for nodejs-PoolController.  It provides an easy to use touch enabled website that allows you to configure and operate your pool.
@@ -265,7 +269,9 @@ dashPanel is the user interface for nodejs-PoolController.  It provides an easy 
 
    `npm i`
 
-   `npm start`
+   `npm run build`
+
+   `npm run start:cached`
 
 
 ### Install PM2
@@ -296,7 +302,7 @@ Before you begin I have a couple of tips for you.  Always use conductors designe
 Always make sure your connections are tight.  A loose wire, especially on a high load connection, can melt down and destroy your work.  Take a moment and make sure everything is tight.
 
 ### Ethernet/Wifi
-The Raspberry Pi4 can be connected to ethernet using a wifi or hardwire connection.  It is my preference to always connect networked devices in my home with a wire but the wifi connection on the Raspberry Pi will suffice if that is your only option.  Remember your pool equipment is likely at the farthest reaches of your wifi network.  If your coverage wifi connection is weak on the equipment pad, there are a number of wifi extenders for the Raspberry Pi that can expand your range to the equipment.
+The Raspberry Pi can be connected to ethernet using a wifi or hardwire connection.  It is my preference to always connect networked devices in my home with a wire but the wifi connection on the Raspberry Pi will suffice if that is your only option.  Remember your pool equipment is likely at the farthest reaches of your wifi network.  If your coverage wifi connection is weak on the equipment pad, there are a number of wifi extenders for the Raspberry Pi that can expand your range to the equipment.
 
 ### High Current Circuits
 There are two types of circuit relays that you should be concerned with.  Basically, there are those that require less than 8A of power to operate such as lighting circuits and transformers and those that require more than 8A of power such as pumps, chlorinators, and other high power devices.  If you are in doubt as to what kind of power draw you have for the equipment or the equipment used 220v then please connect the equipment using a 3hp contactor relay driven by one of the relay circuits on the relay card described above.  

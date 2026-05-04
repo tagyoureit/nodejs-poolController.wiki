@@ -1,15 +1,16 @@
-# Addresses for the Pentiar pool system
-(Page needs to be updated)
+# Addresses for the Pentair pool system
 
-All messages on the Pentiar bus have both a source and a destination bit.
+All messages on the Pentair bus have both a source and a destination bit.
 
 Number | Description
 --- | ---
-2,16 | Chlorinator (This is a different type of packet)
+2,16 | Chlorinator (uses a different packet format: `16,2,...,16,3`)
 15 | Broadcast
-16 | Pool controller (EasyTouch, et al)
+16 | Pool controller / OCP (EasyTouch, IntelliTouch, IntelliCenter)
 32 | Remote wired controller
-34 | Remote wireless controller (Screen Logic, or any apps that connect to it, like this one)
+33 | njsPC / application address (configurable)
+34 | Remote wireless controller (ScreenLogic)
+36 | IntelliCenter Wireless Panel (WCP)
 96 | Pump 1
 97 | Pump 2
 98 | Pump 3
@@ -26,8 +27,8 @@ Number | Description
 109 | Pump 14
 110 | Pump 15
 111 | Pump 16
+144 | IntelliChem
 
-Unknown:
-- Heater
-- Spa side remotes (31, 33?)
-- Other wireless remotes
+Other known addresses:
+- 31, 33: Spa side remotes
+- 36: IntelliCenter wireless indoor panel

@@ -1,72 +1,98 @@
-# Welcome to the nodejs-poolController wiki
+# nodejs-poolController (njsPC) Wiki
 
-## This is your source for all things njsPC.  
+> **Current Version: 9.0** | Requires **Node.js 20+**
 
-<img src="https://tagyoureit.github.io/nodejs-poolController/images/v6/clients/dashPanel.png?raw=true" height="350">
+---
 
-## Quick Start
-* [Quick Start](https://github.com/tagyoureit/nodejs-poolController/wiki/Quick-Start-Guide)
+## What's New in 9.0
 
-## Projects and Github Homepages
-* [nodejs-poolController](https://github.com/tagyoureit/nodejs-poolController) - this app.  The core interface and Nixie
-* [Relay Equipment Manager](https://github.com/rstrouse/relayEquipmentManager) - REM. Control valves, heaters, relays, lights via your own hardware (Works standalone or with DIY Standalone pool controller and Nixie)
-* [dashPanel](https://github.com/rstrouse/nodejs-poolController-dashPanel) - web based interface
+- **IntelliCenter v3.008 firmware support** — full circuit management, state polling, heater control, expansion panel decoding
+- **Jandy JXi/LXi heater protocol** — native RS485 support for Jandy gas heaters (#1128)
+- **Virtual equipment management** — API endpoints for virtual circuits, features, and groups
+- **ETI250 heater support** — added to IntelliCenter unit handling
+- **Enhanced cover management** — improved pool cover state tracking
+- **3rd power center expansion modules** — correctly processes IntelliCenter expansion panels
 
-# Troubleshooting
-- [How to capture all packets for issue resolution](How-to-capture-all-packets-for-issue-resolution)
-    1. [In dashPanel](How-to-capture-all-packets-for-issue-resolution#-dashpanel)
-    1. [Via API](How-to-capture-all-packets-for-issue-resolution#api-method)
-    1. [Command Line](How-to-capture-all-packets-for-issue-resolution#command-line)
-- [MessageManager](https://github.com/rstrouse/nodejs-poolController-dashPanel/wiki/Message-Manager) - Snoop on RS485 traffic
-# Setup and configuration
-- [Raspberry Pi Setup and Configuration (by gw8674)](https://github.com/rstrouse/nodejs-poolController-dashPanel/wiki/nodejs-poolController-dashPanel-setup-and-configuration-on-a-Raspberry-Pi-for-the-novice)
+See post-9.0 fixes: IntelliTouch i9+3 disambiguation (#1179), chlorinator ID fallback (#1178).
+
+---
+
+## Getting Started
+
+| | |
+|---|---|
+| **[Quick Start Guide](Quick-Start-Guide)** | Install on Raspberry Pi, macOS, Windows, or Linux |
+| **[Docker](Docker)** | Pre-built images and Docker Compose examples |
+| **[Auto-start at boot (PM2 & Systemd)](Automatically-start-at-boot---PM2-&-Systemd)** | Keep njsPC running after reboot |
+| **[Windows Quick Start](Windows-Quick-Start)** | Windows-specific setup instructions |
+
+---
+
+## Projects & Repositories
+
+| Project | Description |
+|---------|-------------|
+| [nodejs-poolController](https://github.com/tagyoureit/nodejs-poolController) | Core controller — RS485 communication, Nixie, API server |
+| [dashPanel](https://github.com/rstrouse/nodejs-poolController-dashPanel) | Web-based UI for pool control and configuration |
+| [Relay Equipment Manager (REM)](https://github.com/rstrouse/relayEquipmentManager) | GPIO relay control for valves, heaters, lights (Raspberry Pi / BeagleBone / Orange Pi) |
+
+---
+
+## Supported Equipment
+
+njsPC communicates with these Pentair automation systems via RS485:
+- Pentair **IntelliCenter** (all models, including v3.008 firmware)
+- Pentair **EasyTouch** (all models)
+- Pentair **IntelliTouch** (all models, including i9+3)
+- Pentair **SunTouch** (all models — status/control only, no config)
+- **AquaLink** (via Aqualinkd interface — status/control only)
+- **No automation (Nixie standalone)** — build a full DIY controller from scratch
+
+---
+
+## Hardware & Setup
+
 - [RS485 Adapter Details](RS-485-Adapter-Details)
-- - [Elfin EW11 RS485‐WiFi setup](Elfin-EW11-RS485%E2%80%90WiFi-setup)
-- [Socat](Socat) - Use an RS485 adapter on one computer and send the packets to another computer
-- [Automatically start at boot (PM2 and Systemd)](https://github.com/tagyoureit/nodejs-poolController/wiki/Automatically-start-at-boot---PM2-&-Systemd)
-- [Docker](wiki/Docker)
+  - [Elfin EW11 RS485‐WiFi setup](Elfin-EW11-RS485%E2%80%90WiFi-setup)
+- [Socat](Socat) — bridge RS485 over TCP between machines
+- [Raspberry Pi Setup (by gw8674)](https://github.com/rstrouse/nodejs-poolController-dashPanel/wiki/nodejs-poolController-dashPanel-setup-and-configuration-on-a-Raspberry-Pi-for-the-novice)
 
-# Direct Pool Control Interfaces
-- [DIY Standalone Nixie Pool Controller](DIY-Standalone-Nixie-Pool-Controller) -   So you want to assemble a pool controller from scratch parts...
-- [Nixie Controller Setup](Nixie-Controller-Setup) - Configure hardware not controlled by a Pentair OCP
+---
 
-# Integrations
-- [Bindings Integration](Bindings-Integrations)
-    1. [SmartThings/Hubitat](Bindings-Integrations#smartthingshubitat)
-    1. [Vera](Bindings-Integrations#vera)
-    1. [Valve Relays](Bindings-Integrations#valve-relays)
-    1. [HTTP](Bindings-Integrations#http-bindings)
-    1. [Influx (1.8 & 2.0)](Bindings-Integrations#influx)
-    1. [MQTT](Bindings-Integrations#mqtt)
-    1. [Customize the bindings](Bindings-Integrations#customize-the-bindings)
-- [Home Assistant](Home-Assistant-Setup-Instructions)
-- [Homeseer](Homeseer-Setup-Instructions)
-- [UDI Eisy/Polisy](https://github.com/tagyoureit/nodejs-poolController/issues/917)
+## Nixie — Direct Pool Control (No OCP)
 
+- [DIY Standalone Nixie Pool Controller](DIY-Standalone-Nixie-Pool-Controller) — build a complete pool controller from off-the-shelf parts
+- [Nixie Controller Setup](Nixie-Controller-Setup) — configure equipment not managed by a Pentair panel
 
-# API and Data Structures
-## API
-- [Swagger API Implementation](https://tagyoureit.github.io/nodejs-poolcontroller-api/)
+---
 
-## Data storage structures
-- [Data Structures](Data-Structures) - poolState, poolConfig and emit objects
-    
+## Integrations
 
-## Packets (for *Touch, not complete)
+| Integration | Notes |
+|-------------|-------|
+| [MQTT](Bindings-Integrations#mqtt) | Core dependency, auto-discovery for Home Assistant |
+| [Home Assistant](Home-Assistant-Setup-Instructions) | Preferred: MQTT auto-discovery binding |
+| [InfluxDB (1.8 & 2.0)](Bindings-Integrations#influx) | Time-series metrics, Grafana dashboards |
+| [Hubitat](Bindings-Integrations#smartthingshubitat) | Community-supported drivers |
+| [Homeseer](Homeseer-Setup-Instructions) | |
+| [UDI Eisy/Polisy](https://github.com/tagyoureit/nodejs-poolController/issues/917) | |
+| [Valve Relays](Bindings-Integrations#valve-relays) | HTTP relay control for external valve boards |
+| [HTTP Bindings](Bindings-Integrations#http-bindings) | Generic outbound HTTP events |
+| [Custom Bindings](Bindings-Integrations#customize-the-bindings) | Create your own binding templates |
 
-Note: Most of these are incomplete compared to the code, and are only for *Touch (not IntelliCenter).
-- [Addresses](Addresses) Address number for source/destination of messages
-- [Config](Configuration) messages
-  1.  [Initial Request](Configuration/#initial-request)
-  1.  [Custom Names](Configuration/#custom-names-1-10)
-  1.  [Circuit Names](Configuration/#circuit-names)
-  1.  [Schedules](Configuration/#schedules)
-  1.  [Heat Set Point](Configuration/#heat-set-point)
-- [Circuit Names](Circuit-Names) and functions
-- [Broadcast](Broadcast) - This page - messages  
-  1. [Equipment/Status](Broadcast/#equipment-status) 
-  2. [Time/Clock](Broadcast/#time-clock-broadcast) 
-  3. [Temp/Heat](Broadcast/#temperature-heat)
-- [Pump](pumps) messages 
-  1.  [Pump Status Messages](pumps/#pump-status-message)
-- [Chlorinator](Chlorinator)
+Legacy: [SmartThings Classic](Bindings-Integrations#smartthingshubitat) (discontinued), [Vera](Bindings-Integrations#vera) (discontinued)
+
+---
+
+## Troubleshooting
+
+- [How to capture all packets for issue resolution](How-to-capture-all-packets-for-issue-resolution)
+  - [In dashPanel](How-to-capture-all-packets-for-issue-resolution#-dashpanel) | [Via API](How-to-capture-all-packets-for-issue-resolution#api-method) | [Command Line](How-to-capture-all-packets-for-issue-resolution#command-line)
+- [MessageManager](https://github.com/rstrouse/nodejs-poolController-dashPanel/wiki/Message-Manager) — snoop on RS485 traffic in real time
+
+---
+
+## API & Developer Reference
+
+- [Swagger API Documentation](https://tagyoureit.github.io/nodejs-poolcontroller-api/)
+- [Data Structures](Data-Structures) — poolState, poolConfig, and emit objects

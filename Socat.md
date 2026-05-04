@@ -26,8 +26,35 @@ Run these commands on the remote machine
 1. Setup the app parameters (below)
 
 ### Another alternative method
+
+> **Note:** The init.d method below is outdated. For modern systems, use a [systemd service](Automatically-start-at-boot---PM2-&-Systemd#systemd) or the Docker socat example from the [Docker](Docker) page instead.
+
 Props to @antamy.  Another approach to an `etc/init.d` script.  The script is `runAtBoot.sh`.  See https://github.com/chovy/node-startup for instructions to use this script.
 
-#### Test socat
+### Systemd method (recommended)
 
-From your local machine, you should be able to telnet to port 9801 and see incoming packets.
+Create `/etc/systemd/system/socat-pool.service`:
+
+```
+[Unit]
+Description=Socat RS485 to TCP bridge
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/socat TCP-LISTEN:9801,fork,reuseaddr FILE:/dev/ttyUSB0,b9600,raw
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Then enable and start:
+```
+sudo systemctl daemon-reload
+sudo systemctl enable socat-pool
+sudo systemctl start socat-pool
+```
+
+See also the [Docker socat example](Docker) for a containerized approach.

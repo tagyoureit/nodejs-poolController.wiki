@@ -1,6 +1,6 @@
 # Packet capture
 
-Packet capture for issue resolution is made even easier in 6.0!  Packet capture can be started from your current configuration or you can request that the app does a "reset" as if you were starting from a fresh place.
+Packet capture for issue resolution is straightforward.  Packet capture can be started from your current configuration or you can request that the app does a "reset" as if you were starting from a fresh place.
 
 **The first step in troubleshooting any problem is to make a backup**
 

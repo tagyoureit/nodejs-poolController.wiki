@@ -2,6 +2,8 @@
 
 These instructions are provided courtesy of [@sonapsent](https://github.com/sonapsent)
 
+> **Note (2024+):** Home Assistant now includes built-in MQTT auto-discovery support via the njsPC HA binding. The manual YAML sensor configuration below still works but the preferred approach is to enable the Home Assistant auto-discovery binding in njsPC's dashPanel (Interfaces tab). The `platform: mqtt` YAML format shown below is considered legacy in newer HA versions.
+
 ##  Summary
 The following shows how nodejs-poolController can be integrated into Home Assistant. This allows everything smart home related to be controlled from a central platform and provide additional local automation for a swimming pool. After setup it is possiable to create notifcations, view historical data/graphs, or even connect to voice services like Google or Alexa within Home Assistant.
 

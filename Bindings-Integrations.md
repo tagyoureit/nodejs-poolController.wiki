@@ -11,6 +11,9 @@ Currently included are bindings for:
 * Custom bindings
 
 ### SmartThings/Hubitat
+
+> **Note:** Samsung SmartThings Classic is discontinued. The Hubitat integration remains active and community-supported.
+
 Add/configure the following under `interfaces` in `config.json`.
 
 ```
@@ -27,7 +30,10 @@ Add/configure the following under `interfaces` in `config.json`.
 ```
 Note: SmartThings and Hubitat use the same drivers and are listed separately in the default config.json.  SmartThings runs on port 39500 and Hubitat runs on 39501.
 
-### Vera
+### Vera (Legacy)
+
+> **Note:** Vera/MiOS is largely discontinued. This integration is provided as-is for existing users.
+
 Add/configure the following under `interfaces` in `config.json`.
 ```
        "vera": {
@@ -222,7 +228,7 @@ You can override the above options, and also fine tune your measurements that ar
 
 ### MQTT
 
-MQTT is released with version 6.1 of njsPC.
+MQTT is included as a core dependency in njsPC.
 
 
 1. Add/configure the following under `interfaces` in `config.json`.
@@ -246,7 +252,7 @@ MQTT is released with version 6.1 of njsPC.
 }
 ```
 2. There is an alternative `mqttAlt.json` you can use in the file name that more closely follows the MQTT spec.
-3. Make sure to run `npm i` if you intend to use the MQTT so dependencies are installed.
+3. MQTT dependencies are included by default — no additional `npm i` is needed.
 
 
 #### Topics
@@ -385,7 +391,7 @@ The previous step will add an interface into the configuration for an MQTT clien
 ### "@bind=read_this;"
 In the bindings files you will see events and data can be bound with `@bind=somejs;`.  The bindings will replace the "somejs" with valid javascript.  
 
-See [data structures](https://github.com/tagyoureit/nodejs-poolController/wiki/Version-6-Data-Structures) for a list of events and the associated data.
+See [Data Structures](https://github.com/tagyoureit/nodejs-poolController/wiki/Data-Structures) for a list of events and the associated data.
 * eventName = name of the socket output event 
 * data = the data that is sent with the output event
 

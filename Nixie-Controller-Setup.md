@@ -1,5 +1,5 @@
 # What is Nixie
-**Nixie Controllers will be included for njsPC version 7.1.x and above**
+**Nixie Controllers will be included for njsPC version 7.1.x and above (current: v9.x)**
 
 Nixie is a controller that operates entirely within njsPC.  She provides equipment control for devices associated with your pool.  When paired with relayEquipmentManager (REM), you can easily associate equipment with relays connected to a Raspberry Pi, Orange Pi, or BeagleBone computer, without programming experience.  Nixie operates in two distinct modes.  These modes include a cooperative mode and stand-alone mode.
 

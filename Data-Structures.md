@@ -1,6 +1,6 @@
 # Data Structures
 
-Version 6.x uses two sets of data structures to control the pool.  These include the configuration structures and the state structures.  
+njsPC uses two sets of data structures to control the pool.  These include the configuration structures and the state structures.  
 
 The configuration structures define the connected equipment, features, and settings associated with the pool control.  Most of the configuration information is obtained automatically from your outdoor control panel (OCP) during the initialization phase of the Pool Controller application.
 
