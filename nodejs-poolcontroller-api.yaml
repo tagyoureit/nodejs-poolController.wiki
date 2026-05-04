@@ -1,0 +1,4684 @@
+openapi: 3.0.2
+info:
+  title: nodejs-poolController API
+  description: |-
+    API's to access, manage and control your pool equipment.  You can find the main project at [nodejs-poolController](https://github.com/tagyoureit/nodejs-poolController/).
+    The data structures are defined in the main app's [wiki](https://github.com/tagyoureit/nodejs-poolController/wiki/Version-6-Data-Structures).
+
+    These api's are `live` in the sense that you can execute any of them against your local nodejs-poolController app(*).  
+    1. Select one of the default servers or enter your server:port into the Server Variables area
+    1. Open up any endpoint
+    1. Click on "Try it out"
+    1. If there are Parameters or JSON variables that need to be included in the request, fill them out
+    1. Click execute and you can see the live results from your server
+
+    * Note: If you are trying to access your njsPC app on any machine other than `localhost` you will need to connect to it over `https` due to [CORS](https://swagger.io/docs/open-source-tools/swagger-ui/usage/cors/) restrictions.
+
+    There are options for running the API documentation locally on your computer:
+    1. You can also download a [Postman collection](https://github.com/tagyoureit/nodejs-poolcontroller-api/blob/master/nodejs-poolcontroller-api.json) you can download and import into your local app.
+    1. Download the [YAML](https://github.com/tagyoureit/nodejs-poolcontroller-api/blob/master/nodejs-poolcontroller-api.yaml) and paste it in http://editor.swagger.io
+    1. Download a code editor like VSCode and use a [Swagger Preview Extension](https://marketplace.visualstudio.com/items?itemName=Arjun.swagger-viewer)
+
+    Want to help?
+    1. Clone the [nodejs-poolcontroller-api repository](https://github.com/tagyoureit/nodejs-poolcontroller-api)
+    1. Create a new branch
+    1. Make changes
+    1. Open a Pull Request
+    (Or, just open up an issue and it will get fixed)
+
+  version: 9.0.0
+
+servers:
+  - url: "{protocol}://{server}:{port}"
+    description: Type in your server address
+    variables:
+      protocol:
+        enum:
+          - https
+          - http
+        default: https
+      server:
+        default: "server"
+      port:
+        default: "4201"
+  - url: "{protocol}://localhost:4200"
+    description: Local Server
+    variables:
+      protocol:
+        enum:
+          - http
+          - https
+        default: http
+  - url: "{protocol}://raspberrypi.local:4200"
+    description: Default RasPi server name
+    variables:
+      protocol:
+        enum:
+          - http
+          - https
+        default: http
+tags:
+  - name: state
+    description: Endpoints that relate to the current state of your pool
+  - name: config
+    description: Endpoints that relate to the configuration of your pool
+  - name: circuits
+    description: API endpoints for operating on all circuits
+  - name: features
+    description: API endpoints for features
+  - name: circuit groups
+    description: API endpoints for circuit groups
+  - name: light groups
+    description: API endpoints for light groups
+  - name: lights
+    description: API endpoints for setting theme, dimmer, color for individual circuits
+  - name: chlorinators
+    description: API endpoints for chlorinators
+  - name: chem controllers
+    description: API endpoints for chemical controllers
+  - name: chem dosers
+    description: API endpoints for chemical dosers
+  - name: bodies
+    description: API endpoints for bodies
+  - name: valves
+    description: API endpoints for valves
+  - name: pumps
+    description: API endpoints for pumps
+  - name: schedules
+    description: API endpoints for schedules
+  - name: heaters
+    description: API endpoints for heaters (to set temps, use body endpoints)
+  - name: covers
+    description: API endpoints for pool/spa covers
+  - name: temps
+    description: API endpoints for temperature control
+  - name: general
+    description: API endpoints for general settings (owner, location, etc)
+  - name: custom names
+    description: API endpoints for custom names (*Touch only)
+  - name: virtual controllers
+    description: API endpoints for virtual controllers
+  - name: delays
+    description: API endpoints for cancelling system delays
+  - name: date and time
+    description: API endpoints for date and time
+  - name: app
+    description: API endpoints for setting app options (logger, messages, packetCapture)
+  - name: logger
+    description: API endpoints for setting app logger options
+  - name: packet capture
+    description: API endpoints for packet capture
+  - name: interfaces
+    description: API endpoints for managing interface bindings (rem, mqtt, influx, etc)
+  - name: backup
+    description: API endpoints for backup and restore
+  - name: options
+    description: API endpoints for retrieving configuration options
+  - name: security
+    description: API endpoints for security/session management
+  - name: rs485
+    description: API endpoints for RS485 port configuration and status
+
+paths:
+  # ============================================================
+  # STATE ENDPOINTS
+  # ============================================================
+  /state/{section}:
+    get:
+      summary: Return a section of the current pool state
+      description: Return a section of poolState. Valid sections include all, temps, circuits, features, pumps, chlorinators, schedules, etc.
+      tags:
+        - state
+      parameters:
+        - in: path
+          name: section
+          required: true
+          schema:
+            type: string
+          description: The section of the state to return (e.g. all, temps, circuits, features, pumps, chlorinators, schedules)
+      responses:
+        "200":
+          description: The requested state section
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /state/emitAll:
+    get:
+      summary: Emit all equipment changes via socket
+      description: Forces all equipment state to be emitted via socket connections.
+      tags:
+        - state
+      responses:
+        "200":
+          description: Equipment state emitted
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /state/rs485Port/{id}:
+    get:
+      summary: Return RS485 port status and diagnostics
+      description: Returns status, connection info, and packet statistics for the specified RS485 port.
+      tags:
+        - state
+        - rs485
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+          description: RS485 port id (0 for primary)
+      responses:
+        "200":
+          description: RS485 port status object
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  portId:
+                    type: integer
+                  enabled:
+                    type: boolean
+                  netConnect:
+                    type: object
+                  reconnects:
+                    type: integer
+                  isOpen:
+                    type: boolean
+                  mock:
+                    type: boolean
+                  received:
+                    type: object
+                    properties:
+                      bytes:
+                        type: integer
+                      success:
+                        type: integer
+                      failed:
+                        type: integer
+                      collisions:
+                        type: integer
+                      rewinds:
+                        type: integer
+                      failureRate:
+                        type: number
+                  sent:
+                    type: object
+                    properties:
+                      bytes:
+                        type: integer
+                      success:
+                        type: integer
+                      aborted:
+                        type: integer
+                      retries:
+                        type: integer
+                      failureRate:
+                        type: number
+
+  # --- Circuit State ---
+  /state/circuit/{id}:
+    get:
+      summary: Return an individual circuit state object
+      description: Return an individual circuit state object by id.
+      tags:
+        - state
+        - circuits
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+          description: The id of the circuit
+      responses:
+        "200":
+          description: Circuit state object
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateCircuit"
+
+  /state/circuit/setState:
+    put:
+      summary: Set state for a circuit
+      description: Set on/off state for a circuit. Send id and isOn (or state) in the body.
+      tags:
+        - state
+        - circuits
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                isOn:
+                  type: boolean
+                state:
+                  type: boolean
+              required:
+                - id
+            example:
+              id: 6
+              isOn: true
+      responses:
+        "200":
+          description: Updated circuit state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateCircuit"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /state/circuit/toggleState:
+    put:
+      summary: Toggle state for a circuit
+      description: Toggle the on/off state of a circuit by id.
+      tags:
+        - state
+        - circuits
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+              required:
+                - id
+            example:
+              id: 6
+      responses:
+        "200":
+          description: Updated circuit state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateCircuit"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /state/circuit/setTheme:
+    put:
+      summary: Set theme for a circuit (light)
+      description: Set the light theme for a circuit.
+      tags:
+        - state
+        - lights
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                theme:
+                  type: integer
+              required:
+                - id
+                - theme
+            example:
+              id: 6
+              theme: 1
+      responses:
+        "200":
+          description: Updated circuit state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateCircuit"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /state/circuit/setDimmerLevel:
+    put:
+      summary: Set dimmer level for a circuit
+      description: Set the dimmer level for a dimmable circuit.
+      tags:
+        - state
+        - lights
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                level:
+                  type: integer
+              required:
+                - id
+                - level
+            example:
+              id: 6
+              level: 50
+      responses:
+        "200":
+          description: Updated circuit state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateCircuit"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  # --- Light State ---
+  /state/light/setTheme:
+    put:
+      summary: Set theme for a light circuit
+      description: Set the light theme for a circuit. Same as /state/circuit/setTheme.
+      tags:
+        - state
+        - lights
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                theme:
+                  type: integer
+              required:
+                - id
+                - theme
+      responses:
+        "200":
+          description: Updated circuit state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateCircuit"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /state/light/runCommand:
+    put:
+      summary: Run a light command
+      description: Run an arbitrary command on a light circuit (e.g. colorsync, colorhold, colorrecall, lightthumper).
+      tags:
+        - state
+        - lights
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                command:
+                  type: string
+              required:
+                - id
+                - command
+            example:
+              id: 6
+              command: colorsync
+      responses:
+        "200":
+          description: Updated circuit state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateCircuit"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /state/light/{id}/colorSync:
+    put:
+      summary: Set light to colorSync mode
+      description: Set the specified light to colorSync mode.
+      tags:
+        - state
+        - lights
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+          description: Light circuit id
+      responses:
+        "200":
+          description: Updated circuit state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateCircuit"
+
+  /state/light/{id}/colorHold:
+    put:
+      summary: Set light to colorHold mode
+      description: Set the specified light to colorHold mode.
+      tags:
+        - state
+        - lights
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+          description: Light circuit id
+      responses:
+        "200":
+          description: Updated circuit state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateCircuit"
+
+  /state/light/{id}/colorRecall:
+    put:
+      summary: Set light to colorRecall mode
+      description: Set the specified light to colorRecall mode.
+      tags:
+        - state
+        - lights
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+          description: Light circuit id
+      responses:
+        "200":
+          description: Updated circuit state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateCircuit"
+
+  /state/light/{id}/lightThumper:
+    put:
+      summary: Set light to lightThumper mode
+      description: Set the specified light to lightThumper mode.
+      tags:
+        - state
+        - lights
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+          description: Light circuit id
+      responses:
+        "200":
+          description: Updated circuit state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateCircuit"
+
+  /state/light/setBrightness:
+    put:
+      summary: Set brightness level for a light
+      description: Set the brightness/dimmer level for a light circuit.
+      tags:
+        - state
+        - lights
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                level:
+                  type: integer
+                brightness:
+                  type: integer
+              required:
+                - id
+            example:
+              id: 6
+              level: 75
+      responses:
+        "200":
+          description: Updated circuit state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateCircuit"
+
+  /state/light/setColor:
+    put:
+      summary: Set RGB color for a light
+      description: Set the RGB color values for a light circuit.
+      tags:
+        - state
+        - lights
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                red:
+                  type: integer
+                green:
+                  type: integer
+                blue:
+                  type: integer
+              required:
+                - id
+            example:
+              id: 6
+              red: 255
+              green: 128
+              blue: 0
+      responses:
+        "200":
+          description: Updated circuit state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateCircuit"
+
+  # --- Feature State ---
+  /state/feature/{id}:
+    get:
+      summary: Return an individual feature state object
+      description: Return an individual feature state object by id.
+      tags:
+        - state
+        - features
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+          description: The id of the feature
+      responses:
+        "200":
+          description: Feature state object
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateFeature"
+
+  /state/feature/setState:
+    put:
+      summary: Set state for a feature
+      description: Set on/off state for a feature. Send id and isOn (or state) in the body.
+      tags:
+        - state
+        - features
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                isOn:
+                  type: boolean
+                state:
+                  type: boolean
+              required:
+                - id
+            example:
+              id: 1
+              isOn: true
+      responses:
+        "200":
+          description: Updated feature state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateFeature"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /state/feature/toggleState:
+    put:
+      summary: Toggle state for a feature
+      description: Toggle the on/off state of a feature by id.
+      tags:
+        - state
+        - features
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+              required:
+                - id
+            example:
+              id: 1
+      responses:
+        "200":
+          description: Updated feature state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateFeature"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  # --- Circuit Group State ---
+  /state/circuitGroup/{id}:
+    get:
+      summary: Return an individual circuit group state
+      description: Return an individual circuit group state by id.
+      tags:
+        - state
+        - circuit groups
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Circuit group state object
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateCircuitGroup"
+
+  /state/circuitGroup/setState:
+    put:
+      summary: Set state for a circuit group
+      description: Set on/off state for a circuit group.
+      tags:
+        - state
+        - circuit groups
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                isOn:
+                  type: boolean
+                state:
+                  type: boolean
+              required:
+                - id
+            example:
+              id: 192
+              isOn: true
+      responses:
+        "200":
+          description: Updated circuit group state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateCircuitGroup"
+
+  # --- Light Group State ---
+  /state/lightGroup/setState:
+    put:
+      summary: Set state for a light group
+      description: Set on/off state for a light group.
+      tags:
+        - state
+        - light groups
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                isOn:
+                  type: boolean
+                state:
+                  type: boolean
+              required:
+                - id
+            example:
+              id: 192
+              isOn: true
+      responses:
+        "200":
+          description: Updated light group state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateLightGroup"
+
+  /state/lightGroup/runCommand:
+    put:
+      summary: Run a command on a light group
+      description: Run an arbitrary command on a light group (e.g. colorsync, colorset, colorswim, colorhold, colorrecall, lightthumper).
+      tags:
+        - state
+        - light groups
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                command:
+                  type: string
+              required:
+                - id
+                - command
+            example:
+              id: 192
+              command: colorsync
+      responses:
+        "200":
+          description: Updated light group state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateLightGroup"
+
+  /state/lightGroup/{id}/colorSync:
+    put:
+      summary: Set light group to colorSync mode
+      description: Set the specified light group to colorSync mode.
+      tags:
+        - state
+        - light groups
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Updated light group state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateLightGroup"
+
+  /state/lightGroup/{id}/colorSet:
+    put:
+      summary: Set light group to colorSet mode
+      description: Set the specified light group to colorSet mode.
+      tags:
+        - state
+        - light groups
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Updated light group state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateLightGroup"
+
+  /state/lightGroup/{id}/colorSwim:
+    put:
+      summary: Set light group to colorSwim mode
+      description: Set the specified light group to colorSwim mode.
+      tags:
+        - state
+        - light groups
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Updated light group state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateLightGroup"
+
+  /state/lightGroup/{id}/colorHold:
+    put:
+      summary: Set light group to colorHold mode
+      description: Set the specified light group to colorHold mode.
+      tags:
+        - state
+        - light groups
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Updated light group state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateLightGroup"
+
+  /state/lightGroup/{id}/colorRecall:
+    put:
+      summary: Set light group to colorRecall mode
+      description: Set the specified light group to colorRecall mode.
+      tags:
+        - state
+        - light groups
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Updated light group state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateLightGroup"
+
+  /state/lightGroup/{id}/lightThumper:
+    put:
+      summary: Set light group to lightThumper mode
+      description: Set the specified light group to lightThumper mode.
+      tags:
+        - state
+        - light groups
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Updated light group state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateLightGroup"
+
+  # --- Pump State ---
+  /state/pump/{id}:
+    get:
+      summary: Return an individual pump state object
+      description: Return an individual pump state object by id.
+      tags:
+        - state
+        - pumps
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Pump state object
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/statePump"
+
+  # --- Schedule State ---
+  /state/schedule/{id}:
+    get:
+      summary: Return an individual schedule state object
+      description: Return an individual schedule state object by id.
+      tags:
+        - state
+        - schedules
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Schedule state object
+          content:
+            application/json:
+              schema:
+                type: object
+
+  # --- Chlorinator State ---
+  /state/chlorinator/{id}:
+    get:
+      summary: Return an individual chlorinator state object
+      description: Return an individual chlorinator state object by id.
+      tags:
+        - state
+        - chlorinators
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Chlorinator state object
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateChlorinator"
+
+  /state/chlorinator:
+    put:
+      summary: Set attributes for a chlorinator
+      description: Set attributes for a given chlorinator.
+      tags:
+        - state
+        - chlorinators
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                poolSetpoint:
+                  type: integer
+                spaSetpoint:
+                  type: integer
+                superChlorinate:
+                  type: boolean
+                superChlorHours:
+                  type: integer
+              required:
+                - id
+            example:
+              id: 1
+              poolSetpoint: 50
+      responses:
+        "200":
+          description: Updated chlorinator state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateChlorinator"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /state/chlorinator/setChlor:
+    put:
+      summary: Set attributes for a chlorinator (deprecated alias)
+      description: Duplicate of PUT /state/chlorinator. Use /state/chlorinator instead.
+      deprecated: true
+      tags:
+        - state
+        - chlorinators
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                poolSetpoint:
+                  type: integer
+                spaSetpoint:
+                  type: integer
+                superChlorinate:
+                  type: boolean
+                superChlorHours:
+                  type: integer
+              required:
+                - id
+      responses:
+        "200":
+          description: Updated chlorinator state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateChlorinator"
+
+  /state/chlorinator/poolSetpoint:
+    put:
+      summary: Set pool setpoint for a chlorinator
+      description: Set pool setpoint for a given chlorinator. Can also be set with /state/chlorinator.
+      tags:
+        - state
+        - chlorinators
+        - temps
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                setPoint:
+                  type: integer
+              required:
+                - id
+                - setPoint
+      responses:
+        "200":
+          description: Updated chlorinator state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateChlorinator"
+
+  /state/chlorinator/spaSetpoint:
+    put:
+      summary: Set spa setpoint for a chlorinator
+      description: Set spa setpoint for a given chlorinator. Can also be set with /state/chlorinator.
+      tags:
+        - state
+        - chlorinators
+        - temps
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                setPoint:
+                  type: integer
+              required:
+                - id
+                - setPoint
+      responses:
+        "200":
+          description: Updated chlorinator state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateChlorinator"
+
+  /state/chlorinator/superChlorinate:
+    put:
+      summary: Set super chlorinate on/off
+      description: Enable or disable super chlorination for a chlorinator.
+      tags:
+        - state
+        - chlorinators
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                superChlorinate:
+                  type: boolean
+              required:
+                - id
+                - superChlorinate
+      responses:
+        "200":
+          description: Updated chlorinator state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateChlorinator"
+
+  /state/chlorinator/superChlorHours:
+    put:
+      summary: Set super chlorinate hours
+      description: Set the number of hours for super chlorination.
+      tags:
+        - state
+        - chlorinators
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                hours:
+                  type: integer
+              required:
+                - id
+                - hours
+      responses:
+        "200":
+          description: Updated chlorinator state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateChlorinator"
+
+  # --- Chem Controller State ---
+  /state/chemController/{id}:
+    get:
+      summary: Return an individual chem controller state
+      description: Return an individual chem controller state object by id.
+      tags:
+        - state
+        - chem controllers
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Chem controller state object
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateChemController"
+
+  /state/chemController:
+    put:
+      summary: Set chem controller state
+      description: Set state values for a chemical controller.
+      tags:
+        - state
+        - chem controllers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+              required:
+                - id
+      responses:
+        "200":
+          description: Updated chem controller state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateChemController"
+
+  /state/chemController/manualDose:
+    put:
+      summary: Start a manual dose on a chem controller
+      description: Start a manual chemical dose on the specified controller.
+      tags:
+        - state
+        - chem controllers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+      responses:
+        "200":
+          description: Updated chem controller state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateChemController"
+
+  /state/chemController/manualMix:
+    put:
+      summary: Start a manual mix on a chem controller
+      description: Start a manual mixing cycle on the specified controller.
+      tags:
+        - state
+        - chem controllers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+      responses:
+        "200":
+          description: Updated chem controller state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateChemController"
+
+  /state/chemController/cancelDosing:
+    put:
+      summary: Cancel dosing on a chem controller
+      description: Cancel an in-progress chemical dose.
+      tags:
+        - state
+        - chem controllers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+      responses:
+        "200":
+          description: Updated chem controller state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateChemController"
+
+  /state/chemController/cancelMixing:
+    put:
+      summary: Cancel mixing on a chem controller
+      description: Cancel an in-progress mixing cycle.
+      tags:
+        - state
+        - chem controllers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+      responses:
+        "200":
+          description: Updated chem controller state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateChemController"
+
+  /state/chemController/{id}/doseHistory:
+    get:
+      summary: Get dose history for a chem controller
+      description: Return pH and ORP dose history arrays for the specified controller.
+      tags:
+        - state
+        - chem controllers
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Dose history object with ph and orp arrays
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ph:
+                    type: array
+                    items:
+                      type: object
+                  orp:
+                    type: array
+                    items:
+                      type: object
+
+  /state/chemController/{id}/doseHistory/ph/clear:
+    put:
+      summary: Clear pH dose history
+      description: Clear the pH dose history for the specified chem controller.
+      tags:
+        - state
+        - chem controllers
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Cleared pH dose history array
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+
+  /state/chemController/{id}/doseHistory/orp/clear:
+    put:
+      summary: Clear ORP dose history
+      description: Clear the ORP dose history for the specified chem controller.
+      tags:
+        - state
+        - chem controllers
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Cleared ORP dose history array
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+
+  /state/chemController/{id}/doseLog/ph:
+    get:
+      summary: Get pH dose log for a chem controller
+      description: Return the pH dose log from disk for the specified controller. Supports filtering by lines and date in request body.
+      tags:
+        - state
+        - chem controllers
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Array of dose log entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+
+  /state/chemController/{id}/doseLog/orp:
+    get:
+      summary: Get ORP dose log for a chem controller
+      description: Return the ORP dose log from disk for the specified controller.
+      tags:
+        - state
+        - chem controllers
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Array of dose log entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+
+  # --- Chem Doser State ---
+  /state/chemDoser/{id}:
+    get:
+      summary: Return an individual chem doser state
+      description: Return an individual chem doser state object by id.
+      tags:
+        - state
+        - chem dosers
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Chem doser state object
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /state/chemDoser:
+    put:
+      summary: Set chem doser state
+      description: Set state values for a chemical doser.
+      tags:
+        - state
+        - chem dosers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+              required:
+                - id
+      responses:
+        "200":
+          description: Updated chem doser state
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /state/chemDoser/manualDose:
+    put:
+      summary: Start a manual dose on a chem doser
+      description: Start a manual chemical dose on the specified doser.
+      tags:
+        - state
+        - chem dosers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+      responses:
+        "200":
+          description: Updated chem doser state
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /state/chemDoser/manualMix:
+    put:
+      summary: Start a manual mix on a chem doser
+      description: Start a manual mixing cycle on the specified doser.
+      tags:
+        - state
+        - chem dosers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+      responses:
+        "200":
+          description: Updated chem doser state
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /state/chemDoser/cancelDosing:
+    put:
+      summary: Cancel dosing on a chem doser
+      description: Cancel an in-progress chemical dose on a doser.
+      tags:
+        - state
+        - chem dosers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+      responses:
+        "200":
+          description: Updated chem doser state
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /state/chemDoser/cancelMixing:
+    put:
+      summary: Cancel mixing on a chem doser
+      description: Cancel an in-progress mixing cycle on a doser.
+      tags:
+        - state
+        - chem dosers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+      responses:
+        "200":
+          description: Updated chem doser state
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /state/chemDoser/{id}/doseHistory:
+    get:
+      summary: Get dose history for a chem doser
+      description: Return dose history for the specified doser.
+      tags:
+        - state
+        - chem dosers
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Dose history array
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+
+  /state/chemDoser/{id}/doseHistory/clear:
+    put:
+      summary: Clear dose history for a chem doser
+      description: Clear the dose history for the specified doser.
+      tags:
+        - state
+        - chem dosers
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Cleared dose history array
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+
+  /state/chemDoser/{id}/doseLog:
+    get:
+      summary: Get dose log for a chem doser
+      description: Return the dose log from disk for the specified doser.
+      tags:
+        - state
+        - chem dosers
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Array of dose log entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+
+  # --- Body/Temp State ---
+  /state/body/heatMode:
+    put:
+      summary: Set heat mode for a body
+      description: Set the heat mode for a body. Accepts body id, circuit id, or name to identify the body. Mode can be numeric or string (off, heater, solar, solarpreferred, etc).
+      tags:
+        - state
+        - bodies
+        - temps
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                mode:
+                  oneOf:
+                    - type: integer
+                    - type: string
+                heatMode:
+                  oneOf:
+                    - type: integer
+                    - type: string
+            example:
+              id: 1
+              mode: 1
+      responses:
+        "200":
+          description: Updated body temp state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateBodyTemp"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /state/body/setPoint:
+    put:
+      summary: Set temperature setpoint for a body
+      description: Set the heat setpoint and/or cool setpoint for a body. Accepts body id, circuit id, or name.
+      tags:
+        - state
+        - bodies
+        - temps
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                setPoint:
+                  type: integer
+                heatSetpoint:
+                  type: integer
+                coolSetpoint:
+                  type: integer
+            example:
+              id: 1
+              heatSetpoint: 100
+      responses:
+        "200":
+          description: Updated body temp state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateBodyTemp"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /state/temps:
+    put:
+      summary: Manually set temperatures
+      description: Manually input temperatures. This is only for virtual/standalone controllers. Values will be overwritten by any OCP.
+      tags:
+        - state
+        - temps
+        - virtual controllers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Updated controller state
+          content:
+            application/json:
+              schema:
+                type: object
+
+  # --- Delay State ---
+  /state/cancelDelay:
+    put:
+      summary: Cancel all delays on OCP
+      description: Cancel all pending delays on the outdoor control panel.
+      tags:
+        - state
+        - delays
+      responses:
+        "200":
+          description: Delay cancelled
+          content:
+            application/json:
+              schema:
+                type: object
+
+  # --- Panel Mode ---
+  /state/panelMode:
+    put:
+      summary: Set panel mode
+      description: Set the panel operational mode (auto, service, timeout).
+      tags:
+        - state
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                mode:
+                  type: string
+                  enum: [auto, service, timeout]
+                timeout:
+                  type: integer
+      responses:
+        "200":
+          description: Controller state
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /state/toggleServiceMode:
+    put:
+      summary: Toggle service mode
+      description: Toggle the panel between normal and service mode. If currently in mode 0 (auto), switches to service or timeout mode.
+      tags:
+        - state
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                timeout:
+                  type: integer
+      responses:
+        "200":
+          description: Controller state
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /state/manualOperationPriority:
+    put:
+      summary: Set manual operation priority
+      description: Set the manual operation priority for a circuit.
+      tags:
+        - state
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+              required:
+                - id
+      responses:
+        "200":
+          description: Updated circuit state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/stateCircuit"
+
+  # ============================================================
+  # CONFIG ENDPOINTS
+  # ============================================================
+  /config:
+    get:
+      summary: Get all configuration
+      description: Shortcut for /config/all. Returns the full configuration object.
+      tags:
+        - config
+      responses:
+        "200":
+          description: Full configuration object
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/{section}:
+    get:
+      summary: Return a section of pool configuration
+      description: Return a section of poolConfig. Valid sections include circuits, features, pumps, chlorinators, schedules, etc.
+      tags:
+        - config
+      parameters:
+        - in: path
+          name: section
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The requested config section
+          content:
+            application/json:
+              schema:
+                type: object
+
+  # --- Config Options ---
+  /config/options/general:
+    get:
+      summary: Get general configuration options
+      description: Get all available options needed to configure general options.
+      tags:
+        - config
+        - options
+        - general
+      responses:
+        "200":
+          description: General options object
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/options/security:
+    get:
+      summary: Get security configuration options
+      description: Get all available options for security settings.
+      tags:
+        - config
+        - options
+        - security
+      responses:
+        "200":
+          description: Security options object
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/options/alerts:
+    get:
+      summary: Get alert configuration options
+      description: Get all available options for alert settings.
+      tags:
+        - config
+        - options
+      responses:
+        "200":
+          description: Alert options object
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/options/rs485:
+    get:
+      summary: Get RS485 port configuration options
+      description: Get all available options for RS485 port configuration.
+      tags:
+        - config
+        - options
+        - rs485
+      responses:
+        "200":
+          description: RS485 options object
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/options/screenlogic/search:
+    get:
+      summary: Search for ScreenLogic adapters
+      description: Search the network for available ScreenLogic adapters.
+      tags:
+        - config
+        - options
+      responses:
+        "200":
+          description: ScreenLogic search results
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/options/circuits:
+    get:
+      summary: Get circuit configuration options
+      description: Get all available options to set circuits.
+      tags:
+        - config
+        - options
+        - circuits
+      responses:
+        "200":
+          description: Circuit options object
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/options/circuitGroups:
+    get:
+      summary: Get circuit group configuration options
+      description: Get all options needed to set circuit groups.
+      tags:
+        - config
+        - options
+        - circuit groups
+      responses:
+        "200":
+          description: Circuit group options object
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/options/lightGroups:
+    get:
+      summary: Get light group configuration options
+      description: Get all available options to set light groups.
+      tags:
+        - config
+        - options
+        - light groups
+      responses:
+        "200":
+          description: Light group options object
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/options/features:
+    get:
+      summary: Get feature configuration options
+      description: Get all available options to set features.
+      tags:
+        - config
+        - options
+        - features
+      responses:
+        "200":
+          description: Feature options object
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/options/bodies:
+    get:
+      summary: Get body configuration options
+      description: Get all available options to set bodies.
+      tags:
+        - config
+        - options
+        - bodies
+      responses:
+        "200":
+          description: Body options object
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/options/valves:
+    get:
+      summary: Get valve configuration options
+      description: Get all available options to set valves.
+      tags:
+        - config
+        - options
+        - valves
+      responses:
+        "200":
+          description: Valve options object
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/options/pumps:
+    get:
+      summary: Get pump configuration options
+      description: Get all available options to set pumps.
+      tags:
+        - config
+        - options
+        - pumps
+      responses:
+        "200":
+          description: Pump options object
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/options/schedules:
+    get:
+      summary: Get schedule configuration options
+      description: Get all available options to set schedules.
+      tags:
+        - config
+        - options
+        - schedules
+      responses:
+        "200":
+          description: Schedule options object
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/options/heaters:
+    get:
+      summary: Get heater configuration options
+      description: Get all available options to set heaters.
+      tags:
+        - config
+        - options
+        - heaters
+      responses:
+        "200":
+          description: Heater options object
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/options/customNames:
+    get:
+      summary: Get custom names (*Touch only)
+      description: Get a list of custom names. Touch controllers only.
+      tags:
+        - config
+        - options
+        - custom names
+      responses:
+        "200":
+          description: Custom names array
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+
+  /config/options/chemControllers:
+    get:
+      summary: Get chem controller configuration options
+      description: Get all available options to set chem controllers.
+      tags:
+        - config
+        - options
+        - chem controllers
+      responses:
+        "200":
+          description: Chem controller options object
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/options/chemDosers:
+    get:
+      summary: Get chem doser configuration options
+      description: Get all available options to set chem dosers.
+      tags:
+        - config
+        - options
+        - chem dosers
+      responses:
+        "200":
+          description: Chem doser options object
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/options/chlorinators:
+    get:
+      summary: Get chlorinator configuration options
+      description: Get all available options to set chlorinators.
+      tags:
+        - config
+        - options
+        - chlorinators
+      responses:
+        "200":
+          description: Chlorinator options object
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/options/dateTime:
+    get:
+      summary: Get date/time configuration options
+      description: Get days of week and other options valid for the current OCP.
+      tags:
+        - config
+        - options
+        - date and time
+      responses:
+        "200":
+          description: DateTime options object
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/options/tempSensors:
+    get:
+      summary: Get temperature sensor options
+      description: Get available temperature sensor configuration options.
+      tags:
+        - config
+        - options
+        - temps
+      responses:
+        "200":
+          description: Temp sensor options
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/options/covers:
+    get:
+      summary: Get cover configuration options
+      description: Get all available options to set covers.
+      tags:
+        - config
+        - options
+        - covers
+      responses:
+        "200":
+          description: Cover options object
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/options/filters:
+    get:
+      summary: Get filter configuration options
+      description: Get all available options to set filters.
+      tags:
+        - config
+        - options
+      responses:
+        "200":
+          description: Filter options object
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/options/rem:
+    get:
+      summary: Get REM (Relay Equipment Manager) options
+      description: Get configuration options for REM integrations.
+      tags:
+        - config
+        - options
+      responses:
+        "200":
+          description: REM options object
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/options/controllerType:
+    get:
+      summary: Get controller type options
+      description: Get available controller type options.
+      tags:
+        - config
+        - options
+      responses:
+        "200":
+          description: Controller type options
+          content:
+            application/json:
+              schema:
+                type: object
+
+  # --- Config CRUD ---
+  /config/general:
+    put:
+      summary: Set general configuration
+      description: Set options related to the general section in poolConfig.json.
+      tags:
+        - config
+        - general
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Updated general config
+          content:
+            application/json:
+              schema:
+                type: object
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /config/valve:
+    put:
+      summary: Set valve configuration
+      description: Set options related to the valve section in poolConfig.json.
+      tags:
+        - config
+        - valves
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/configValve"
+      responses:
+        "200":
+          description: Updated valve config
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/configValve"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      summary: Delete a valve
+      description: Delete a valve at the specified id.
+      tags:
+        - config
+        - valves
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+              required:
+                - id
+      responses:
+        "200":
+          description: Deleted valve object
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/configValve"
+
+  /config/body:
+    put:
+      summary: Set body configuration
+      description: Set options related to the body section in poolConfig.json.
+      tags:
+        - config
+        - bodies
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/configBody"
+      responses:
+        "200":
+          description: Updated body config
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/configBody"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /config/circuit:
+    put:
+      summary: Set circuit configuration
+      description: Set options related to the circuit section in poolConfig.json.
+      tags:
+        - config
+        - circuits
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/configCircuit"
+      responses:
+        "200":
+          description: Updated circuit config
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/configCircuit"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      summary: Delete a circuit
+      description: Delete a circuit at the specified id.
+      tags:
+        - config
+        - circuits
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+              required:
+                - id
+      responses:
+        "200":
+          description: Deleted circuit object
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/configCircuit"
+
+  /config/circuit/{id}:
+    get:
+      summary: Get a single circuit config by id
+      description: Return configuration for a single circuit by id.
+      tags:
+        - config
+        - circuits
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Circuit config object
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/configCircuit"
+
+  /config/circuit/{id}/lightThemes:
+    get:
+      summary: Get light themes available for a circuit
+      description: Return available light themes for the specified circuit.
+      tags:
+        - config
+        - circuits
+        - lights
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Array of available light themes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+
+  /config/circuit/{id}/lightCommands:
+    get:
+      summary: Get light commands available for a circuit
+      description: Return available light commands for the specified circuit.
+      tags:
+        - config
+        - circuits
+        - lights
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Array of available light commands
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+
+  /config/feature:
+    put:
+      summary: Set feature configuration
+      description: Set options related to the feature section in poolConfig.json.
+      tags:
+        - config
+        - features
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/configFeature"
+      responses:
+        "200":
+          description: Updated feature config
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/configFeature"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      summary: Delete a feature
+      description: Delete a feature at the specified id.
+      tags:
+        - config
+        - features
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+              required:
+                - id
+      responses:
+        "200":
+          description: Deleted feature object
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/configFeature"
+
+  /config/circuitGroup:
+    put:
+      summary: Set circuit group configuration
+      description: Set options related to the circuit groups section in poolConfig.json.
+      tags:
+        - config
+        - circuit groups
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/configCircuitGroup"
+      responses:
+        "200":
+          description: Updated circuit group config
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/configCircuitGroup"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      summary: Delete a circuit group
+      description: Delete a circuit group at the specified id.
+      tags:
+        - config
+        - circuit groups
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+              required:
+                - id
+      responses:
+        "200":
+          description: Deleted circuit group object
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/configCircuitGroup"
+
+  /config/circuitGroup/{id}:
+    get:
+      summary: Get a single circuit group by id
+      description: Return configuration for a single circuit group by id.
+      tags:
+        - config
+        - circuit groups
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Circuit group config object
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/configCircuitGroup"
+
+  /config/lightGroup:
+    put:
+      summary: Set light group configuration
+      description: Set options related to the lightGroups section in poolConfig.json.
+      tags:
+        - config
+        - light groups
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/configLightGroup"
+      responses:
+        "200":
+          description: Updated light group config
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/configLightGroup"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      summary: Delete a light group
+      description: Delete a light group at the specified id.
+      tags:
+        - config
+        - light groups
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+              required:
+                - id
+      responses:
+        "200":
+          description: Deleted light group object
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/configLightGroup"
+
+  /config/lightGroup/{id}:
+    get:
+      summary: Get a single light group by id
+      description: Return configuration for a single light group by id.
+      tags:
+        - config
+        - light groups
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Light group config object
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/configLightGroup"
+
+  /config/lightGroup/{id}/setColors:
+    put:
+      summary: Set light group colors
+      description: Set color attributes for a light group.
+      deprecated: true
+      tags:
+        - config
+        - light groups
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Updated light group
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/lightGroup/colors:
+    get:
+      summary: Get light group colors
+      description: Get lightgroup colors, theme, action.
+      deprecated: true
+      tags:
+        - config
+        - light groups
+      responses:
+        "200":
+          description: Light group colors object
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/lightGroups/themes:
+    get:
+      summary: Get light group themes
+      description: Get a list of light group themes. Use /config/options/lightGroups instead.
+      deprecated: true
+      tags:
+        - config
+        - light groups
+      responses:
+        "200":
+          description: Array of light group themes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+
+  /config/lightGroups/commands:
+    get:
+      summary: Get light group commands
+      description: Get a list of available light group commands.
+      tags:
+        - config
+        - light groups
+      responses:
+        "200":
+          description: Array of light group commands
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+
+  /config/pump:
+    put:
+      summary: Set pump configuration
+      description: Set options related to the pumps section in poolConfig.json.
+      tags:
+        - config
+        - pumps
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/configPump"
+      responses:
+        "200":
+          description: Updated pump config
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/configPump"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      summary: Delete a pump
+      description: Delete a pump at the specified id.
+      tags:
+        - config
+        - pumps
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+              required:
+                - id
+      responses:
+        "200":
+          description: Deleted pump object
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/configPump"
+
+  /config/pumpCircuit:
+    put:
+      summary: Set pump circuit configuration
+      description: Set options for a pump circuit assignment.
+      tags:
+        - config
+        - pumps
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Updated pump config
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/schedule/{id}:
+    get:
+      summary: Get an individual schedule
+      description: Get an individual schedule by id.
+      tags:
+        - config
+        - schedules
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Schedule config object
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/configSchedule"
+
+  /config/schedule:
+    put:
+      summary: Set schedule configuration
+      description: Set options related to the schedules section in poolConfig.json.
+      tags:
+        - config
+        - schedules
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/configSchedule"
+      responses:
+        "200":
+          description: Updated schedule config
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/configSchedule"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      summary: Delete a schedule
+      description: Delete a schedule at the specified id.
+      tags:
+        - config
+        - schedules
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+              required:
+                - id
+      responses:
+        "200":
+          description: Deleted schedule object
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/configSchedule"
+
+  /config/chlorinator:
+    put:
+      summary: Set chlorinator configuration
+      description: Set options related to the chlorinators section in poolConfig.json.
+      tags:
+        - config
+        - chlorinators
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/configChlorinator"
+      responses:
+        "200":
+          description: Updated chlorinator config
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/configChlorinator"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      summary: Delete a chlorinator
+      description: Delete a chlorinator at the specified id.
+      tags:
+        - config
+        - chlorinators
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+              required:
+                - id
+      responses:
+        "200":
+          description: Deleted chlorinator object
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/configChlorinator"
+
+  /config/chlorinator/{id}:
+    get:
+      summary: Get a single chlorinator config by id
+      description: Get a single chlorinator configuration object.
+      tags:
+        - config
+        - chlorinators
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Chlorinator config object
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/configChlorinator"
+
+  /config/chlorinators/search:
+    get:
+      summary: Search for standalone chlorinators
+      description: Start a search for standalone chlorinators on the bus.
+      tags:
+        - config
+        - chlorinators
+        - virtual controllers
+      responses:
+        "200":
+          description: Search results
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/heater:
+    put:
+      summary: Set heater configuration
+      description: Set options related to the heaters section in poolConfig.json.
+      tags:
+        - config
+        - heaters
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/configHeater"
+      responses:
+        "200":
+          description: Updated heater config
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/configHeater"
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      summary: Delete a heater
+      description: Delete a heater at the specified id.
+      tags:
+        - config
+        - heaters
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+              required:
+                - id
+      responses:
+        "200":
+          description: Deleted heater object
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/configHeater"
+
+  /config/cover:
+    put:
+      summary: Set cover configuration
+      description: Set options related to pool/spa covers. Name is read-only.
+      tags:
+        - config
+        - covers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                body:
+                  type: integer
+                normallyOn:
+                  type: boolean
+                chlorActive:
+                  type: boolean
+                chlorOutput:
+                  type: integer
+                circuits:
+                  type: array
+                  items:
+                    type: integer
+      responses:
+        "200":
+          description: Updated cover config
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/chemController:
+    put:
+      summary: Set chem controller configuration
+      description: Set options related to the chemControllers section in poolConfig.json.
+      tags:
+        - config
+        - chem controllers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Updated chem controller config
+          content:
+            application/json:
+              schema:
+                type: object
+    delete:
+      summary: Delete a chem controller
+      description: Delete a chem controller at the specified id.
+      tags:
+        - config
+        - chem controllers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+              required:
+                - id
+      responses:
+        "200":
+          description: Deleted chem controller
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/chemController/calibrateDose:
+    put:
+      summary: Calibrate chem controller dose
+      description: Calibrate the dosing for a chemical controller.
+      tags:
+        - config
+        - chem controllers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Calibration result
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/chemController/feed:
+    put:
+      summary: Set chem controller feed settings
+      description: Set feed configuration for a chemical controller.
+      tags:
+        - config
+        - chem controllers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Updated feed settings
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/chemDoser:
+    put:
+      summary: Set chem doser configuration
+      description: Set options related to the chemDosers section in poolConfig.json.
+      tags:
+        - config
+        - chem dosers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Updated chem doser config
+          content:
+            application/json:
+              schema:
+                type: object
+    delete:
+      summary: Delete a chem doser
+      description: Delete a chem doser at the specified id.
+      tags:
+        - config
+        - chem dosers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+              required:
+                - id
+      responses:
+        "200":
+          description: Deleted chem doser
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/chemDoser/calibrateDose:
+    put:
+      summary: Calibrate chem doser dose
+      description: Calibrate the dosing for a chemical doser.
+      tags:
+        - config
+        - chem dosers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Calibration result
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/body/{id}/heatModes:
+    get:
+      summary: Get heat modes for a body
+      description: Get heat modes available for the body specified by the id.
+      tags:
+        - config
+        - bodies
+        - heaters
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+          description: id of the body
+      responses:
+        "200":
+          description: Array of heat mode objects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+
+  /config/customNames:
+    put:
+      summary: Set custom names (*Touch only)
+      description: Set custom names on OCP. Touch controllers only.
+      tags:
+        - config
+        - custom names
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: object
+      responses:
+        "200":
+          description: Updated custom names
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+
+  /config/customName:
+    put:
+      summary: Set a single custom name (*Touch only)
+      description: Set a single custom name on OCP. Touch controllers only.
+      tags:
+        - config
+        - custom names
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                name:
+                  type: string
+      responses:
+        "200":
+          description: Updated custom name
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/dateTime:
+    put:
+      summary: Set date and time
+      description: Set date and time options on the controller.
+      tags:
+        - config
+        - date and time
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Updated date/time config
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/rem:
+    put:
+      summary: Set REM configuration
+      description: Set Relay Equipment Manager configuration.
+      tags:
+        - config
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Updated REM config
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/tempSensors:
+    put:
+      summary: Set temperature sensor configuration
+      description: Configure temperature sensors.
+      tags:
+        - config
+        - temps
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Updated temp sensor config
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/filter:
+    put:
+      summary: Set filter configuration
+      description: Configure a filter.
+      tags:
+        - config
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Updated filter config
+          content:
+            application/json:
+              schema:
+                type: object
+    delete:
+      summary: Delete a filter
+      description: Delete a filter configuration.
+      tags:
+        - config
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+              required:
+                - id
+      responses:
+        "200":
+          description: Deleted filter
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/controllerType:
+    put:
+      summary: Set controller type
+      description: Set the controller type configuration.
+      tags:
+        - config
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Updated controller type
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/virtualEquipment:
+    get:
+      summary: Get virtual equipment configuration
+      description: Get virtual equipment configuration.
+      tags:
+        - config
+        - virtual controllers
+      responses:
+        "200":
+          description: Virtual equipment config
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/virtualEquipment/pump:
+    put:
+      summary: Add/update virtual pump
+      description: Add or update a virtual pump configuration.
+      tags:
+        - config
+        - virtual controllers
+        - pumps
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Updated virtual pump
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/virtualEquipment/pump/{address}:
+    delete:
+      summary: Delete a virtual pump
+      description: Delete a virtual pump at the specified address.
+      tags:
+        - config
+        - virtual controllers
+        - pumps
+      parameters:
+        - in: path
+          name: address
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted virtual pump
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/virtualEquipment/pump/{address}/reenable:
+    put:
+      summary: Re-enable a virtual pump
+      description: Re-enable a previously disabled virtual pump.
+      tags:
+        - config
+        - virtual controllers
+        - pumps
+      parameters:
+        - in: path
+          name: address
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Re-enabled virtual pump
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/security/session:
+    get:
+      summary: Get security session info
+      description: Get current security session information.
+      tags:
+        - config
+        - security
+      responses:
+        "200":
+          description: Session info
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/security/login:
+    put:
+      summary: Login
+      description: Authenticate and create a session.
+      tags:
+        - config
+        - security
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Login result
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /config/security/logout:
+    put:
+      summary: Logout
+      description: End the current session.
+      tags:
+        - config
+        - security
+      responses:
+        "200":
+          description: Logout result
+          content:
+            application/json:
+              schema:
+                type: object
+
+  # --- Deprecated Config Endpoints ---
+  /config/circuit/names:
+    get:
+      summary: Get circuit names (deprecated)
+      description: Get all available circuit names. Use equipmentNames in /config/options/circuits instead.
+      deprecated: true
+      tags:
+        - config
+        - circuits
+      responses:
+        "200":
+          description: Array of circuit name objects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+
+  /config/circuit/references:
+    get:
+      summary: Get circuit references
+      description: Get an array of objects that can include circuits, features, groups, virtual circuits.
+      tags:
+        - config
+        - circuits
+      responses:
+        "200":
+          description: Array of reference objects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+
+  /config/circuit/functions:
+    get:
+      summary: Get circuit functions (deprecated)
+      description: Get valid controller functions for circuits. Use /config/options/circuits instead.
+      deprecated: true
+      tags:
+        - config
+        - circuits
+      responses:
+        "200":
+          description: Array of function objects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+
+  /config/circuits/names:
+    get:
+      summary: Get circuit names (deprecated)
+      description: Get a list of valid controller names for circuits. Use equipmentNames in /config/options/circuits instead.
+      deprecated: true
+      tags:
+        - config
+        - circuits
+      responses:
+        "200":
+          description: Array of name objects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+
+  /config/features/functions:
+    get:
+      summary: Get feature functions (deprecated)
+      description: Get valid controller functions for features. Use /config/options/features instead.
+      deprecated: true
+      tags:
+        - config
+        - features
+      responses:
+        "200":
+          description: Array of function objects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+
+  /config/intellibrite/themes:
+    get:
+      summary: Get intellibrite themes (deprecated)
+      description: Get lightGroup themes. Use /config/options/lightGroups instead.
+      deprecated: true
+      tags:
+        - config
+        - light groups
+      responses:
+        "200":
+          description: Array of theme objects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+
+  /config/intellibrite/colors:
+    get:
+      summary: Get intellibrite colors (deprecated)
+      description: Get intellibrite color options.
+      deprecated: true
+      tags:
+        - config
+        - light groups
+      responses:
+        "200":
+          description: Color options
+          content:
+            application/json:
+              schema:
+                type: object
+
+  # ============================================================
+  # APP ENDPOINTS
+  # ============================================================
+  /app/all:
+    get:
+      summary: Get all app configuration
+      description: Return all app configuration sections.
+      tags:
+        - app
+      responses:
+        "200":
+          description: Full app config
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /app/config/{section}:
+    get:
+      summary: Get an app config section
+      description: Return a section of app configuration.
+      tags:
+        - app
+      parameters:
+        - in: path
+          name: section
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: App config section
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /app/options/logger:
+    get:
+      summary: Get logger options
+      description: Get all available options to set logger.
+      tags:
+        - app
+        - logger
+        - options
+      responses:
+        "200":
+          description: Logger options object
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /app/logger/setOptions:
+    put:
+      summary: Set logger options
+      description: Set options related to the log section in config.json.
+      tags:
+        - app
+        - logger
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Updated logger config
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /app/logger/clearMessages:
+    put:
+      summary: Clear log messages
+      description: Delete current logfile from disk.
+      tags:
+        - app
+        - logger
+      responses:
+        "200":
+          description: Log cleared
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /app/messages/broadcast/actions:
+    get:
+      summary: Get broadcast packet action identifiers
+      description: Get all broadcast packet identifiers.
+      tags:
+        - app
+      responses:
+        "200":
+          description: Array of broadcast action identifiers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+
+  /app/config/reload:
+    put:
+      summary: Reload app configuration
+      description: Reload the app with configuration files from disk.
+      tags:
+        - app
+      responses:
+        "200":
+          description: Reload result
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /app/interface:
+    put:
+      summary: Update an interface
+      description: Update an existing interface binding configuration.
+      tags:
+        - app
+        - interfaces
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Updated interface
+          content:
+            application/json:
+              schema:
+                type: object
+    delete:
+      summary: Delete an interface binding
+      description: Delete an interface binding by id or uuid.
+      tags:
+        - app
+        - interfaces
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: string
+                uuid:
+                  type: string
+      responses:
+        "200":
+          description: Deleted interface
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /app/rs485Port:
+    put:
+      summary: Configure an RS485 port
+      description: Add or update RS485 port configuration.
+      tags:
+        - app
+        - rs485
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Updated RS485 port config
+          content:
+            application/json:
+              schema:
+                type: object
+    delete:
+      summary: Delete an RS485 port
+      description: Remove an RS485 port configuration.
+      tags:
+        - app
+        - rs485
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Deleted RS485 port
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /app/config/startPacketCapture:
+    get:
+      summary: Start packet capture without reset
+      description: Starts a packet capture on the server without resetting existing capture data.
+      tags:
+        - app
+        - packet capture
+      responses:
+        "200":
+          description: Packet capture started
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /app/config/startPacketCaptureWithoutReset:
+    get:
+      summary: Start packet capture with reset
+      description: Starts a packet capture on the server after resetting any existing capture data.
+      tags:
+        - app
+        - packet capture
+      responses:
+        "200":
+          description: Packet capture started (with reset)
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /app/config/stopPacketCapture:
+    get:
+      summary: Stop packet capture
+      description: Stop an in-progress packet capture and download a zipped file.
+      tags:
+        - app
+        - packet capture
+      responses:
+        "200":
+          description: Zipped capture file
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+
+  /app/config/options/backup:
+    get:
+      summary: Get backup options
+      description: Get available backup configuration options.
+      tags:
+        - app
+        - backup
+      responses:
+        "200":
+          description: Backup options
+          content:
+            application/json:
+              schema:
+                type: object
+    put:
+      summary: Set backup options
+      description: Set backup configuration options.
+      tags:
+        - app
+        - backup
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Updated backup options
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /app/config/options/restore:
+    get:
+      summary: Get restore options
+      description: Get available restore configuration options.
+      tags:
+        - app
+        - backup
+      responses:
+        "200":
+          description: Restore options
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /app/config/createBackup:
+    put:
+      summary: Create a backup
+      description: Create a backup of the current configuration.
+      tags:
+        - app
+        - backup
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Backup created
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /app/backup/file:
+    post:
+      summary: Upload a backup file
+      description: Upload a backup file to the server.
+      tags:
+        - app
+        - backup
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                backupFile:
+                  type: string
+                  format: binary
+      responses:
+        "200":
+          description: Uploaded backup file info
+          content:
+            application/json:
+              schema:
+                type: object
+    delete:
+      summary: Delete a backup file
+      description: Delete a backup file from the server.
+      tags:
+        - app
+        - backup
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Deleted backup
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /app/restore/validate:
+    put:
+      summary: Validate a restore file
+      description: Validate a backup file before restoring.
+      tags:
+        - app
+        - backup
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Validation result
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /app/restore/file:
+    put:
+      summary: Restore from a backup file
+      description: Restore configuration from a backup file.
+      tags:
+        - app
+        - backup
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        "200":
+          description: Restore result
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /app/options/interfaces:
+    get:
+      summary: Get interface options
+      description: Get all available interface types, protocols, and binding files.
+      tags:
+        - app
+        - interfaces
+        - options
+      responses:
+        "200":
+          description: Interface options object
+          content:
+            application/json:
+              schema:
+                type: object
+
+  /app/interfaces/add:
+    put:
+      summary: Add a new interface binding
+      description: Add a new interface binding (rem, mqtt, influx, rest, http, rule).
+      tags:
+        - app
+        - interfaces
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                type:
+                  type: string
+                  enum: [rule, rem, http, rest, mqtt, influx, influxdb2]
+                name:
+                  type: string
+              required:
+                - type
+                - name
+      responses:
+        "200":
+          description: Created interface
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  opts:
+                    type: object
+
+  /app/interfaceBindings/file:
+    post:
+      summary: Upload a bindings file
+      description: Upload a custom interface bindings JSON file.
+      tags:
+        - app
+        - interfaces
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                bindingsFile:
+                  type: string
+                  format: binary
+      responses:
+        "200":
+          description: Uploaded bindings file info
+          content:
+            application/json:
+              schema:
+                type: object
+
+  # ============================================================
+  # UTILITY ENDPOINTS
+  # ============================================================
+  /extended/{section}:
+    get:
+      summary: Get extended config+state merged view
+      description: Returns merged config and state data for a given section.
+      tags:
+        - state
+        - config
+      parameters:
+        - in: path
+          name: section
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Array of merged config+state objects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+
+components:
+  schemas:
+    Error:
+      type: object
+      properties:
+        status:
+          type: object
+          properties:
+            code:
+              type: integer
+            message:
+              type: string
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+
+    stateCircuit:
+      type: object
+      properties:
+        id:
+          type: integer
+        isOn:
+          type: boolean
+        name:
+          type: string
+        type:
+          type: object
+          properties:
+            val:
+              type: integer
+            name:
+              type: string
+            desc:
+              type: string
+        showInFeatures:
+          type: boolean
+
+    stateFeature:
+      type: object
+      properties:
+        id:
+          type: integer
+        isOn:
+          type: boolean
+        name:
+          type: string
+        type:
+          type: object
+
+    stateChlorinator:
+      type: object
+      properties:
+        id:
+          type: integer
+        isActive:
+          type: boolean
+        lastComm:
+          type: integer
+        status:
+          type: object
+        currentOutput:
+          type: integer
+        poolSetpoint:
+          type: integer
+        spaSetpoint:
+          type: integer
+        superChlorHours:
+          type: integer
+        superChlor:
+          type: boolean
+        saltLevel:
+          type: integer
+        name:
+          type: string
+        type:
+          type: object
+        body:
+          type: object
+
+    stateChemController:
+      type: object
+      properties:
+        id:
+          type: integer
+        isActive:
+          type: boolean
+        name:
+          type: string
+        type:
+          type: object
+        ph:
+          type: object
+          properties:
+            level:
+              type: number
+            setpoint:
+              type: number
+            dosing:
+              type: object
+            tank:
+              type: object
+        orp:
+          type: object
+          properties:
+            level:
+              type: number
+            setpoint:
+              type: number
+            dosing:
+              type: object
+            tank:
+              type: object
+        saturationIndex:
+          type: number
+        alarms:
+          type: object
+        warnings:
+          type: object
+
+    stateCircuitGroup:
+      type: object
+      properties:
+        id:
+          type: integer
+        isOn:
+          type: boolean
+        name:
+          type: string
+        type:
+          type: object
+        lightingTheme:
+          type: object
+
+    stateLightGroup:
+      type: object
+      properties:
+        id:
+          type: integer
+        isOn:
+          type: boolean
+        name:
+          type: string
+        type:
+          type: object
+        lightingTheme:
+          type: object
+        action:
+          type: object
+
+    statePump:
+      type: object
+      properties:
+        id:
+          type: integer
+        isOn:
+          type: boolean
+        status:
+          type: object
+        type:
+          type: object
+        name:
+          type: string
+        rpm:
+          type: integer
+        gpm:
+          type: integer
+        watts:
+          type: integer
+        flow:
+          type: integer
+        circuits:
+          type: array
+          items:
+            type: object
+
+    stateBodyTemp:
+      type: object
+      properties:
+        id:
+          type: integer
+        isOn:
+          type: boolean
+        name:
+          type: string
+        circuit:
+          type: integer
+        heatMode:
+          type: object
+        heatStatus:
+          type: object
+        setPoint:
+          type: integer
+        temp:
+          type: integer
+
+    configCircuit:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        type:
+          type: integer
+        freeze:
+          type: boolean
+        showInFeatures:
+          type: boolean
+        eggTimer:
+          type: integer
+        dontStop:
+          type: boolean
+        lightingTheme:
+          type: integer
+        level:
+          type: integer
+
+    configFeature:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        type:
+          type: integer
+        freeze:
+          type: boolean
+        showInFeatures:
+          type: boolean
+        eggTimer:
+          type: integer
+        dontStop:
+          type: boolean
+
+    configCircuitGroup:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        type:
+          type: integer
+        eggTimer:
+          type: integer
+        dontStop:
+          type: boolean
+        circuits:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: integer
+              circuit:
+                type: integer
+              desiredState:
+                type: integer
+
+    configLightGroup:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        type:
+          type: integer
+        eggTimer:
+          type: integer
+        dontStop:
+          type: boolean
+        circuits:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: integer
+              circuit:
+                type: integer
+              color:
+                type: integer
+              swimDelay:
+                type: integer
+              position:
+                type: integer
+
+    configValve:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        type:
+          type: integer
+        circuit:
+          type: integer
+        isActive:
+          type: boolean
+
+    configBody:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        type:
+          type: integer
+        heatMode:
+          type: integer
+        setPoint:
+          type: integer
+        coolSetpoint:
+          type: integer
+        manualHeat:
+          type: boolean
+
+    configPump:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        type:
+          type: integer
+        address:
+          type: integer
+        isActive:
+          type: boolean
+        circuits:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: integer
+              circuit:
+                type: integer
+              speed:
+                type: integer
+              flow:
+                type: integer
+
+    configSchedule:
+      type: object
+      properties:
+        id:
+          type: integer
+        circuit:
+          type: integer
+        startTime:
+          type: integer
+        endTime:
+          type: integer
+        scheduleDays:
+          type: integer
+        scheduleType:
+          type: integer
+        startDate:
+          type: string
+        heatSource:
+          type: integer
+        heatSetpoint:
+          type: integer
+        coolSetpoint:
+          type: integer
+        isActive:
+          type: boolean
+
+    configChlorinator:
+      type: object
+      properties:
+        id:
+          type: integer
+        address:
+          type: integer
+        isActive:
+          type: boolean
+        body:
+          type: integer
+        spaSetpoint:
+          type: integer
+        poolSetpoint:
+          type: integer
+        superChlor:
+          type: boolean
+        superChlorHours:
+          type: integer
+        name:
+          type: string
+        type:
+          type: integer
+
+    configHeater:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        type:
+          type: integer
+        body:
+          type: integer
+        isActive:
+          type: boolean
+        coolingEnabled:
+          type: boolean
+        maxBoostTemp:
+          type: integer
+        startTempDelta:
+          type: integer
+        stopTempDelta:
+          type: integer
