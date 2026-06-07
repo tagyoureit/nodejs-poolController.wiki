@@ -53,18 +53,18 @@ Byte | Known? | Definition | Details
 3 | Y | Action | 7 = Status
 4 | Y | Length | Number of bytes in the message after this byte
 0 | Y | Command | 4=Off; 10=On
-1 | Y | Mode | No desc.
-2 | Y | Drive state | No desc.
+1 | Y | Mode | 0x00 = Filter, 0x01 = Manual, 0x02 = Backwash, 0x06 = Feature 1, 0x09-0x0c = External Program 1-4
+2 | Y | Drive state | 0x02 = Running, 0x01 = Priming, 0x04 = System Priming, 0x00 = Fault
 3 | Y | Watts High Bit | This bit * 256 + low bit = total watts
 4 | Y | Watts Low Bit | 
 5 | Y | RPM High Bit  | This bit * 256 + low bit = total RPM
 6 | Y | RPM Low Bit
 7 | Y | Flow | VF pump flow
 8 | Y | PPC  | VF Filter % used
-9 | N | Maybe timer?
-10 | N | Maybe timer?
-11 | Y | Status L | Status message bit low
-12 | Y | Status H | Status message bit high
+9 | N | Unknown. | 0 in all captures so-far.
+10 | N | Pump Error | 0x00 = OK, 0x02 = Filter Error. Other codes, and whether this is an enum or a bitmask, not yet known.
+11 | Y | Time Remaining Minutes | Minutes Remaining in current timed program (backwash, etc.)
+12 | Y | Time Remaining Seconds | Seconds Remaining in current timed program (backwash, etc.)
 13 | Y | Hours | Hour of actual time
 14 | Y | Min | Mins of actual time
 0 | Y | Checksum High Bit | This bit * 256 + low bit = checksum
